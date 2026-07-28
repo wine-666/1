@@ -1,0 +1,133 @@
+mission_families:
+  earth_observation:
+    base_profile: earth_observation_leo
+    allowed_central_bodies: [earth]
+    environment_model: earth_orbit
+    capabilities:
+      - optical_observation
+      - time_resolved_operations
+      - directional_downlink
+      - propulsion_delta_v
+      - physical_sizing
+      - structural_screening
+    knowledge_queries:
+      - Earth observation payload detector optics spacecraft design constraints
+      - Earth orbit spacecraft power thermal ADCS design standards
+  lunar_observation:
+    base_profile: lunar_orbiter
+    allowed_central_bodies: [moon]
+    environment_model: lunar_orbit
+    capabilities:
+      - optical_observation
+      - deep_space_communications
+      - time_resolved_operations
+      - propulsion_delta_v
+      - physical_sizing
+      - structural_screening
+    knowledge_queries:
+      - lunar orbiter payload radiation thermal spacecraft design constraints
+      - lunar communication navigation propulsion spacecraft design standards
+  planetary_observation:
+    base_profile: lunar_orbiter
+    allowed_central_bodies: [moon]
+    environment_model: planetary_orbit
+    capabilities:
+      - optical_observation
+      - deep_space_communications
+      - time_resolved_operations
+      - propulsion_delta_v
+      - physical_sizing
+      - structural_screening
+    knowledge_queries:
+      - planetary orbiter optical payload radiation thermal design constraints
+      - planetary communication navigation propulsion spacecraft standards
+  leo_communications:
+    base_profile: leo_communications_demo
+    allowed_central_bodies: [earth]
+    environment_model: earth_orbit
+    capabilities:
+      - multibeam_communications
+      - time_resolved_operations
+      - directional_downlink
+      - propulsion_delta_v
+      - physical_sizing
+      - structural_screening
+    knowledge_queries:
+      - LEO broadband communications payload antenna power thermal design constraints
+      - communications satellite ADCS propulsion structure design standards
+
+common_agents:
+  - capability_router
+  - resource_arbitration
+  - mission_design_contract
+  - task_open_item_closure
+  - product_evidence
+  - evidence_parameter_promotion
+  - product_interface_budget
+  - product_assembly_integration
+  - product_geometry_allocation
+  - product_installed_interface
+  - cross_domain_routing
+  - electrical_interface_integrity
+  - knowledge
+  - mission
+  - design_loop
+  - negotiation
+  - cross_domain_coupling
+  - payload_interfaces
+  - payload_modes
+  - platform_resizing
+  - solar_array_architecture
+  - solar_array_deployment
+  - telecom_antenna
+  - ground_segment_evidence
+  - telecom_antenna_deployment
+  - thermal
+  - mass
+  - physics
+  - system_robustness
+  - robustness_recovery
+  - convergence_assessment
+  - power
+  - verification
+  - document
+
+capability_definitions:
+  optical_observation:
+    agents: [observation_performance, attitude_payload_dynamics, adcs]
+    performance_model: optical_imaging
+    attitude_target: payload_target
+    resource_domains: [payload_power, payload_heat, data_generation, pointing]
+  multibeam_communications:
+    agents: [observation_performance, telecom, attitude_payload_dynamics, adcs]
+    performance_model: scalable_multibeam_communications
+    attitude_target: earth_service_region
+    resource_domains: [payload_power, rf_power, payload_heat, data_processing, pointing]
+  communications_relay:
+    agents: [telecom, adcs]
+    attitude_target: relay_terminal
+    resource_domains: [rf_power, data_relay, pointing]
+  directional_downlink:
+    agents: [telecom, adcs]
+    attitude_target: ground_terminal
+    resource_domains: [rf_power, data_downlink, pointing]
+  deep_space_communications:
+    agents: [telecom, adcs]
+    attitude_target: earth_terminal
+    resource_domains: [rf_power, data_downlink, precision_pointing]
+  time_resolved_operations:
+    agents: [operations, long_horizon, attitude_solar_power]
+    attitude_target: scheduled
+    resource_domains: [timeline, battery_energy, data_storage]
+  propulsion_delta_v:
+    agents: [orbit_propulsion, propulsion_architecture, propulsion_geometry]
+    attitude_target: maneuver_vector
+    resource_domains: [propellant, maneuver_power, maneuver_heat]
+  physical_sizing:
+    agents: [structure_cad]
+    attitude_target: none
+    resource_domains: [mass, volume, center_of_mass]
+  structural_screening:
+    agents: [engineering_simulation]
+    attitude_target: none
+    resource_domains: [stiffness, modal_response, launch_load]

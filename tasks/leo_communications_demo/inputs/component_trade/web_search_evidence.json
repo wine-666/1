@@ -1,0 +1,284 @@
+{
+  "star_tracker": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "Improving the Measurement Quality of Small Satellite Star Trackers",
+        "url": "http://doi.org/10.32920/ryerson.14656575.v1",
+        "snippet": "Recent demand from the small satellite community has led to the development of a new series of star trackers that are specifically designed for small satellites. These units represent substantial improvements in mass, power consumption and cost over traditional star trackers, but suffer slightly in terms of accuracy and availability performance. The primary factors inhibiting their performance are the use of significantly smaller optics, and commercial off the shelf components (COTS). This thesis presents a series of strategies for improving the performance of small satellite star trackers (SSSTs). These goals are realized through the development of offline calibration procedures, flight software, validation tests, and optical trade studies to guide future development. This thesis begins with the development of a target-based focusing procedure that enables precision control over the focus of the sensor optics. This improves the detection performance for dim stars, and ultimately increases the availability of the attitude solution. Flight software is developed to compensate for the effects of electronic rolling shutters, which reside on most COTS image detectors. Combined with a developed camera calibration procedure, these tools reduce the uncertainty with which a star tracker can measure the direction vectors to stars in view, ultimately increasing sensor accuracy. Integrated tests are performed to validate detection performance in dynamic conditions. These tests specifically examine the effect of slew rate on star tracker detection, and availability performance. Lastly, this thesis presents a series of optical trades studies that seek to identify design requirements for high performance SSSTs. The trends in availability and accuracy performance are examined as a function of different lens/detector configurations as well dual/triple-head sensor configurations. Together, these strategies represent tools that aim to improve small satellite star tracker performance a",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Solar MEMS STNS小卫星星敏感器姿态测量传感器",
+        "url": "https://zhuanlan.zhihu.com/p/2020921357827863339",
+        "snippet": "Solar MEMS Technologies(太阳MEMS技术公司)敏锐地捕捉到了这一市场需求,推出了专为小卫星设计的STNS(Star Tracker for Small Satellites)。这款产品将高精度星跟踪能力压缩进一个极为紧凑的外壳中,实现了真正意义上的\"麻雀虽小,五脏俱全\"。",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "ST-APS3-M-2 very high accuracy APS multi-star sensor Ⅱ ",
+        "url": "https://www.sast.net/product/70.html",
+        "snippet": "ST-APS3-M-2 very high accuracy APS multi-star sensor Ⅱ This product is the new generation of the star sensor based on the traditional technology of the single FOV star sensor. With the characteristics of the EU’s dual-redundant backup and supporting simultaneity operation of 1 to 3 Optical heads, the on orbit interference resistance and reliability of the star sensor can be ensured to a great extent. Compared with single FOV star sensor, ST-APS3-M-2 greatly promotes the precision of the optical axis direction, through the pipeline exposure, the data update rate can be promoted meanwhile, and multi-FOV star information can provide plenty of bright stars, hereby, the dynamic performance will be improved. It has been used for a high-orbit satellite, subsequent application in satellite spacecraft platform with high attitude accuracy requirements will come to reality. LFEA : <1 ″ (3 σ ) NEA : <1 ″ (3 σ ) Update Rate : 12Hz Dynamic Performance : 3 ° /s Power Consumption : <25W Mass : OH<1.8Kg/unit EU<2.8Kg Design Life : 15a",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "GNSS导航与掩星测量卫星",
+        "url": "https://sat.huijiwiki.com/wiki/GNSS导航与掩星测量卫星",
+        "snippet": "GNOMES (GNSS导航和掩星测量卫星)是由PlanetiQ运营的商业卫星星座,通过全球导航卫星系统(GNSS)掩星测量收集大气数据。第一颗GNOMES卫星于2020年9月发射。  GNOMES实验微型卫星质量约为30公斤,由科罗拉多州博尔德市的BCT(蓝峡谷技术公司)使用XB总线制造。该航天器是三轴稳定的,并跟随最低点。  通信:每颗GNOMES微型卫星将携带单个x波段发射机下行数据并进行遥测、跟踪和指挥(空间到地球)。本变送器为BCT(蓝峡谷技术公司)提供的SDR-X型号,传输特性如表1所示。",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "“Exquisite” Micro-Nano Satellite ",
+        "url": "https://www.sast.net/product/23.html",
+        "snippet": "“Exquisite” Micro-Nano Satellite is “modularized, standardized and componentized designed, based on the concepts of “simplified to perfection, precise to Perfection, ingenious to perfection and Sincerity to permanent ”. It is adapted to various payloads and satisfy the usage requirements of multiple applications. We can provide all-in-one solutions and humanized human interface to the users, share interests with our cooperating partners and create maximum benefits for customers. Platform Platform Mass: 20kg Platform Power: ≤25W Adaptable Orbit: 400~1200km Attitude Control: three-axis stabilization, zero-momentum control Pointing Accuracy: ≤0.3°(3s) Slew Rate: ≤0.05°/s(3s) Data Downlink: up to 100Mbps Propulsion: cold gas, 6@0.1N thrusters ( optional ) Telemetry: USB, uplink 2000bps, downlink 4096bps Battery: 10Ah Lifetime: 3 years Platform Features Wide range of orbit adaptabili Wide range of application adaptability Integrated design of platform payload Standardized, modularized, design High real-time operation system Component based software kit Fast manufacture and test",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  },
+  "gyroscope": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "MEMS gyroscopes based attitude determination experiment of ITASAT satellite - Project description and initial results",
+        "url": "http://www.researchgate.net/publication/289219199_MEMS_gyroscopes_based_attitude_determination_experiment_of_ITASAT_satellite_-_Project_description_and_initial_results",
+        "snippet": "MEMS gyroscopes based attitude determination experiment of ITASAT satellite - Project description and initial resultsCommercial off-the-shelf (COTS) electronic components and sensors are being considered for space applications due to their low cost and availability. Combined with a careful mission definition, component characterization and radiation shielding and hardening techniques, these devices are enabling an increasing number of micro and nano satellite missions. The ITASAT-1 is the Instituto Tecnológico da Aeronautica (ITA)'s first academic satellite and can be classified as a micro-satellite with technological purposes. The project is inbounds of the Brazilian Space Agency (AEB)'s Small Technological Satellite Development Program and is at the beginning of its three year development schedule. The satellite's main purpose is to relay data from data collection platforms, such as environmental stations, to receiving ground stations. The current status of the project indicates the satellite will be spin stabilized and will have a polar orbit. Orientation and angular rate estimation for the attitude control system will be based on vector measurements provided by a sun sensor and a 3-axis magnetometer. The satellite will also carry a payload of scientific experiments, which includes the authors' experiment, described in this paper. The proposed experiment is an instrument to be integrated at ITASAT that will combine data from MEMS gyrometers with the attitude information provided by this satellite's onboard computer using a Kalman Filter technique as an attempt to obtain improved estimates of orientation and sensor's bias. Physically the instrument will consist of a small aluminum box which will carry four tetrahedrally mounted MEMS gyrometers and an embedded custom built data acquisition and processing board, based on an analog-to-digital converter and a microcontroller unit. The board will also integrate a power conditioning system to provide voltages to the in",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "MEMS gyroscope for attitude propagation and determination for nanosatellites",
+        "url": "http://ieeexplore.ieee.org/document/8303036/",
+        "snippet": "MEMS gyroscope for attitude propagation and determination for nanosatellitesPosition measurementSatellitesKalman filtersSensorsSunGyroscopesSpace vehiclesCubesat is a nano-satellite system standard, where a nano-satellite has structure, power, telemetry, payload among other subsystems, however, it fits up to 1.3 kilograms and 10cm×10cm×10cm modules [1]. Nano-satellites present flexibility in design; in recent years there are several proposals on how to implement the subsystems. The resolution continued to improve, which in turn lead to the need for higher accuracy pointing. They push the bounds of small size and low cost developed to provide cheap access to space and used primarily by universities, these satellites are measured in the tens of centimeters, weigh between one and ten kilograms, and usually cost in the tens of thousands of dollars.Department of Electrical Engineering, Al-Azhar University, 1 Al Mokhaym Al Daem, Nasr City, Cairo, Egypt. Postal code, 11651;Department of Electrical Engineering, Al-Azhar University, 1 Al Mokhaym Al Daem, Nasr City, Cairo, Egypt. Postal code, 11651;Departdoi:10.1109/ACCS-PEIT.2017.8303036",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "LINS TECH ",
+        "url": "https://en.lins-tech.com/",
+        "snippet": "ENABLE THE GLOBAL ADOPTION OF MEMS INERTIAL NAVIGATION SYSTEMS DESIGNED AND MANUFACTURED IN CHINA A sensor system integrator integrating data, software and services MEMS IMU GNSS/INS FIBER OPTIC GYROSCOPE RATE TABLE MEMS Gyroscope LINS TECH RECOMMENDED PRODUCTS LINS313 IMU with Range: Gyroscope ± 500°/s Accelerometer ± 16g Range: gyroscope ± 500°/s, accelerometer ± 16g Zero bias instability: gyroscope 2 °/h accelerometer 20ug View Details LINS620 IMU WithTriaxial gyroscope, range ± 450° / s Range: gyroscope ± 450°/s, accelerometer ± 20g Zero bias instability: gyroscope 1 °/h accelerometer 20ug View Details MS-6222 High precision MEMS INS Support BDS, GPS, GLONASS, Galileo and QZSS full-system multi-frequency points, support the Beidou 3satellite system MS-6222 is a high-precision MEMS combined navigation system independently developed by LINS Technology. It has built-in self-developed high-precision MEMS IMU (inertial measurement unit) and self-developed high-precision dual- antenna GNSS module. It adopts multi-source Kalman filter fusion algorithm, which can provide continuous and reliable high-precision positioning and navigation information in complex environment. View Details MM-6322 High precision MEMS INS with Adaptive static / dynamic alignment MM-6322 is a module-level MEMS combined navigation system independently developed by LINS Technology. The built-in MEMS IMU (inertial measurement unit) and high-precision dual antenna GNSS use multi-source fusion Kalman filter algorithm, which can provide continuous and reliable high-precision positioning and navigation information in complex environment. View Details LINS-F70 FOG with Zero bias stability:<0.02°/h Range:±500°/s Zero bias stability:≤0.05 °/h Zero bias repeatability:≤0.05 °/h View Details LINS-F98 FOG with Zero bias stability:<0.008°/h Range:±500°/s Zero bias stability:≤0.015°/h Zero bias repeatability:≤0.015 °/h View Details MEMS inertial chip expert!",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "MEMS gyroscope for attitude propagation and determination for nanosatellites",
+        "url": "http://www.zhangqiaokeyan.com/academic-conference-foreign_meeting-284870_thesis/0705016377802.html",
+        "snippet": "MEMS gyroscope for attitude propagation and determination for nanosatellitesPosition measurementSatellitesKalman filtersSensorsSunGyroscopesSpace vehiclesCubesat is a nano-satellite system standard, where a nano-satellite has structure, power, telemetry, payload among other subsystems, however, it fits up to 1.3 kilograms and 10cm×10cm×10cm modules [1]. Nano-satellites present flexibility in design; in recent years there are several proposals on how to implement the subsystems. The resolution continued to improve, which in turn lead to the need for higher accuracy pointing. They push the bounds of small size and low cost developed to provide cheap access to space and used primarily by universities, these satellites are measured in the tens of centimeters, weigh between one and ten kilograms, and usually cost in the tens of thousands of dollars.Khaled GaberSayed NagyAmal ZakiInternational Conference on Advanced Control Circuits Systems",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "MEMS in Space – A New Technology Advancing from Flight Experiment to Proven COTS Product",
+        "url": "http://digitalcommons.usu.edu/smallsat/2009/all2009/75",
+        "snippet": "MEMS in Space – A New Technology Advancing from Flight Experiment to Proven COTS ProductOver the past 25 years, SSTL has shown that Small Satellites are an effective alternative to larger missions. To remain competitive, however, these spacecraft need to fit more and better functionality into the same low mass, low volume envelopes that allow them to be launched at low cost. Micro-electrical-mechanical systems (MEMS) is an advanced technology that addresses this need and an area that is presently developing rapidly. Atlantic Inertial Systems' RRS01 MEMS rate sensor was developed for terrestrial applications but has since been found to be suitable for space flight. This compact, light-weight unit has already been shown to be very robust in military applications and has a long lifetime owing to the design of resonating silicon ring at the heart of the sensor. Silicon-wafer mass production techniques are employed, bringing all the benefits of production repeatability as well as low cost and a short lead time. SSTL has developed an inertial sensor module, incorporating this technology that will fly on 5 missions over the next few years. This product builds on the results from 3 previous missions where SSTL has flown MEMS rate sensors, including the RRS01. NigeriaSat-2 uses this inertial sensor to supplement star tracker measurements in attitude estimation, while de-tumbling and Sun-acquisition is the application on the Kanopus platforms. This paper describes the RRS01 MEMS rate sensor and its use in SSTL's inertial sensor module. Results will be presented from flight experimentation and environmental testing that has been undertaken by SSTL to qualify this technology for use on its customers' satellite platforms as well as its own. The application of this MEMS technology to various missions is also discussed.Carrel, AndrewAlderton, Paul",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  },
+  "reaction_wheel": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "Yaw phase mode attitude control using Z wheel for LEO microsatellite ",
+        "url": "https://xueshu.baidu.com/usercenter/paper/show?paperid=5c7b4cd53a26137e7c3051728f978e9f",
+        "snippet": "Yaw phase mode attitude control using Z wheel for LEO microsatellite 来自Semantic Scholar  喜欢0 阅读量: 32 作者: A M Si Mohammed , M Benyettou , A Boudjemai , Y Hashida , M N Sweeting 摘要: A control system is proposed for a low Earth orbit gravity gradient stabilised microsatellite using Z wheel. The microsatellite is 3-axis stabilized using a yaw reaction wheel, with dual redundant 3-axis magnetorquers. Two vector magnetometers and four dual sun sensors are carried in order to determine the full attitude. The attitude was estimated using an Euler angles (small libration version) on based extended Kalman filter (EKF). After the satellite has been detumbled and deploy the gravity gradient boom, in order to have the accurate Nadir pointing we will use the Z zero-bias mode controller. The Z momentum wheel will be damped by the magnetorquers. This paper describes the attitude determination and control system design of LEO microsatellite using Z reaction wheel for yaw phase mode control and Z disturbance cancellation during X thruster firings for orbit maneuvers. 关键词: LEO Z wheel attitude control magnetorquer microsatellite modelling simulation yaw 被引量: 4  年份: 2007",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Microsatellite Reaction Wheels",
+        "url": "http://www.rocketlabusa.com/assets/Uploads/60-MNMS-product-sheet.pdf",
+        "snippet": "microsatellite reaction wheels (rw3-0.06) sp e cif icati ons momentum    nominal: 0.06 nms            peak: 0.18 nms (at 28 v supply) torque       ±20 mnm at 0.12 nms (at 28 v supply) control mode      speed or torque with built-in control cpu command / telemetry    rs-485, can, ±36 v fault tolerant mechanical      dimensions: 77 mm x 65 mm x 38 mm       mass: 226 g supply voltage    nominal:",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Momentum unloading of Smart Reaction wheels with magnetic torquers",
+        "url": "http://www.researchgate.net/publication/277264433_Momentum_unloading_of_Smart_Reaction_wheels_with_magnetic_torquers",
+        "snippet": "Momentum unloading of Smart Reaction wheels with magnetic torquersThis paper deals with the attitude control of a microsatellite for multi-mission applications in sun-synchronous orbits. The microsatellite is three-axis stabilized by means of three lightweight reaction wheels. In this paper, the wheel momentum dumping with magnetic torquers is analyzed. In particular, control techniques are developed that simultaneously perform the wheel momentum dumping and guarantee the required attitude control accuracy. To this end, a mathematical model is used that considers the variation of the Earth's magnetic field along the orbit. The effectiveness of proposed control techniques is numerically tested using a code that simultaneously integrates the microsatellite orbital and attitude dynamics.",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "SSC99-XI-4 An Attitude Control System for a Low-Cost Earth Observation Satellite with Orbit Maintenance Capability ",
+        "url": "https://xueshu.baidu.com/usercenter/paper/show?paperid=1ea997ee7acc49c7764c91112a098cbc",
+        "snippet": "Near-minimum-time eigenaxis rotation maneuvers using reaction wheels A near-minimum-time (near-maximum-acceleration/deceleration) control technique is presented to rotate a spacecraft around its eigenaxis (shortest angular p",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "PROPOSAL FOR A NEW HYPER SPECTRAL  IMAGING MICRO SATELLITE:  SVALBIRD ",
+        "url": "http://kho.unis.no/doc/SVALBIRD.pdf",
+        "snippet": "f. sigernes et al.: proposal for a new hyper spectral imaging microsatellite: svalbird                page 1 of 23  proposal for a new hyper spectral  imaging micro satellite:  svalbird  fred sigernes 1,  udo renner 2,  stephan roemer 2,  jörn­hendrik bleif 2,   dag arne lorentzen 1,  stefan claes 1,  reidar  nordheim 3,  frank johannessen 3,  veronika ekstrand 3,   and sten­christian pedersen 3  1 university courses on svalbard (unis), box 156, n­9171 longyearbyen, norway.  2 technical university of berlin, institute of aerospace, marchstr. 12, d­10587 berlin, germany.  3 kongsberg satellite services, svalbard station (svalsat), box 458, n­9171 longyearbyen, norway.  abstract. this document describes a proposal to construct and launch a new generation of polar orbiting  microsatellites for earth observation. the project is a joint venture with the technical university of berlin (tub),  university centre on svalbard (unis) and svalsat.  the proposed microsatellite is designed for interactive  earth observation using a hyper spectral imager. the mission objective, the final configuration of the satellite, the  ground segment, the operation, and the total cost of the project is presented.  1. introduction  the development of microsatellites has during the last decades evolved to be a cost efficient  alternative in remote sensing.",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  },
+  "broadband_payload": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "LeoSat",
+        "url": "http://www.nstl.gov.cn/paper_detail.html?id=b5db4824915b66186378dac427d8c8f0",
+        "snippet": "1.By sending data \"end to end,\" LeoSat claims its future network cannot be hacked 2.LeoSat is working with Thales Alenia Space to develop the network; it has signed preliminary deals with customers, and has found investors in SKY Perfect JSAT and Hispasat 3.FCC approves LeoSat for a 78 Ka-band satellite Internet constellationSpace systems forecast. Satellites & spacecraft",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Satellite Communications Toolbox Release Notes",
+        "url": "https://ww2.mathworks.cn/help/satcom/release-notes.html",
+        "snippet": "Satellite Link Budget Analyzer App: Time-varying satellite link budget enhancements The time-varying Satellite Link Budget Analyzer app now has these capabilities. Export a link budget table to the MATLAB ® workspace or an Excel spreadsheet. Configure satellites and ground stations in the app to: Add gimbals to satellite or ground station. Transmitters and receivers are mountable on the gimbal . Define the mounting location and mounting angle for transmitters, receivers, and gimbals. Apply the visibility mask constraints on ground stations by configuring MaskElevationAngle  and  MaskAzimuthEdges for more precise access analysis. Steer a phased array antenna mounted on a transmitter or receiver, a satellite, or a gimbal to point at a desired target. For a workflow example on how to design and analyze satellite link budget for satellites in motion, see App-Based Time-Varying Satellite Link Budget Analysis . Estimate Galileo Receiver Position Generate Galileo ranging codes and Galileo waveforms Generate DVB-S2X Super-Frames for Formats 5 to 7 Modulate signal using CPM technique specified in DVB-RCS2 standard Recover bits for DVB-RCS2 CC-CPM format signal Measure BER in optical communication system using SDA OCT standard NR NTN Examples Enhancement: Configure NR NTN CDL channel Measure 5G NR PUSCH throughput over NTN channel Calculate propagation losses as per latest ITU-R P.618-14 recommendation CCSDS SCPPM Decoder Enhancements: Select decoding algorithm and improved performance CCSDS Telecommand Enhancement: Supports CCSDS 231.0-B-4 Satellite Scenario Enhancement: Calculate line-of-sight access with moon obstruction Functionality being removed or changed R2025b Bug Fixes Quality and stability improvements R2025b delivers quality and stability improvements, building on the new features introduced in R2025a.",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "https://new.qq.com/rain/a/20230825A07VJ300",
+        "url": "https://new.qq.com/rain/a/20230825A07VJ300",
+        "snippet": "自2015年以来,近地轨道(LEO)宽带高通量卫星迎来发展浪潮,新一代卫星互联网星座的发射及生产成本更低,组网规模大,旨在为全球提供更高速率、更低时延的卫星互联网接入服务。 从“星链”(Starlink)到一网(OneWeb),再到卢森堡LeoSat星座和加拿大Telesat星座,各大参与者都在积极争夺市场份额。然而,这场竞争不仅仅是技术和资金的较量,还面临无线电频谱资源的有限性挑战。 图为:截至2022 年,星链2代星座计划发射的3万颗卫星的可视化图示。不同的子星座用不同的颜色表示。图源:欧洲南方天文台(ESO) 卫星通信主要依靠无线电频谱进行信息传输。简单来说,它像“通道”一般连通卫星和地面设施,使得卫星与地面之间可以进行通信、测控和数据传输。卫星通信使用到的频段有很多,涵盖L、S、C、Ku、Ka等频段。 一般来说,频段越低,电波进入雨层中引起的衰减越小,绕射能力越强,对终端天线的方向性要求也低,较适合用于移动通信环境,但缺点是带宽较小。而频段越高,情况正好相反。早期使用的L、S频段就处于低端,传递话音、文字等低速信息不成问题,但很难满足当今社会多媒体视频等宽带内容的传输需求。相较于低频段,Ku和Ka频段的卫星通信的频率范围更宽,能够更好地满足高清视频、互联网和物联网等相关通信的传输需求。 然而,需要注意的是,无线电频谱资源是有限的。根据中国通信学会的调研报告显示,如图所示,经过多年的发展,能够单独使用、实现全球覆盖的L、S、C频段几乎被使用殆尽。Ku频段在近年来也已经显示出明显的饱和迹象,截至今日,“星链”在Ku频段已经部署了将近5000颗卫星,并且这些卫星主要集中在近地轨道。这种大规模的部署不仅占用了大量的频谱资源,还可能导致信号干扰,特别是在高流量的地区。一网的部署也进一步加剧了Ku频段的饱和。尽管其在轨卫星数量(634颗)不及“星链”,但其目标是实现全球覆盖,这意味着一网的卫星将在全球范围内广泛分布,进一步压缩了Ku频段的可用资源。因此,Ka频段成为下一步争夺的重点。 图为:卫星通信使用无线电频率概况 图源:低轨卫星通信网络领域国际竞争:态势、动因及参与策略 2019年世界无线电大会(WRC-19)为非对地静止轨道(non-GSO)卫星星座建立新“里程碑”。卫星网络资料7年规则期在2021年1月1日前到期的星座计划,则以该日期作为“里程碑”起始日期,否则以卫星网络7年规则期限作为“里程碑”起始日期。",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "太空互联网:大容量、低延迟LEO卫星用户和地面终端中的RFIC进展 ",
+        "url": "http://www.chinaaet.com/article/3000157171",
+        "snippet": "卫星通信(satcom)是一种成熟的语音、视频和数据传输方式,在所有主要轨道(包括地球同步赤道轨道GEO、中地球轨道MEO和LEO)上广泛使用。卫星通信被认为是传输GPS导航信号、天气信息、电视广播、语音、数据的有效手段,同时也用于成像和科学应用。承诺提供高速互联网连接的新一波计划已经围绕LEO卫星星座展开,它将为下一代互联网通信提供低延迟、高容量的宽带连接。 LEO连接——通向成功之路 在持续部署5G蜂窝网络方面,LEO卫星发挥着重要作用。卫星网络越来越多地参与到3GPP标准化中,其在未来网络中的预期作用早就在研发当中。2017年,3GPP标准机构启动相关活动,以了解卫星通信网络在5G连接中的可行性。通过3GPP标准第15、16、17和18版的发布,已有多种活动来支持卫星网络的集成。LEO卫星可以为服务欠缺的地区提供大范围覆盖,可以为移动中的人们提供连续服务,可以连接到机器到机器(M2M)/物联网(IoT)设备,而且是一条值得关注的具有成本效益的5G升级途径。 下一代LEO系统将在距离地球表面500公里到2000公里的轨道上运行,实现比过去的卫星网络更具技术优势的解决方案。如此接近地球意味着它们将能提供更低延迟的连接,这对于消费类或商业使用场景(如互联网游戏或实时控制工业/医疗设备)非常重要。LEO卫星的延迟约为50ms(下一代技术会将此延迟改善到20ms以下),而GEO则为700ms。 LEO卫星的一个关键推动因素是,由于轨道较低,其辐射暴露量要低得多。这很重要,因为这意味着可以放宽昂贵且有时令人望而却步的抗辐射测试要求。由此将产生规模经济性,现在建造LEO卫星的成本已大大降低。更少的辐射意味着有更广泛的半导体工艺和更多的元器件可供使用。 鉴于轨道较低,预计部署的卫星数量会多很多。此类卫星的平均寿命将比以前的类似卫星短得多。也许经过5到8年,这些卫星就会脱离轨道并需要替换。LEO卫星必须具有成本效益才能支撑卫星和替代卫星的发射。 随着LEO宽带连接业务开始变得强大,所有这些趋势引起了行业监管机构的注意。回忆1990年代,这种互联网业务是多家公司的目标,但遗憾的是,由于部署成本高且需求有限,它以失败告终。快进到今天,半导体技术有了长足进步,能够提供不同以往的性能和集成度。再加上相对偏远或服务欠缺的地方对高速、低延迟互联网连接的需求急剧增长,以及卫星通信与5G标准的整合,使得未来的LEO星座处在一个好得多的基础之上,取得成功的可能性更大。",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "NETWORLD 2020 SATCOM WG",
+        "url": "https://www.networld2020.eu/wp-content/uploads/2019/11/satcom-ss-whitepaper_v1_final.pdf",
+        "snippet": "1.2 pointing to new horizons 2 societal and economic vision: sustainability 3 challenges and potential solutions 3.1 spectrum usage 3.2 radio access network: beyond 5g and 6g 3.3 network function virtualization 3.4 optical based satellite communications 3.5 software defined payloads 3.6 machine learning for satcom 3.7 new constellations and system architectures 3.8 antennas technologies 3.9 security 4 references 3 4 5 5 6 8 9 9 10 12 13 15 16 17 19 21 24 version 1.0 25/11/2019 contributors and editors airbus ds: philippe boutry, matthieu dollon, oriol vidal avanti: simon watts cttc: ana perez-neira, miguel angel vázquez, alexis dowhuszko dlr: tomaso de cola, ramon mata calvo, christian fuchs fraunhofer iis: rainer wansch integrasys: jose manuel sanchez ses: alexdander geurtz tas-f: nicolas chuberre, cyril michel, university of bologna: alessandro vanelli-corali universität bundeswehr münchen: andreas knopp, thomas delamotte university of genoa: mario marchese university of luxembourg: symeon.chatzinotas, eva lagunas university of rome: michele luglio university of surrey: barry evans vtt: marko höyhtyä. editors: cttc: ana perez-neira, university of bologna: alessandro vanelli-corali. version 1.0 25/11/2019 executive summary this white paper reports the research challenges that the networld2020 satcom working group considers strategic to be addressed in the next decade in order to allow a full exploitation of the satellite component in support of the europe's ambition to deploy smart and sustainable networks and services for the success of its digital economy. in this scenario, the satellite component, also known as non-terrestrial network (ntn) in the framework of the 3gpp standardization development, has already been included as an important element i",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  },
+  "ttc_transceiver": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "Flexible S-Band TT&C (Telemetry, Tracking, and Command) for Small Spacecraft in LEO",
+        "url": "http://digitalcommons.usu.edu/smallsat/2014/Poster/5",
+        "snippet": "The increasing demand for commercial and institutional missions with smaller spacecraft has been a catalyst in the development of smaller and higher efficiency technologies for space applications. Additional pressure from ever evolving standards and the need to adapt to conditions in-flight (when necessary) has been driving the development of a new generation of small, flexible products able to modify in-flight the operational parameters. The S-Band TT&C transceiver presented in this paper is based on ECSS class-3 component selection and represents the latest generation of products developed by COM DEV in its Aylesbury facility in Europe. The class-3 philosophy combined with exhaustive testing has been employed to verify the equipment's ability to function in space and achieve the high degree of flexibility required for the type of missions this product range is targeting. Careful component selection is also used to enable a route to miniaturization leading to an S-Band TT&C transceiver with mass of 2.2 lbs, and a volume envelope of 7 x 5.5 x 1.8 in. The product architecture and characteristics are presented in this paper together with some of the available missionspecific options focused around mission architects needs to evolve and adapt missions after launch. Figure 1: STC-MS03 TransceiverIraklis HatziathanasiouColin McLaren",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "A New Generation of TT&C Transmitters with Onboard Frequency Programmability Feature",
+        "url": "http://www.nstl.gov.cn/paper_detail.html?id=48d1f0046cf32ec6e4764b9ad944a782",
+        "snippet": "The paper presents specifications, architecture, new design concepts and challenges faced and resolved during hardware realization of on-orbit frequency programmable C-Band Telemetry and Ranging transmitter developed for Indian GEOSAT Programme. The transmitter can be programmed to on-board C-Band frequency (4.185 GHz-4.2 GHz) with a resolution of 610 Hz by issuing a 16 bit command from ground station. It uses digital programming capability of Ultra CMOS based PLL Synthesizer chip to program the carrier frequency. Conventional TT&C transmitters do not provide flexibility to the satellite operator to change it's transmit frequency at the later stage in view of in-orbit interference. Programming concept will enable the mission to re-program on-board TT&C frequencies in case of interference from co-located satellites.Himani B SKhan AfzaalKosuru Sai MalleswarSirshendu DasRahul SharmaSrinivasa Rao GSuman Valke RRamana D VSankaran MJournal of spacecraft technology",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Automation Approach for Ease of Productionization of C-band Receiver Packages of TT&C Transponders for ISRO Missions",
+        "url": "http://www.researchgate.net/publication/321912624_Automation_Approach_for_Ease_of_Productionization_of_C-band_Receiver_Packages_of_TTC_Transponders_for_ISRO_Missions",
+        "snippet": "Production mode of Spacecraft subsystem is the requirement in today's era. To meet the organizational goal of 10–12 Spacecrafts per annum, these packages are being realized in production mode with external vendors support. Spacecraft involve many subsystem packages such as Controls, Power, RF, sensors etc. apart from payloads. Telecommand, Telemetry and Ranging are the critical operations performed using TT&C transponder onboard the Spacecraft. C-band is basically employed to cater for GEO missions for which extensive ground based characterisation to be carried out. Standard manual testing of subsystems are more prone to errors/ fail ures due to manual interventions at multiple times. The manual operation for the complete characterization of packages involves testing at various temperatures and under Thermovacuum before integration into Spacecraft. Further the turnaround time for testing of cards and pa ckages leads to overall delay. The automation of the same leads to increase throughput result ing in productionisation of the same catering to multiple satellite testing with minimum scope for errors. Further advanced safety featured, test report generation, statistical analysis and intermediate warning provides added advantage of completing multiple operations in shortest possible time. This has given a significance rise in overall production through put of C-Band TT&C RF C-Band Receiver under production. The design and deve lopment of this Automated Test Equipment involves interface box design, interconnections and the development of system software. This paper presents the system configuration, implementation details and usage of this Automated Test Equipment for the Test and Evaluation of C-Band Receiver packages for present and future spacecrafts.Kamaljeet Singhsmrutiselvinirmal6th Int conference on Product Life Cycle , Modeling, Simulation and Synthesis",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "A new circularly polarized biconical horn for spacecraft TT&C",
+        "url": "http://www.semanticscholar.org/paper/1c22cf48b5d1e7e10c8f07165f6f4e60133c0a8e",
+        "snippet": "In the early days of space exploration simple monopole antennas were used in stateof-art spacecraft systems. Time changes and so does the requirements and new compact, cost effective and high performing antenna systems need to be developed. Many of the current omnidirectional antennas for space are complex, hard to manufacture and thus very expensive. In this thesis we will study a mechanically simple coaxially fed biconical antenna and evolve the design using 21th century methods that has not been applied to the topology before. We propose a Right Handed Circular Polarized (RHCP) Toroidal Low Gain Antenna (TLGA) that can be used for dual band Telemetry, Tracking and Command (TT&C) in spacecraft and satellite systems. The antenna is designed for single element operation whereas most current space TLGAs require two elements, one for the receiving chain (RX) and one for the transmitting (TX). The commonly used profile for the biconical antenna is the straight. In this thesis, we investigate a set of other profiles, which are used in the design of horn antennas, but for the bicone antenna which at a fundamental level is a broadband dipole. We also propose to use a new method for beam shaping and side lobe reduction by employing a smooth profile that is spline-defined and stochastically optimized. This represent a new development of the bicone antenna but the method has been successfully applied to e.g. state-of-the-art horn antennas in the Square Kilometer Array (SKA) project. Furthermore, a three layer meander type polarizer is designed, using a very robust flame resistant fibreglass substrate (FR4). The polarizer will be cleverly integrated in the profile of the antenna to provide the required mechanical stiffness for a spacecraft launch. The electrical design of the antenna is also prepared for the harsh environment of space where e.g. thermal mismatches can be accounted for by using a capacitively coupled coaxial excitation. The design also allows for an outer laye",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "Optical Tracking Telemetry and Commanding (TT&C) for Small Satellites",
+        "url": "http://www.researchgate.net/publication/228690027_Optical_Tracking_Telemetry_and_Commanding_TTC_For_Small_Satellites",
+        "snippet": "This paper presents information on the current state of technology and potential subsystem and operational concepts to allow the use of low power optical communication systems to perform tracking, telemetry and commanding (IT &C) for small satellites. The mantra of 'smaller, faster, better (& cheaper)' has been realized, at least partially, for many aspects of small satellite design, construction and operations. Most small spacecraft systems have become smaller, lighter and more power efficient while offering greater performance. Unfortunately, one area that has not followed this general trend is IT &C. In many ways, this situation takes on greater significance due to the successes in other areas relating to processors, memory and sensor capability. Technology improvements in these areas have increased the capabilities of small satellites to collect, process and store data on-board the satellite to such a point that the ability of the spacecraft to generate data has outpaced its ability to communicate it to the ground. One approach to resolving this situation is to make use of optical communications technology for IT&C.Michael EnochSabrina HerrinLt Roberta ColEwartDennis Mansell",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  },
+  "gnss_receiver": {
+    "enabled": true,
+    "provider": "dashscope_websearch",
+    "results": [
+      {
+        "title": "Trimble GNSS接收机 R9s 说明书用户手册.pdf 2页",
+        "url": "https://m.book118.com/html/2026/0510/5230242001013212.shtm",
+        "snippet": "技术指标 trimbler9s gnss接收机 可扩展的gnss模块trimble360接收机 ®trimbler9s接收机具有强大的trimble360接主要特点 trimbler9s接收机是一款旨在向测量人员提 供大功能和灵活性的gnss接收机.trimble收机技术,能够支持来自所有现行的和规划中 在trimbler9s接收机中提供的是一套独特和的gnss星座和增强系统的信号.使用了两个 全面组合的技术.集成的trimblemaxwell™6芯片组,trimble►用trimble360接收机技术进行先进的卫 r9s能够提供其它机型无法比拟的440个星跟踪 把trimblecenterpoint™rtx,trimblexfill™gnss通道.对于在gnss方面进行了明智投►方便的前面板显示和配置 和trimble360技术集成到该接收机系统中,资的经营者,trimble可使他们充满信心地面® 为测量人员的模块化需求提供了一个优异的对今天,迎接未来.►支持bluetooth,以太网,串口和usb口 选项.►内部数据记录和外部驱动 多种应用的智能化 选项和升级►多种数据文件格式 trimbler9s接收机的紧凑外形,低功耗和强 trimbler9s接收机平台允许您在需要的时候大功能,成为一个理想的组合,支持广泛的高►trimblecenterpointrtx在任何地方都 能提供rtk等级的精度,不需要基站或 购买您所希望的选项.无论您是只需要一个简精度定位的应用,包括: vrs网 单的接收机进行后处理,还是需要一个基站接 收机传送rtk改正数据,需要一个流动站进►rtk和rtx流动站►trimblexfill技术在信号连接中断期间仍然 行移动定位,或是需要全面的基站和流动站能►移动外业基站能提供无缝的rtk覆盖 力,trimbler9s接收机都可以扩展性能,满 足您的需求.您也可以随时升级,这意味着您►采集后处理数据 投资的技术可以跟随您的需要而发展.熟悉的trimbleweb用户界面提供全面的接收 状态,配置,数据访问以及多种安全等级和 trimblecenterpointrtx 访问控制. 在任何地方,不需要使用当地基站或 trimblevrs™网,trimblecenterpointrtx为了便于进行简单的手工配置,trimbler9",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "GNSS卫星共视接收机使用维护说明书.pdf 25页",
+        "url": "https://m.book118.com/html/2026/0130/5033131041013114.shtm",
+        "snippet": "gnss卫星共视接收机 使用维护说明书 2023年10月 目录 1概述1 2引用文件1 3主要技术参数2 3.1功能说明2 3.2性能指标2 3.3接口说明3 3.4环境适应性4 4设备组成,结构特征及其工作原理4 4.1设备组成4 4.2工作原理5 4.3设备结构尺寸及重量8 5安装及调试9 5.1主机安装9 5.2天线安装位置选择9 5.3天线的安装10 5.4主机调试11 6使用及操作11 6.1外观检查11 6.2设备接口说明11 6.3设备工作使用流程12 7维护,保养13 i 8故障分析与排除13 9安全防护措施及注意事项14 10运输,贮存15 11国产化控制15 11.1公司研发实力15 11.2元器件,组件自主可控15 11.3软件自主可控情况21 12其他22 ii 1概述 gnss卫星共视接收机接收北斗,gps等卫星信号,内置高性能铷钟,利 用卫星共视技术实现远距离高精度时间频率测量,设备可接收外部10mhz, 1pps信号,输出1pps,时码等信号,计算本地卫星钟差,保存ggtts标准共 视文件,通过各个站点的卫星共视文件,计算出站间相对时间频率偏差. 2引用文件 gjb150《军用设备环境试验方法》 gjb2242-94《时统设备通用规范》 gjb2786a-2009《军用软件开发通用要求》 gjb2991a-2008《b时间码接口终端通用规范》 gjb367a-2001《军用通信设备通用规范》 gjb368b-2009《装备维修性工作通用要求》 gjb438b-2009《军用软件开发文档通用要求》 gjb450a-2004《装备可靠性工作通用要求》 gjb451a-2005《可靠性维修性保障性术语》 1 gjb900-1990《系统安全性通用大纲》 gjb9001b—2009《武器装备质量体系认证证书》 gjb/z94-1997《军用电气系统安全设计手册》 gjb/z99-1997《系统安全工程手册》 3主要技术参数 gnss卫星共视接收机功能,指标,接口及使用环境如下: 3.1功能说明 1)具备跟踪bdsb1i,b1c,b2a,b3i,gpsl1c/a,l2p信号,glonass p1,p2信号,galileoe1,e5a信号的功能; 2)通道数:≥216; 3)测量精度:伪距精度10cm,载波精度1mm(rinex数据,共钟零基 线差分); 4)扼流圈天线增益:40dbi; 5)测量数据:cggttsv2e标准格式数据; 6)具备格式器钟和氢钟比对测量功",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "SinoGNSS 华测导航 M900 GNSS接收机使用手册.pdf",
+        "url": "https://m.book118.com/html/2026/0206/6022232051012100.shtm",
+        "snippet": "m900 gnss接收机使用手册.pdf 52页 内容提供方 : 28974635 大小 : 2.18 mb 字数 : 约3.1万字 发布时间 : 2026-02-07发布于广东 浏览人气 : 8 下载次数 : 仅上传者可见 收藏次数 : 0 需要金币 : ***金币 (10金币=人民币1元) sinognss华测导航 m900 gnss接收机使用手册.pdf  关闭预览 想预览更多内容,点击免费在线预览全文 免费在线预览全文  使用手册 m900gnssreceiverusermanual cnt-rcv-um003,rev1.1 comnavtechnologyltd.rev1.1 2021l519-31 扫描下载电子版说明书 m900gnss接收机使用手册核准表 核准表 修订署名日期 编写李京遥2022.06.01 复核 审批 文件编号当前版本发布日期 cnt-rcv-um003v1.12022.06.03 comnavtechnologyltd.rev1.1 m900gnss接收机使用手册修订历史 修订历史 版次更改时间 1.0新编2019-01-25 1.web端新增惯导,蓝牙,ddns,natapp,ngrok等功能的配置页面,新增在 1.1线升级功能;新增强静电环境下注意事项.2022-05-29 2.对产品规格进行了更新. comnavtechnologyltd.rev1.1 m900gnss接收机使用手册目录 目录 图片列表iii 章节1.前言1 1.1简介1 1.2本手册的使用1 1.3免责声明2 1.4联系方式2 章节2.产品概述3 2.1主机外观及主要特点3 2.2接口及指示灯说明4 2.3接线说明6 章节3.安装说明8 3.1主机安装8 3.2天线安装8 章节4.接收机设置9 4.1web设置9 4.1.1登录9 4.1.2设备信息9 主机信息10 状态信息10 位置信息11 卫星信息12 4.1.3主机配置14 卫星跟踪14 工作模式15 天线设置16 4g网络17 wifi网络18 蓝牙19 以太网设置20 惯导21 ddns22 0natapp23 1ngrok24 comnavtechnologyltd.irev1.1 m900gnss接收机使用手册目录",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "AT6558F:高性能BDS/GNSS多模卫星导航接收机SOC单芯片数据手册",
+        "url": "https://bbs.eeworld.com.cn/thread-1298420-1-1.html",
+        "snippet": "AT6558F:高性能BDS/GNSS多模卫星导航接收机SOC单芯片数据手册 AT6558F:高性能BDS/GNSS多模卫星导航接收机SOC单芯片数据手册[复制链接] AT6558F是一款高性能BDS/GNSS多模卫星导航接收机SOC单芯片,片上集成射频前端,数字基带处理器,32位的RISC CPU,电源管理功能。芯片支持多种卫星导航系统,包括中国的北斗卫星导航系统BDS,美国的GPS,俄罗斯的GLONASS,并实现多系统联合定位。 主要特征 支持BDS/GPS/GLONASS多系统联合定位和单系统独立定位 支持北斗二号/三号1-63号全部卫星 支持星历保存 支持配置保存 具备有源天线检测与保护 RTC和备份电路电源可低至1.4V 封装尺寸:QFN40,5mm×5mm×0.9mm 电源管理:内部集DCDC和LDO;支持2.7~3.3V单电源供电 功耗:BDS/GPS双模连续运行:~23mA@3.3V;待机:8uA(@3.3V ) 芯片应用 车载定位与导航 可穿戴设备 便携式设备,如手机、平板电脑",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      },
+      {
+        "title": "TersusGNSSInc. 用户手册 David30-TAP GNSS接收机 用户手册.pdf 100页",
+        "url": "https://m.book118.com/html/2026/0516/5320010201013213.shtm",
+        "snippet": "david30-tap gnss接收机用户手册.pdf 100页 内容提供方 : d26499578 大小 : 3.16 mb 字数 : 约7.43万字 发布时间 : 2026-05-17发布于广东 浏览人气 : 0 下载次数 : 仅上传者可见 收藏次数 : 0 需要金币 : ***金币 (10金币=人民币1元) tersusgnssinc.用户手册 david30-tap gnss接收机用户手册.pdf  关闭预览 想预览更多内容,点击免费在线预览全文 免费在线预览全文  选天硕,「准」没错技术参数如有更改,恕不另行通知.©2024tersusgnssinc.版权所有 选天硕,「准」没错技术参数如有更改,恕不另行通知.©2024tersusgnssinc.版权所有 注意:请在使用david30-tapgnss接收机前仔细阅读本协议.使用david30-tap gnss接收机的任何功能,即表示您同意接受本协议的全部条款. 感谢您使用天硕导航的david30-tapgnss接收机!本协议是您与苏州天硕导航 科技有限责任公司(以下简称\"天硕导航\")就使用david30-tapgnss接收机 和相关资料所签订的具有法律效力的协议.使用david30-tapgnss接收机的任 何功能,即表示您同意接受本协议的全部条款.如果您对本协议的条款内容有任 何疑问,请立即与我们取得联系.如果您不同意本协议的任一条款内容,请不要 天硕导航目前出于软件功能提升的目的和产品推广的需要,在用户使用天硕导航 产品时,提供用户天硕软件及相关资料的免费许可,但天硕导航不保证不改变软 件许可的收费标准,许可的费用将根据天硕导航说明或天硕导航官网 上公布的现时有效的价格计算.在您未按照约定支付许可的 费用之前,天硕导航将保留不再向您提供天硕软件和相关资料的权利.未经天硕 导航的允许,用户不得以任何方式向第三方转卖,或通过其他方式,利用天硕软 用户通过天硕导航或天硕导航的授权代表获得的天硕软件及相关资料,所有权均 归属于天硕导航,且天硕导航保留对其公司名称,产品名称,商标以及所有相关 文档和数据的专有所有权.用户同意,天硕软件中包含的所有技术,算法和过程 均构成商业秘密,用户将予以保护.用户不得对软件进行反向工程,反编译或反 汇编,也不得更改软件和用户文档中使用的图像.用户不得随意复制,修改,再 制造天硕导航提供的相关资料,无论是否修改或翻译成另一种语言,除非取得天 硕导航的许可.用户同意,如果用户违反本协议,将承担由法院裁定的损害赔偿 选天硕,「准」没错技术参数如有更改,恕不另行通知.©2024tersusgnssinc.版权所有",
+        "provider": "dashscope_websearch",
+        "doc_type": "web",
+        "source_priority": "P4"
+      }
+    ],
+    "note": "Web results should be checked by the review agent before use."
+  }
+}

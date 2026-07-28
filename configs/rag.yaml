@@ -1,0 +1,32 @@
+retrieval:
+  default_top_k: 6
+  vector_weight: 0.65
+  keyword_weight: 0.35
+  allow_web_search: true
+  local_first: true
+  web_search_min_local_score: 0.35
+
+embedding:
+  provider: openai_compatible
+  api_key_env: MONI_API_KEY
+  fallback_api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  model_env: OPENAI_EMBEDDING_MODEL
+  default_model: text-embedding-v4
+  batch_size: 16
+
+paths:
+  chunks_file: doc/chunks/chunks.jsonl
+  keyword_index_file: doc/indexes/keyword_index.json
+  vector_index_file: doc/indexes/vector_index.json
+  constraint_cards_file: doc/indexes/constraint_cards.jsonl
+
+web_search:
+  provider_env: SEARCH_PROVIDER
+  api_key_env: DASHSCOPE_API_KEY
+  fallback_api_key_env: MONI_API_KEY
+  endpoint_env: SEARCH_ENDPOINT
+  default_provider: dashscope_websearch
+  default_endpoint: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/mcp
+  max_results: 5
+  timeout_seconds: 30

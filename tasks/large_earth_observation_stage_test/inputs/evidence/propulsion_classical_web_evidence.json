@@ -1,0 +1,38 @@
+{
+  "maturity": "P4_web_context_for_classical_screening",
+  "review_status": "screened_not_qualified",
+  "queries": [
+    "NASA hydrazine monopropellant thruster characteristic velocity chamber temperature gamma chamber pressure 5 N",
+    "official 5 N hydrazine monopropellant thruster datasheet chamber pressure nozzle expansion ratio specific impulse",
+    "hydrazine monopropellant catalyst bed mass flux loading kg m2 s chamber length diameter 5 N thruster",
+    "official hydrazine propellant density 20 C NASA handbook"
+  ],
+  "selected_sources": [
+    {
+      "title": "Empirical and Computational Performance Prediction for Monopropellant Hydrazine Thruster Employed for Satellite",
+      "url": "http://www.nstl.gov.cn/paper_detail.html?id=a60d15bb7c9a0251a926bbfdd8bd7cca",
+      "use": "5 N hydrazine thruster and 3.45-24.14 bar inlet-pressure context"
+    },
+    {
+      "title": "Demonstration Testing of a Long-Life 5-Lbf MR-106L Monopropellant Hydrazine Rocket Engine Assembly",
+      "url": "http://doi.org/10.2514/6.2005-3954",
+      "use": "heritage pressure-fed hydrazine performance context"
+    },
+    {
+      "title": "Propellant Handbook",
+      "url": "http://www.researchgate.net/publication/235100611_PROPELLANT_HANDBOOK",
+      "use": "classical propellant physical-property and theoretical-performance context"
+    },
+    {
+      "title": "Propellant/Material Compatibility Program and Results",
+      "url": "https://ntrs.nasa.gov/api/citations/19770004254/downloads/19770004254.pdf",
+      "use": "NASA/JPL hydrazine material-compatibility context"
+    }
+  ],
+  "prohibited_use": [
+    "procurement approval",
+    "qualification evidence",
+    "hot-fire acceptance",
+    "exact catalyst-bed release dimensions"
+  ]
+}

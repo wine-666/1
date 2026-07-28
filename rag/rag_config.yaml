@@ -1,0 +1,8 @@
+source_dirs:
+  - ../doc/raw
+extracted_dir: ../doc/extracted
+chunks_file: ../doc/chunks/chunks.jsonl
+index_file: ../doc/indexes/keyword_index.json
+chunk_size: 1200
+chunk_overlap: 150
+top_k: 5

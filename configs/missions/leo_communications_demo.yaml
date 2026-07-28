@@ -1,0 +1,239 @@
+scenario:
+  id: leo_communications_demo
+  family: leo_communications
+  central_body: earth
+  maturity: stage_design_assumption
+  output_root: tasks/leo_communications_demo
+  mission_goal: Demonstrate LEO broadband ground communications and telemetry relay using an original mass-optimized smallsat architecture without copying an existing constellation satellite.
+  communication_context: Ka-band user link and S-band telemetry tracking and command links
+  propulsion_scope: correction_and_maintenance
+  required_delta_v_m_s: 80.0
+  propulsion_assumption: Launch vehicle performs orbit insertion; onboard propulsion supports correction, collision avoidance demonstration, and disposal reserve.
+  operations_scope_note: Single-satellite technology demonstrator; constellation capacity, handover, spectrum coordination, and production economics are outside this stage.
+  proposal_mode: ai
+  component_trade_evidence: tasks/leo_communications_demo/inputs/component_trade/model_component_trade.json
+  web_search_evidence: tasks/leo_communications_demo/inputs/component_trade/web_search_evidence.json
+  key_constraints:
+    - User communication and telemetry relay require ground-station access and antenna pointing.
+    - Broadband payload and TT&C operation are time-shared at this stage to control peak power and self-interference.
+    - Candidate component names are preliminary and require vendor datasheets, environmental qualification, and procurement review.
+    - This is a single-satellite demonstrator and does not claim Starlink-equivalent constellation capacity.
+  knowledge_queries:
+    - official small satellite star tracker gyroscope reaction wheel product datasheet
+    - official space GNSS receiver small satellite product datasheet
+    - official Ka band phased array software defined radio small satellite payload
+    - official S band TT&C transceiver small spacecraft product datasheet
+    - LEO communications satellite debris mitigation collision avoidance requirements
+    - official aluminum 7075 T6 elastic modulus aerospace material datasheet
+    - official Ti-6Al-4V elastic modulus spacecraft pressure vessel material datasheet
+    - spacecraft CFRP aluminum honeycomb panel stiffness material datasheet
+    - FR-4 PCB elastic modulus mechanical properties datasheet
+
+mission:
+  mission_name: Mass-optimized LEO broadband communications and telemetry relay demonstrator
+  unit_size: 12
+  mission_lifetime_days: 365
+  target_orbit: 500 km near-circular 53 degree inclination LEO
+  payload: Ka-band software-defined broadband user link and telemetry relay payload
+  model_file_name: tasks/leo_communications_demo/outputs/cad/leo_communications_mass_optimized.step
+
+platform:
+  class: unconstrained_volume_smallsat
+  sizing_mode: mass_optimized_unconstrained_volume
+  physical_assumptions:
+    battery_specific_energy_wh_kg: 140.0
+    battery_volumetric_energy_wh_l: 180.0
+    solar_array_specific_power_w_m2: 220.0
+    solar_array_specific_power_w_kg: 80.0
+    stowed_solar_array_thickness_mm: 4.0
+    power_electronics_fixed_mass_kg: 0.6
+    power_electronics_volume_l: 0.4
+    propellant_density_kg_l: 1.00
+    tank_fill_fraction: 0.85
+    propulsion_hardware_bulk_density_kg_l: 1.20
+    subsystem_bulk_density_kg_l: {payload: 0.80, telecom: 1.00, adcs: 1.00, cdh: 0.80, thermal: 0.70}
+    electronics_power_density_w_l: {payload: 40.0, telecom: 45.0, adcs: 35.0, cdh: 30.0, thermal: 20.0}
+    target_internal_packing_fraction: 0.32
+    preferred_bus_aspect_ratio: [1.0, 1.0, 1.4]
+    dimension_increment_mm: 20.0
+    structure_areal_mass_kg_m2: 3.5
+    structure_fixed_mass_kg: 0.5
+  material_model:
+    equivalent_poisson_ratio: 0.30
+    stiffness_factors:
+      joint_efficiency: 0.55
+      cutout_stiffness_retention: 0.72
+      load_path_panel_coverage: 0.65
+      boundary_and_mount_flexibility: 0.32
+    strength_factors:
+      joint_strength_retention: 0.55
+      local_detail_retention: 0.55
+    component_materials:
+      structure: aluminum_7075_t6
+      solar_array: cfrp_aluminum_honeycomb
+      deployable: titanium_6al4v_and_steel
+      payload: aluminum_housing_fr4_electronics
+      power: lithium_ion_pack_fr4_aluminum
+      avionics: fr4_aluminum_electronics
+      adcs: aluminum_steel_electronics
+      propulsion: titanium_6al4v_tank_and_aluminum_valves
+      telecom: rf_laminate_copper_aluminum
+
+budgets:
+  payload:
+    target_user_data_rate_mbps: 1000.0
+    target_aggregate_capacity_mbps: 1000.0
+    simultaneous_active_beams: 16
+    channel_bandwidth_mhz: 500.0
+    frequency_reuse_factor: 4.0
+    spectral_efficiency_bit_s_hz: 2.5
+    maximum_one_way_space_latency_ms: 5.0
+    telemetry_collection_rate_mbps: 2.0
+    rf_power_per_beam_w: 5.0
+    digital_base_power_w: 80.0
+    digital_power_w_per_mbps: 0.04
+    payload_fixed_mass_kg: 5.0
+    processor_specific_power_w_kg: 120.0
+    antenna_areal_density_kg_m2: 25.0
+    rf_specific_power_w_kg: 150.0
+    telecom_fixed_mass_kg: 2.0
+    aperture_efficiency: 0.55
+    maximum_scan_angle_deg: 60.0
+    allowable_radiator_heat_flux_w_m2: 250.0
+    solar_array_design_factor: 1.25
+    base_payload_mass_kg: 5.0
+    base_payload_power_w: 80.0
+    platform_hot_case_internal_power_w: 42.0
+    jitter_estimate_urad: 120.0
+  mass:
+    objective: minimize_wet_mass
+    reference_mass_kg: 25.0
+    subsystems_kg: {payload: 2.2, structure: 1.8, power: 1.7, adcs: 1.3, telecom: 1.0, propulsion: 1.5, cdh: 0.7, thermal: 0.5}
+  power:
+    payload_power_w: 35.0
+    bus_power_w: 12.0
+    telecom_power_w: 32.0
+    adcs_power_w: 9.0
+    thermal_power_w: 6.0
+    propulsion_power_w: 20.0
+    solar_array_power_w: 160.0
+    eclipse_duration_min: 36.0
+    battery_capacity_wh: 180.0
+    solar_array_tracking_limit_deg: 90.0
+    solar_array_tracking_rate_deg_s: 2.0
+    maximum_tracking_saturation_fraction: 0.5
+  telecom:
+    transmit_power_w: 8.0
+    power_amplifier_efficiency: 0.35
+    electronics_power_w: 8.0
+    tx_antenna_gain_dbi: 24.0
+    rx_antenna_gain_dbi: 32.0
+    frequency_ghz: 26.0
+    distance_km: 2500.0
+    required_margin_db: 6.0
+  propulsion:
+    dry_mass_kg: 9.8
+    propellant_mass_kg: 0.6
+    auto_size_propellant: true
+    propellant_design_factor: 1.05
+    align_thrust_axis_to_center_of_mass: true
+    tank_thruster_hardware_mass_kg: 0.9
+    specific_impulse_s: 220.0
+    thrust_n: 1.0
+    scheduled_event_delta_v_m_s: 0.5
+    maneuver_window_s: 300.0
+    minimum_propellant_reserve_kg: 0.05
+    operation_power_w: 20.0
+  thermal: {absorptivity: 0.55, emissivity: 0.86, sun_flux_w_m2: 1361.0, projected_sun_area_m2: 0.12, radiating_area_m2: 0.45, hot_case_internal_power_w: 77.0, cold_case_internal_power_w: 18.0, heater_peak_power_w: 70.0, min_operating_temp_c: -20.0, max_operating_temp_c: 50.0}
+  adcs:
+    payload_pointing_requirement_deg: 1.0
+    payload_pointing_estimate_deg: 0.25
+    antenna_pointing_requirement_deg: 0.5
+    antenna_pointing_estimate_deg: 0.25
+    required_slew_rate_deg_s: 0.3
+    max_slew_rate_deg_s: 1.2
+    reaction_wheel_torque_nm: 0.02
+    reaction_wheel_momentum_nms: 0.06
+    settling_time_s: 15.0
+    minimum_stable_imaging_time_s: 60.0
+    mutually_exclusive_modes: [payload_imaging, high_gain_downlink]
+
+operations:
+  environment:
+    model: analytical_circular
+    orbit: {altitude_km: 500.0, inclination_deg: 53.0, raan_deg: 0.0, argument_latitude_deg: -180.0}
+    sun_direction_eci: [1.0, 0.0, 0.0]
+    surface_targets:
+      - {id: telemetry_service_region, latitude_deg: 20.0, longitude_deg: 110.0, minimum_elevation_deg: 0.0}
+      - {id: user_gateway, latitude_deg: 31.2, longitude_deg: 121.5, minimum_elevation_deg: 5.0}
+      - {id: backup_gateway, latitude_deg: 1.3, longitude_deg: 103.8, minimum_elevation_deg: 5.0}
+  assumptions:
+    maturity: stage_design_assumption
+    simulation_duration_hours: 24
+    time_step_min: 1
+    orbit_period_min: 95
+    eclipse_start_min: 0
+    eclipse_duration_min: 36
+    initial_battery_soc_percent: 85.0
+    minimum_battery_soc_percent: 25.0
+    battery_charge_efficiency: 0.92
+    battery_discharge_efficiency: 0.95
+    solar_generation_efficiency: 0.76
+    storage_capacity_gb: 128.0
+    initial_storage_gb: 0.0
+    payload_compressed_data_rate_mbps: 2.0
+    downlink_effective_rate_mbps: 80.0
+    protocol_efficiency: 0.85
+  schedule:
+    strategy: environment_windows
+    default_mode: sun_acquisition
+    minimum_tail_segment_min: 2
+    mode_definitions:
+      safe: {active_loads: [bus, thermal]}
+      sun_acquisition: {active_loads: [bus, thermal, adcs]}
+      payload_imaging: {active_loads: [bus, thermal, adcs, payload]}
+      high_gain_downlink: {active_loads: [bus, thermal, adcs, telecom]}
+      orbit_correction: {active_loads: [bus, thermal, adcs, propulsion]}
+    fixed_segments:
+      - {mode: safe, start_min: 0, duration_min: 5}
+      - {mode: orbit_correction, start_min: 90, duration_min: 5}
+    opportunity_sources:
+      - {mode: payload_imaging, duration_min: 3, priority: 100, source_id: telemetry_service_region}
+      - {mode: high_gain_downlink, duration_min: 3, priority: 90, source_id: user_gateway, after_mode: payload_imaging}
+  mode_timeline:
+    - {mode: safe, start_min: 0, duration_min: 5, active_loads: [bus, thermal]}
+    - {mode: sun_acquisition, start_min: 5, duration_min: 20, active_loads: [bus, thermal, adcs]}
+    - {mode: payload_imaging, start_min: 25, duration_min: 10, active_loads: [bus, thermal, adcs, payload]}
+    - {mode: sun_acquisition, start_min: 35, duration_min: 35, active_loads: [bus, thermal, adcs]}
+    - {mode: high_gain_downlink, start_min: 70, duration_min: 20, active_loads: [bus, thermal, adcs, telecom]}
+    - {mode: orbit_correction, start_min: 90, duration_min: 5, active_loads: [bus, thermal, adcs, propulsion]}
+
+long_horizon:
+  duration_days: 7
+  ephemeris_source:
+    web_discovery_enabled: false
+    discovery_query: official Earth ephemeris Earth orientation data NASA JPL Horizons IERS
+  downlink: {source_id: user_gateway, max_duration_min: 10}
+  mission_requests:
+    - {id: telemetry_relay_mandatory, mode: payload_imaging, source_id: telemetry_service_region, duration_min: 3, priority: 100, value: 100, mandatory: true, earliest_hour: 0, deadline_hour: 48}
+    - {id: user_gateway_downlink, mode: high_gain_downlink, source_id: user_gateway, duration_min: 3, priority: 90, value: 90, mandatory: true, earliest_hour: 0, deadline_hour: 72}
+    - {id: backup_gateway_demo, mode: high_gain_downlink, source_id: backup_gateway, duration_min: 3, priority: 60, value: 50, mandatory: false, earliest_hour: 24, deadline_hour: 144}
+
+requirements:
+  request_id: leo_comm_demo_stage
+  source_text: LEO satellite for ground broadband communications and telemetry relay, functionally similar to a Starlink user-relay satellite but independently designed.
+  compiler: model_assisted_stage_profile_v1
+  status: draft_with_gaps
+  gaps:
+    - Broadband phased-array or SDR payload has no verified ready-to-integrate product selection.
+    - Space-qualified GNSS receiver selection remains open.
+    - Constellation coverage, handover, spectrum licensing, gateway network, and interference coordination are not modeled.
+    - Vendor datasheets and environmental qualification evidence are required before final selection.
+  conflicts: []
+  requirements:
+    - {requirement_id: REQ-MIS-001, category: mission, statement: Demonstrate LEO broadband ground communications and telemetry relay., value: leo_communications, unit: null, source: user, status: parsed, mapped_paths: [scenario.family, scenario.mission_goal], verification_rules: [attitude_solar_power_gate]}
+    - {requirement_id: REQ-ORB-001, category: orbit, statement: Operate in a 500 km near-circular 53 degree inclination LEO., value: 500, unit: km, source: model_assisted, status: assumption_pending_high_fidelity_verification, mapped_paths: [operations.environment.orbit.altitude_km, mission.target_orbit], verification_rules: [operations_orbit_period_consistency, engineering_simulation_gate]}
+    - {requirement_id: REQ-COM-001, category: communications, statement: Provide at least 50 Mbps stage-design user data rate., value: 50, unit: Mbps, source: model_assisted, status: parsed, mapped_paths: [budgets.payload.target_user_data_rate_mbps], verification_rules: [observation_resolution_gate, telecom_link_margin]}
+    - {requirement_id: REQ-TTC-001, category: telemetry, statement: Provide S-band telemetry tracking and command service., value: true, unit: null, source: user, status: allocated_unverified, mapped_paths: [scenario.communication_context, mission.payload], verification_rules: [telecom_link_margin]}
+    - {requirement_id: REQ-SYS-001, category: platform, statement: Minimize wet mass without fixed mass or deployer-volume gates while preserving physical mass-power-volume closure., value: minimize_wet_mass, unit: null, source: user, status: parsed, mapped_paths: [platform.sizing_mode, budgets.mass.objective], verification_rules: [cad_geometry_gate, physics_conservation_gate]}
+    - {requirement_id: REQ-ADCS-001, category: attitude, statement: Support Earth-pointed broadband and telemetry operations with wheel-based three-axis control., value: true, unit: null, source: model_assisted, status: parsed, mapped_paths: [budgets.adcs.antenna_pointing_requirement_deg], verification_rules: [attitude_payload_dynamics_gate, adcs_antenna_pointing_margin]}

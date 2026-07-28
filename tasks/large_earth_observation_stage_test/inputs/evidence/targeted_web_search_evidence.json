@@ -1,0 +1,365 @@
+{
+  "generated_at": "2026-07-21T08:07:55.138675+00:00",
+  "policy": "Web evidence is P4 fresh context. Values require source review before they become production constraints or final selections.",
+  "queries": {
+    "optical_payload": {
+      "query": "site:simerasense.com xScape200 Earth observation payload mass power aperture GSD datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "reaction_wheel": {
+      "query": "site:newspacesystems.com reaction wheel 1 Nms torque product datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Reaction Wheel and Drive Electronics for LeoStar Class Space Vehicles",
+            "url": "http://digitalcommons.usu.edu/smallsat/1998/all1998/4",
+            "snippet": "Reaction Wheel and Drive Electronics for LeoStar Class Space VehiclesA new small low-cost reaction wheel and drive electronics are developed by Orbital Sciences Corporation for use on LeoStar class spacecraft. The LeoStar wheel produces a reaction torque of 140 mN-m with momentum storage capacity of 5.4 N-m-s. The wheel is unique in that it feature a relatively large, highly controllable reaction torque in a small package with low power and minimal induced vibrations. The design is an adaptation of an original NASA Goddard Space Flight center wheel using a brushless motorlflywheel combination. Two bearings support the shaft. To reduce size and mass, the drive electronics are incorporated directly in the wheel housing. The driver is based on a digital signal processor for accurate speed and torque control. An architecture was selected to allow for production of a radiation harden driver through simple pin for pin substitution of critical components.Eliezer AhronovichM. BallingReaction Wheel and Drive Electronics For LeoStar Class Space Vehicles - Ahronovich - 1998 () Citation Context ion, either direct energy transfer or peak-power tracking.The area of a solar array is found by dividing the solar array power Psa by the power at the end of the satellite life, PEOL: Asa = Psa/PEOL =-=[11]-=- The power at the end of life is equal to the power at the beginning of life, PBOL, multiplied by the lifetime degradation Ld of the solar array. Degradation is caused by thermal cycling, micrometeoroReaction Wheel and Drive Electronics for LeoStar Class Space Vehicles. E. Ahronovich,M. Balling. 12th Annual/USU Conference on Small Satellites . 1998Eli A,Mike B. Reaction Wheel and Drive Electronics For LeoStar Class Space Vehicles[C]/ / Proceedings of the 12th Annual / USU Conference on Small Satellites,1998:1 - 5.E. Ahronovich,M. Balling.Reaction Wheel and Drive Electronics for LeoStarClass Space Vehicles. 12th Annual/USU Conference on Small Satellites . 1998Ahronovich E, Ball",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Home | NewSpace Systems",
+            "url": "https://www.newspacesystems.com/",
+            "snippet": "NewSpace Systems (NSS) is a trusted multinational spacecraft components and sub-systems manufacturer headquartered in South Africa, with branches in North America, Europe, and Oceania. Leaders in the area of Guidance, Navigation and Control (GNC) products, NSS are supporting the majority of the commercial spacecraft manufacturers, including several blue-chip companies and constellations of 500 satellites and more. Currently exporting to >33 countries across 6 continents, NSS is rapidly increasing its market share. ExploreOur Spacecraft Components GUIDE Sun Sensors, Magnetometers NAVIGATE GPS Receivers & Antennas CONTROL Reaction Wheels, Torquer Rods COMMUNICATE RF Transmitters & Transceivers VIEW PRODUCTS SPACE GRADE COMPONENTS We ensure the reliability of our product range through ESA-accredited technicians who closely follow the ECSS standards. All products are built in ISO certified cleanrooms. Fit-for-Purpose Solutions We understand that each mission is unique. As such, we offer customers the option of customizing both individual products or opting for a custom solution. GEARED FOR CONSTELLATIONS With our expanded production facilities and automated assembly lines, we can now mass manufacture custom solutions as efficiently as standard product ranges. Clients 0+ Products Sold 0+",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Design and analysis of nano momentum wheel for picosatellite attitude control system",
+            "url": "http://www.nstl.gov.cn/paper_detail.html?id=e88746136c11656d2762616290a4226e",
+            "snippet": "Purpose - Recent advances in nano and picosatellite missions and future such missions require faster and accurate pointing accuracies using reaction wheels for attitude control purposes. The ability to put one or three reaction wheels on the spacecraft in the 1-20 kg range enables new classes of missions. The purpose of this paper is to present the detailed design, analysis, and construction of a miniature reaction wheel prototype. The designed pico-reaction wheel promises to fulfill the need for low cost, low mass, low power, high reliability, and high-accuracy attitude control systems for applications such as communications, remote sensing, and space science. Design/methodology/approach - Details about the design, analysis and development of pico-reaction wheel are discussed. The development status of the system is outlined and the working prototype of the device is described and some preliminary test results are given. Requirements specifications, design and analysis and finite element analysis are covered. Findings - A fully functional prototype has been developed and testing has been conducted that demonstrated the effectiveness of the device. The pico-reaction wheel offers a new attitude control system implementation strategy for pico and nanosatellite missions that can help to significantly reduce the spacecraft costs. The key to our success has been to design the reaction wheel from ground-up for simplicity. Originality/value - The designed pico-reaction wheel satisfied all the constraints and requirements. Furthermore, its advantages include scalability and modularity by virtue of using commercial-off-the-shelf components. A pico-reaction wheel has been successfully designed and is now available to pico and nanosatellite builders at a cost that is consistent with low-cost research missions.Sanjay JayaramAircraft Engine",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "EUROPEAN SPACE AGENCY(ESA): NEW REACTION WHEEL CHARACTERISATION TEST FACILITY(RCF)",
+            "url": "http://www.researchgate.net/publication/296526825_European_Space_Agency_ESA_New_reaction_wheel_characterisation_test_facility_RCF",
+            "snippet": "EUROPEAN SPACE AGENCY(ESA): NEW REACTION WHEEL CHARACTERISATION TEST FACILITY(RCF)environmentalFuture scientific and Earth observation space missions call for stringent requirements with regard to the micro-vibration environment on-board of a spacecraft. The experimental verification of the compliance to such requirements on a fully assembled spacecraft on ground e.g. during an environmental test campaign is hardly feasible because of the complexity to establish representative boundary conditions and the difficulty to realize a satisfying decoupling from the disturbing surrounding. The unit level measurement of the micro- vibration environment induced by a unit under operation e.g. mechanisms or reaction wheel is much more straight forward to be set up. The data measured on the unit can be used as input to dynamic simulation models of the overall spacecraft system in order to assess the severity of induced perturbations on critical performance parameters such as pointing accuracy. The European Space Agency (ESA) initiated the development of a new test facility with the objective to quantify very low level forces and moments in six degrees of freedom induced by spacecraft units under operation. The design of this new test facility was driven by the need to characterize the interface dynamics of reaction wheels at different speeds. Thus facility was named Reaction Wheel Characterization Facility (RCF). Pre-studies and market survey revealed that commercially available dynamometers and force tables were not able to satisfy the demanding requirements. The most challenging task was to establish a design able to acquire very low amplitude levels (<10mN to 200N) in a frequency regime of interest from 5Hz up to 1kHz and making use of as many commercial off the shelf equipment as possible. This paper introduces the principle design of ESA's Reaction Wheel Characterization Facility. In addition, the results of the test campaign conducted to demonstrate its performance are add",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Spacecraft Attitude and Reaction Wheel Desaturation Combined Control Method",
+            "url": "http://ieeexplore.ieee.org/document/7811256/",
+            "snippet": "Spacecraft Attitude and Reaction Wheel Desaturation Combined Control Methoddoi:10.1109/TAES.2017.2650158Two popular types of spacecraft actuators are reaction wheels and magnetic torque coils. Magnetic torque coils are particularly interesting because they can be used for both attitude control and reaction wheel momentum management (desaturation control). Although these two tasks are performed at the same time using the same set of actuators, most design methods deal with only one of the these tasks or consider these two tasks separately. In this paper, a design with these two tasks in mind is formulated as a single problem. A periodic time-varying linear quadratic regulator design method is then proposed to solve this problem. A simulation example is provided to describe the benefit of the new strategy.YaguangOfficeYangOfficeIEEEIEEE Transactions on Aerospace & Electronic Systems",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "star_tracker": {
+      "query": "site:sodern.com Auriga star tracker mass power accuracy datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Micro APS based star tracker",
+            "url": "http://ieeexplore.ieee.org/document/1035396/",
+            "snippet": "JPL has conducted a study on how to design future miniaturized star trackers. The study proposes an ultra-low power (70 mW), ultra-low mass (42 grams) and very fast (50 Hz) Micro, APS-based Star Tracker (MAST). The accuracy of the MAST will be /spl sim/7.5 arcseconds at 50 Hz update rate. The MAST is indispensable to all low mass and power micro/nano spacecraft where mass and power is a concern. The MAST consists of only two chips-a breakthrough CMOS Active Pixel Sensor (APS) image detector optimized for star tracker applications and an ASIC chip including an I/sup 2/C interface, memory and an 8051 microcontroller. MAST has functionality so it outputs pixel data from small windows and the spacecraft computer performs the processing.doi:10.1109/AERO.2002.1035396C.C. LiebeE.W. DennisonB. HancockIEEELIEBE carl chritain,ALKALAI leon,DOMINGO george, et al.Micro APS Based Star Tracker.Proceedings of the 5th IEEE Aerospace Conference. 2002Micro APS Based Star Tracker - Liebe, Alkalai, et al. - 2002 () Citation Context s the possibility of integrating detector and electronics into a single chip. The latest generation of star trackers and sun sensors adopting such components are currently being studied and developed =-=[1,2]-=-. Sun sensors are essential components of a satellite, since they can provide coarse-to-medium accuracy measurements of the sun’s direction in the satellite-fixed axes, which is an essential part of tC. Liebe, L. Alkalai, G. Domingo, B. Hancock, D. Hunter, J. Mellstrom, I. Ruiz, C. Sepulveda, and B. Pain, \"Micro APS based star tracker,\" in 2002. IEEE Aerospace Conference Proceedings, vol. 5, pp. 5-2285- 5-2299, 2002.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Realization of a faster, cheaper, better star tracker for the new millennium",
+            "url": "http://www.researchgate.net/publication/3682841_Realization_of_a_faster_cheaper_better_star_tracker_for_the_new_millennium",
+            "snippet": "Realization of a faster, cheaper, better star tracker for the new millenniumThe Advanced Stellar Compass (ASC) is a second generation star tracker consisting of a CCD camera and its associated microcomputer. It is a true, multi-star tracker which was designed for the rsted mission, a precision mapper of the Earth's magnetic field. The ASC operates by matching the star images acquired by the camera to internal star initial attitude acquisition (solving the lost in space problem) is performed, and then the attitude of the camera is calculated in celestial coordinates by averaging the position of a large number of star observations for each image. The ASC features high accuracy, a smooth response to changing star fields, high boresight stability, low power and mass, robust autonomy, quaternion output and low cost. It is readily adapted to a wide range of missions, four of which are cited. Key parameters of the ASC for the rsted and Astrid II satellites are: mass as low as 900 g; power consumption as low as 5.5 W; a single axis, relative, attitude angle error of less than 1.4 arcsec, RMS (which is close to 1 蟽) and a twist, or roll angle, relative accuracy of less than 13 arcsec, RMS, as measured at the Mauna Kea, Hawaii observatories of the university of Hawaii in June 1996doi:10.1109/AERO.1997.577985A.R. EisenmanC.C. LiebeJ.L. JorgensenG.B. JensenIEEEAerospace Conference, 1997. Proceedings., IEEERealization of a Faster, Cheaper, Better Star Tracker for the New Millennium - Eisenman, Liebe, et al. - 1997Eisenman, A.R., Liebe, C.C., Jorgensen, J.L., Jensen, G.B., \"Realization of a Faster, Cheaper, Better Star Tracker for the New Millennium,\" 1997 IEEE Aerospace Conference, Aspen, CO, Feb. 1- 8, 1997, Proceedings, Vol. 2 (A97-44051 12-99), Institute of Electrical and Electronics Engineers, Inc., Piscataway, New Jersey, pp. 327-336, 1997.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "HYDRA MULTIPLE HEADS STAR TRACKER BASED ON ACTIVE PIXEL SENSOR AND THE GYROMETER ASSISTANCE OPTION",
+            "url": "http://www.researchgate.net/publication/345862015_HYDRA_Multiple_Heads_Star_Tracker_based_on_Active_Pixel_Sensor_and_the_gyrometer_assistance_option",
+            "snippet": "The purpose of this paper is to describe the new generation of Sodern Star Sensors with improved capabilities, greater flexibility, reduced size and mass and a high potential of cost reductions for future AOCS architecture. The product development has started in 2003, for a new Star Sensor to satisfy the needs of future highly agile spacecraft. Sodern has now completed the concept in order to offer to the market a complete Star Sensor product line which will provide benefits far greater than those offered by just the switch to the new detector technology, which in itself provides significant mass, power and cost benefits. Indeed, this new product line also provides extraordinary robustness and autonomy coupled with high accuracy and the ability to cope with very high dynamic conditions: this product shall pave the way for single sensor AOCS concepts. Although this product was primarily designed to operate without gyrometer assistance and to make possible robust gyroless AOCS concepts, the last part of the paper will deal with the benefits of the gyrometer assistance option which can be useful in some particular cases where extreme robustness of the star tracker operations may be required.doi:10.2514/6.IAC-06-C1.2.10Ludovic BLARRENicolas PERRIMONLaurent MAJEWSKIYves KOCHERL. Blarre et al., \"HYDRA Multiple Heads Star Tracker Based on Active Pixel Sensor and the Gyrometer Assistance Option\", Proc. of the 57th IAC/IAF/IAA (International Astronautical Congress), Valencia, Spain, IAC-06-C.1.2.10, 2006.Hydra Multiple Heads Star TrackerBased On Active Pixel Sensor and the Gyrometer Assistance Option. Blarre L,Perrimon N,Majewski L, et al. AIAA57thInternational Astronautical Congress, IAC2006 . October2, 2006-October6,2006L. Blarre, N. Perrimon, L. Majewski, Y. Kocher, HYDRA Multiple Heads Star Tracker Based on Active Pixel Sensor and the Gyrometer Assistance Option, Proceedings of the 57th IAC/IAF/IAA (International Astronautical Congress), Valencia, Spain, IAC-06-C.1.2.10,",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "MICROASC A MINIATURE STAR TRACKER",
+            "url": "http://www.researchgate.net/publication/265082349_MICROASC_A_MINIATURE_STAR_TRACKER",
+            "snippet": "The development of accurate, autonomous and reliable star trackers has been a major benefit for the design of robust AOCS and improved (low mass and power) spacecraft busses. The general requirements for star trackers are described and the Advanced Stellar Compass (ASC) is presented as a pioneer, flight proven example of a high accuracy star tracker. The full autonomy of the ASC includes, among other things, fast solving of the lost-in-space problem, outlier rejection, performance tune, SEL/SEU detection and recovery. Also the ASC is designed and has proven to tolerate harsh radiation environments e.g. during solar storms. To further improve and miniaturise the star tracker, a new generation \"micro-ASC\" has been developed. Apart from lower mass, volume and power consumption the µASC features higher update rates (up to 22Hz), better accuracy and increased lifetime (30+ years). The processing unit is full hot/cold redundant. Thermal design limits excursions in the instrument to less than 8K. The processing power of the µASC is sufficient to allow for mission specific SW add-ons such as Deep Space Navigation, Inertial Velocity Measurement, telescope link-up and Time Delayed Integration. Finally the µASC also is designed to support mission specific external hardware.John L J03rgensenTroelz DenverMaurizio BettoPeter S J03rgensenEuropean Space Agency, (Special Publication) ESA SP",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "APS star tracker and attitude estimation",
+            "url": "http://ieeexplore.ieee.org/document/1627697/",
+            "snippet": "Star tracker is an important component in the spacecraft attitude determination system. With the small satellite development, the traditional CCD star tracker could not meet the requirement in the mass, power consumption, and volume, The AFS CMOS based Autonomous Star Tracker (AAST) has been proposed recently. The star tracker contains digital image processing unite and attitude algorithm processing unite so that it can perform ali the functions without external support and provide 3-axis attitude information directly. In this paper, the star tracker prototype is introduced. The design concept of the optics and electronics contribute to the construction of a low mass (1kg), low power (2W), high rate (5Hz) and inexpensive autonomous star tracker. This paper also introduces a multi-vectors attitude determination method which has a simple fixed iterated initial value and at most two times iteration, A novel method is proposed an this paper for the star tracker performances testing, especially for the validation of Lost-In-Space star identification and attitude determination algorithms. The performances of the star tracker prototype have been verified through the real night sky experiments using this methoddoi:10.1109/ISSCAA.2006.1627697Fei Xing",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "onboard_computer": {
+      "query": "site:aac-clyde.space Sirius onboard computer mass power datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "SIRIUS: A Proposal for an accelerated Radioactive Beams Facility at ISIS",
+            "url": "http://scitation.aip.org/content/aip/proceeding/aipcp/10.1063/1.59149",
+            "snippet": "SIRIUS: A Proposal for an accelerated Radioactive Beams Facility at ISISRadioactive beamsNeutron sourcesProtonsSynchrotronsA Proposal for a future Radioactive Beams Facility has been developed based on ISIS, the world's brightest pulsed neutron source. Radioactive ions are produced by the spallation process driven by a 100 μA, 800 MeV proton beam delivered from the ISIS synchrotron accelerator. This is ten times more powerful than currently available in the world today, and follows on from the successful work performed by the RIST project [1] to develop a high power radioactive beam target for such a facility. The proposed design provides for both low (200 keV), and high energy (10 MeV/A) radioactive beams with high to medium mass resolution. A flexible facility layout allows the maximum simultaneous and independent use of the radioactive beams by a number of different users. An overview of the proposed facility is presented. 1999 American Institute of Physics.doi:10.1063/1.59149P. V. DrummAmerican Institute of Physics",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "CODECs 接口—CODEC",
+            "url": "https://www.mouser.cn/zh/c/semiconductors/integrated-circuits-ics/interface-ics/?product%20type=CODECs&sort=number%20of%20adcs",
+            "snippet": "接口—codec codecs 接口—codec 产品 (566) 图片 新品速递 结果: 566 智能筛选 当您选择下述一个或多个参数过滤器时,智能过滤将即时禁用未选中的数值,可能导致查找不到相关结果。 半导体 集成电路 - ic 接口ic 接口—codec 产品类型 = codecs 制造商 产品 类型 分辨率 转换速率 接口类型 adc 数量 dac 数量 电源电压-最大 电源电压-最小 最小工作温度 最大工作温度 安装风格 封装/ 箱体 资格 封装 重置所有 在结果中搜索 输入零件编号或关键词 库存量 正常库存 在售",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "音频编解码器",
+            "url": "https://www.mouser.cn/c/semiconductors/audio-ics/?marcom=117267606&sort=product",
+            "snippet": "产品 (140) 图片 新品速递 结果: 140 智能筛选 当您选择下述一个或多个参数过滤器时,智能过滤将即时禁用未选中的数值,可能导致查找不到相关结果。半导体 音频ic 音频编解码器 制造商 产品 类型 分辨率 转换速率 接口类型 adc 数量 dac 数量 工作电源电压 最小工作温度 最大工作温度 封装/ 箱体 资格 封装 重置所有 在结果中搜索 输入零件编号或关键词 库存量 正常库存 在售 新产品 符合rohs 选择 图像 零件编号 制造商 描述 数据表 供货情况 单价(含13%增值税) 根据您的数量,按照单价筛选表格中的结果。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "音频编解码器",
+            "url": "https://www.mouser.cn/c/?marcom=167725672&pg=11",
+            "snippet": "智能筛选 当您选择下述一个或多个参数过滤器时,智能过滤将即时禁用未选中的数值,可能导致查找不到相关结果. 已应用过滤器: 半导体 音频 ic 音频编解码器 制造商 产品 类型 分辨率 转换速率 接口类型 adc数量 dac数量 工作电源电压 最小工作温度 最大工作温度 安装风格 封装 /箱体 资格 封装 ≤≥≤≥≤≥ 重置所有 在结果中搜索 输入零件编号或关键词 库存量 正常库存 在售 新产品 符合rohs 选择 图像 零件编号 制造商 描述 数据表 供货情况 单价(含13%增值税) 根据您的数量,按照单价筛选表格中的结果. 数量 rohs ecad模型 产品 类型 分辨率 转换速率 接口类型 adc数量 dac数量 工作电源电压 最小工作温度 最大工作温度 安装风格 封装 /箱体 资格 封装 选择 图像 零件编号 制造商 描述 数据表 供货情况",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "2 ADC 接口—CODEC",
+            "url": "https://www.mouser.cn/zh/c/semiconductors/interface-ics/interface-codecs/?number%20of%20adcs=2%20ADC",
+            "snippet": "接口—codec 2 adc 接口—codec 产品 (263) 图片 新品速递 结果: 263 智能筛选 当您选择下述一个或多个参数过滤器时,智能过滤将即时禁用未选中的数值,可能导致查找不到相关结果。 半导体 接口ic 接口—codec adc 数量 = 2 adc 制造商 产品 类型 分辨率 转换速率 接口类型 dac 数量 电源电压-最大 电源电压-最小 最小工作温度 最大工作温度 封装/ 箱体 资格 封装 重置所有 在结果中搜索 输入零件编号或关键词 库存量 正常库存 在售 新产品 符合rohs 选择 图像 零件编号 制造商 描述 数据表 供货情况",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "electric_propulsion": {
+      "query": "site:enpulsion.com MICRO R3 thruster power thrust specific impulse datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Enpulsion | Electric Propulsion Systems for Space Mobililty",
+            "url": "https://www.enpulsion.com/",
+            "snippet": "With Stunning Simplicity We’re pushing the boundaries of what’s possible for the near-earth economy through innovation and imagination. Enpulsion is expanding satellite mobility and maneuverability. Drawing on our deep industrial expertise and proven in-flight heritage, we provide simple, reliable technology that meets our customers' evolving needs. 280 + Propulsion Systems in Space 420 Cumulative Years On-Orbit As we help our customers accomplish their near-earth objectives, we leverage practical insights and information from every mission to drive innovation and fuel success. Mobility Suite A full mobility suite designed for simple control & seamless performance Cortex Smart Mobility Interface Customize multiple interfaces. Control multiple thrusters. All from a single platform. The Cortex Smart Mobility Interface (SMI) is a product interface designed to enable customers to control multiple thrusters via a common interface instead of directly interacting with the thrusters. Each Cortex SMI operates with pre-defined protocols for Enpulsion thrusters, providing an enhanced interface with your platform and expanding the number of possible customizations and constellation options. Compliant with CubeSat standards V14 Rev2 DC/DC Converters Nano (12V) Includes internal script support for thrust maneuvering ENPULSION has turned the idea of a theoretically possible thruster into a real product that became a global reference in electric propulsion for CubeSats and small satellites. Many research centres and companies are trying to understand the physics behind such developments but just a few can reach the level of maturity required for a competitive product and even less can demonstrate product leadership in the space domain.  Jose Gonzalez del Amo Head of Electric Propulsion Section European Space Agency",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "航天器微功率电推进发展介绍",
+            "url": "https://www.pcachina.com/article/3000163065",
+            "snippet": "截至 2023 年 10 月 31 日,国际上发射了 2410 颗纳米卫星。空间任务对微纳卫星的要求不断提升,如进一步提高机动性(如紧急碰撞规避)、提升性能、延长寿命、寿命末期离轨、强化编队组网能力、缩短研制周期、降低成本等。 然而,在大中型航天器上广泛应用的化学推进系统在微小型化时,存在推力器喷嘴性能损失严重、系统组件数量多、系统结构质量占比大、工质剧毒等问题,导致其在微纳卫星上应用时困难重重,严重影响了微小卫星的寿命和性能。 针对这一动力瓶颈,近年来研究人员对功率在 1~100W(仅为手机等日常便携电子产品充电功率量级)甚至更小的微功率电推进技术进行了深入研究,取得了大量突破性成果,并开始在轨实验和应用。微功率电推进还可拓展应用到引力波探测器、重力梯度卫星等超静平台航天器的无拖曳控制,以及空间大型挠性构件的振动控制等场合。需要指出的是,对于微推进系统,在描述整个系统的性能时,由于系统结构比重较大,比冲的重要性已在一定程度上弱化,单位质量或单位尺寸可产生的冲量(单位为 N · s/kg 或 N · s/L)可更直观地描述整个系统的能力。 一、分类和技术特点 微功率电推进的工作原理、系统组成与常规电推进相同。按工质加速方式不同,微功率电推进分为电热式、静电式和电磁式三大类(见图 1)。微功率电推进既有常规电推进的微型化,如微功率霍尔电推进、离子电推进等,又有本身就适用于微功率场合的电推进,如电喷推进、微阴极电弧推进等。表 1 给出了典型微功率电推进技术的原理、基本性能范围和优缺点。 图1 三类电推进工作原理图 表1 典型微功率(不超过 100W)电推进的原理和优缺点 微功率电推进技术具有如下技术特点: 1. 功率小,不超过 100W; 2. 结构简单,往往不需要阀门、贮箱、压力传感器等推进系统常用组件,易于模块化、微型化; 3. 比冲较高,特别是静电式和电磁式微功率电推进的比冲显著高于化学推进; 4. 推力小,一般在微牛至毫牛量级; 5. 工质种类多,大都采用无毒工质,绿色环保; 6. 效率通常较低,对于由常规电推力器微型化而来的微功率电推力器,其放电区域的面容比相对于常规电推力器大幅缩小,导致工质与推力器内壁面作用明显增强,显著降低效率和比冲; 7. 寿命普遍较短,这是由于工质与推力器壁面作用强、推力器内部热量积聚、电极尺寸小等。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Hall thuster",
+            "url": "https://jlpp.buaa.edu.cn/index.php/research-publications/ep-thruster/hall-thruster/",
+            "snippet": "In spacecraft propulsion, a Hall-effect thruster (HET) is a type of ion thruster in which the propellant is accelerated by an electric field. Hall-effect thrusters (based on the discovery by Edwin Hall) are sometimes referred to as Hall thrusters or Hall-current thrusters. Hall-effect thrusters use a magnetic field to limit the electrons’ axial motion and then use them to ionize propellant, efficiently accelerate the ions to produce thrust, and neutralize the ions in the plume. The Hall-effect thruster is classed as a moderate specific impulse (1,600 s) space propulsion technology and has benefited from considerable theoretical and experimental research since the 1960s. The principal of Hall thruster Hall thrusters operate on a variety of propellants, the most common being xenon and krypton. Other propellants of interest include argon, bismuth, iodine, magnesium, zinc and adamantane. Hall thrusters are able to accelerate their exhaust to speeds between 10 and 80 km/s (1,000–8,000 s specific impulse), with most models operating between 15 and 30 km/s. The thrust produced depends on the power level. Devices operating at 1.35 kW produce about 83 mN of thrust. High-power models have demonstrated up to 5.4 N in the laboratory. Power levels up to 100 kW have been demonstrated for xenon Hall thrusters. As of 2009, Hall-effect thrusters ranged in input power levels from 1.35 to 10 kilowatts and had exhaust velocities of 10–50 kilometers per second, with thrust of 40–600 millinewtons and efficiency in the range of 45–60 percent. The applications of Hall-effect thrusters include control of the orientation and position of orbiting satellites and use as a main propulsion engine for medium-size robotic space vehicles. (from Wikipedia) Beihang Hall thruster In our lab, we have developed the cylindrical Hall-effect thruster and several stationary plasma thrusters. The designed stationary plasma thrusters use permanent magnets as the magnetic field source, and a variety of Ha",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Ion thruster",
+            "url": "https://jlpp.buaa.edu.cn/index.php/research-publications/ep-thruster/ion-thruster/",
+            "snippet": "Ion thrusters are often used to refer to gridded electrostatic ion thrusters. Ion thruster (IT) is an electrostatic electric propulsion device in which the acceleration energy is almost entirely converted from the potential energy of the electric field. Ion thrusters employ a variety of plasma generation techniques to ionize a large fraction of the propellant. These thrusters then utilize biased grids to electrostatically extract ions from the plasma and accelerate them to high velocity at voltages up to and exceeding 10 kV. Principle of the Ion thruster Gridded electrostatic ion thruster development started in the 1960s. since then, it has been used for commercial satellite propulsion and scientific missions. Their main feature is that the propellant ionization process is physically separated from the ion acceleration process. (History) Ion thrusters feature the high efficiency (from 60% to >80%) and very high specific impulse (from 2000 to over 10,000 s). Applications of ion thrusters include control of the orientation and position of orbiting satellites (some satellites have dozens of low-power ion thrusters) and use as a main propulsion engine for low-mass robotic space vehicles. (Applications) The largest difference in the many ion thrusters is the method of ionizing the propellant atoms – electron bombardment (NSTAR, NEXT, T5, T6), radiofrequency (rf) excitation (RIT 10, RIT 22, µN-RIT), microwave excitation (µ10, µ20). Related to this is the need for a cathode and a required effort for the power supplies. Kaufman type engines require at the least, supplies to the cathode, anode and chamber. The rf and microwave types require an additional rf generator, but no anode or cathode supplies. (Variants) In our laboratory, we have developed a miniature ion thruster using atom-electron bombardment ionization mode with a power of less than 50 W and a thrust of more than 1mN. This thruster uses permanent magnets and coils as the magnetic field source and intr",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Chong CHEN (陈冲), Maolin CHEN (陈茂林), Haohao ZHOU (周浩浩). Characterization of an ionic liquid electrospray thruster with a porous ceramic emitterJ. Plasma Science and Technology, 2020, 22(9): 94009-094009. DOI: 10.1088/2058-6272/ab9528 ",
+            "url": "http://pst.hfcas.ac.cn/EN/10.1088/2058-6272/ab9528",
+            "snippet": "An ionic liquid (IL) electrospray thruster was developed for application in micro-nano satellites or gravitational wave detectors. The thruster employed a porous ceramic emitter with seven emitter strips located on its emission surface. Without any liquid-supply device, IL was delivered through porous media to emitter strips via capillary effect. Multiple emission sites then formed at the tip of each strip. A charged beam of up to 350 μA (with a current density of 540 μA cm−2) was stably produced in the negative mode. However, in the positive mode, a corona was observed which could prevent the thruster from emitting larger current. A time-of-flight mass spectrometer with significantly improved signal-to-noise ratio was built, which was used to obtain the mass distribution of the beam of the thruster. A retarding potential analysis was also performed. The test results showed that the thruster worked in the pure-ion regime, and delivered a maximum thrust of 67.1 μN with specific impulses of 3952 s and 3117 s in the positive and negative modes, respectively.  Keywords: electrospray thruster,  time-of-flight (TOF),  retarding potential analysis (RPA)",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "battery_and_solar": {
+      "query": "site:airbus.com Sparkwing solar array small satellite specific power datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Solar array products",
+            "url": "https://www.airbus.com/en/products-services/space/equipment/power/solar-array-products",
+            "snippet": "As a leading European manufacturer of power solutions, Airbus has vast experience in providing turnkey solar arrays, photovoltaic assemblies and solar cell assemblies for institutional and commercial applications. From the compact-class efficiency of Sparkwing arrays, offering up to 200 W/m² for small satellites, to the high-capacity Ottobrunn arrays with over 1.5 MW launched to date, our products are designed to meet diverse mission needs. video Airbus Defence and Space Solar Arrays Solar arrays for constellations 15 Years of Excellence in Low Earth Orbit. Constellation Solar Arrays provide up to 7 kW power with a cost-efficient, compact-class design. Fully automatable, they support serial production with up to 15 years of reliable performance in LEO. Sparkwing: scalable solar power for small satellites Sparkwing solar arrays offer up to 200 W/m² power output, are scalable for small satellites, and feature lightweight carbon-fibre panels. Designed for LEO missions, they support fast, reliable deployment. Solar arrays Ottobrunn Over 50 years of heritage, 100% orbital success. Deliver unmatched performance with >1.5 MW power launched. Featuring automated photovoltaic assembly and 3,500 m² cleanroom facilities, these arrays ensure premium quality and reliability. Pioneering solar power for Space exploration Powering over 550 satellite platforms, including Galileo and Formosat-7 constellations, Ottobrunn solar arrays guarantee a 100% success rate in orbit deployment.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "New Space equipment",
+            "url": "https://www.airbus.com/en/products-services/space/space-equipment/new-space-equipment",
+            "snippet": "Airbus delivers pioneering solutions for space missions, leveraging decades of expertise and innovation. The PureLine series, designed for constellations with high volumes, delivers disruptive pricing without compromising quality, making it ideal for diverse global satellite applications. Sparkwing solar arrays offer up to 200 W/m² power output, are scalable for small satellites, and feature lightweight carbon-fibre panels. Designed for LEO missions, they support fast, reliable deployment. The Astrix NS gyroscopes offer unparalleled precision for satellite attitude control, enabling accurate positioning for demanding space operations. Complementing these technologies, the Power Processing Unit NG2 supports advanced electric propulsion systems by efficiently managing energy distribution and ensuring optimal thruster performance. Together, these cutting-edge products exemplify Airbus’s commitment to enabling the next generation of sustainable and high-performing space missions.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Power conditioning and distribution units",
+            "url": "https://www.airbus.com/en/products-services/space/equipment/power/power-conditioning-and-distribution-units",
+            "snippet": "Airbus offers advanced power conditioning and distribution units, optimised for space applications. Our solutions ensure reliable power conversion, regulation, and distribution, supporting efficient spacecraft and payload operation. With high power density, superior efficiency, these units can handle power levels up to several kilowatts and are designed for a range of input voltages. Built to withstand the extreme conditions of space, they meet the highest standards of durability and performance. Power supply regulators (PSR) PSR 100V MKII is a fully qualified fault tolerant off the shelf unit developed by AIRBUS Defence and Space for telecom satellites under ESA initiative. Its power handling capacity ranges up to 23kW at 100V. On board Alphabus, E3000, E3000-NEO and Galileo, selected by major operators but also on board with other spacecrafts manufacturers, the PSR 100V MKII takes legacy heritage from PSR 50V with more than 80 units in flight on several platforms in the world.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Space equipment",
+            "url": "https://www.airbus.com/en/products-services/space/equipment/power",
+            "snippet": "Airbus is a world leader in space equipment, offering an extensive and innovative portfolio of solutions for all types of space applications: telecommunications, constellations, Earth observation, navigation, scientific missions, exploration and launchers as well as dedicated solutions for New Space. The Airbus space equipment business is made up of Airbus Defence and Space equipment departments in Germany, France, the Netherlands, Italy as well as the subsidiaries Jena-Optronik, TESAT and Airbus Crisa, which operate as stand-alone entities, serving a global customer base as a preferred partner. We offer both standard products and customised solutions, leveraging an unparalleled track record of in-orbit reliability and one of the world’s largest flight proven portfolios available, backed by highly skilled teams that are continuously developing breakthrough technologies and industrial approaches. Our avionics portfolio Advanced Airbus avionics provide precise control, sensors, actuators and data management for space missions, increasing reliability. Avionics platform data handling Space AOCS-GNC Sensors Space Agile actuators Space Our power portfolio European leader in power solutions, offering turnkey solar arrays, photovoltaic assemblies, and advanced power electronics. Solar array products Space Power processing unit Space Power conditioning and distribution units Space Space battery products Space Power thermal management Space Our payload portfolio Airbus offers a wide range of payload instruments and equipment designed for every mission. From advanced data handling and storage systems to high-precision timing solutions and state-of-the-art RF and laser communication systems, our innovative technologies ensure reliable performance, adaptability, and success for var",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Power processing unit",
+            "url": "https://www.airbus.com/en/products-services/space/space-equipment/power-processing-unit",
+            "snippet": "As a leading European supplier of space power solutions, Airbus has extensive expertise in the supply of electric propulsion systems. The company offers a comprehensive range of electronics for electric propulsion, including power control and power processing units. PureLine Topaz/THORs The PureLine series was initially developed for constellation applications with large quantities, paving the way to offer disruptive unit prices while keeping high quality products. This approach can now be extended to global satellite applications. PureLine Topaz The PureLine Topaz/THORs subsystem offers an end-to-end solution for the satellite electric propulsion, in our most compact, innovative and flexible design ever. Specifically tailored to New Space types of applications, it features a lifetime of 10 years in LEO, with latch-up-free parts and error protection. Topaz/THORs is well suited for orbit raising, station keeping and deorbiting maneuvers. Datasheet Pureline Topaz Power processing unit NG1 and NG2 for propulsion subsystems Elektro PPU NG1 The Power Processing Unit is the central part of the Electric Propulsion System (EPS). It provides Power conditioning and control for the Hall Effect Thrusters and the Xenon Flow Assembly. Datasheet ELEKTRO PPU NG1  Elektro PPU NG2 The Power Processing Unit (PPU) is the central component of the Electric propulsion System (EPS). It provides power conditioning and control for Hall Effect Thruster and the Fluidic Management System (Xenon/Krypton). Datasheet Elektro PPU NG2  Power processing units for electric propulsion systems Power Processing Unit (PPU) and Multi-voltage Power Processing Unit (MVPPU) products answer the needs of both the traditional and New Space market requirements for electric propulsion systems. Read more about Airbus Crisa PPU and MV PPU",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "aluminum_7075": {
+      "query": "site:constellium.com 7075 T6 aluminum density elastic modulus datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "7075铝合金的数据表 ",
+            "url": "https://m.sohu.com/a/814581889_120879107/?pvid=000115_3w_a",
+            "snippet": "7075铝合金的数据表 7075铝合金的数据表,这是一种可热处理的航空用铝,含有锌、镁、铜、锰和铬的添加物。以下是7075铝合金的详细信息: 化学成分 元素含量铝余量硅最大0.40%铜1.2-2.0%铁最大0.50%锰最大0.30%镁2.1-2.9%锌5.1-6.1%铬0.18-0.28%钛最大0.20%其它元素总量最大0.15% 相关规格 UNS97075 7075-T6 QQ A-200/11 AlZn5.5MgCu SAE J454 MIL A-12545 主要特性 非常好的机械强度 高抗应力腐蚀开裂性 合理的耐腐蚀性 非常好的低温性能 典型物理性能 属性值密度2.81 g/cm³热导率130 W/m°K热膨胀系数23.6 x 10⁻⁶弹性模量71.7 GPa 加工性能 属性描述熔点477-635°C冷加工性平均(退火状态)可加工性好(退火状态)可焊性电阻焊 - 可以;气焊 - 不推荐 典型应用 7075铝合金通常用于飞机配件、齿轮和轴、机身部件、仪表轴和齿轮、导弹部件、调节阀部件、蜗轮、键、飞机、航空航天和国防应用;自行车车架和全地形车(ATV)链轮。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "7075铝板",
+            "url": "http://hengmei-sh.com/index.php?s=/Show/index/cid/24/id/36.html",
+            "snippet": "product introduction 7075铝合金是一种冷处理锻压合金,强度高,远胜于软钢.7075是商用合金之一.经受热处理,能到达非常高的强度特性.7075材料一般都加入少量铜,铬等合金,该系当中以7075-t651铝合金尤为上品,被誉为铝合金中优良的产品,强度高,远胜任何软钢.此合金并具有良好机械性及阳极反应. 2,7075主要含有锌元素.也属于系列,是铝镁锌铜合金,是可热处理合金,属于超硬铝合金,有良好的耐磨性.7075铝板是经应力的,加工后不会变形,翘曲.所有超大超厚的7075铝板全部经超声波探测,可以保证无砂眼,杂质.7075铝板的热导性高,可以缩短成型时间,提高工作效率.主要特点是硬度大7075是高硬度,高强度的铝合金,常用于制造飞机结构及期货.它要求强度高,抗腐蚀性能强的高应力结构件,模具制造. 产品参数 / product parameters 典型合金 7075铝板 材料状态 o,t6,t651,t7451 厚度(mm) 1.0-600 宽度(mm) <1500 长度(mm) <8000 典型产品 高儿夫球头,模具,精密零部件等 化学成分 / chemical composition 合金牌号 硅si 铁fe 铜cu 锰mn 镁mg 铬cr 锌zn 钛ti 锆zr 其它 al 新牌号 旧牌号 0.4 0.5 1.2-2.0 0.3 2.1-2.9 0.18-0.28 5.1-6.1 0.2 —— 每个 总计 7075 —— 0.05 0.15 余量 机械性能 / mechanical properties 合金牌号铝合金牌号及 状态 抗拉强度 rm/mpa 屈服强度 rp0.2/mpa 延伸率/% 硬度/",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "锻打70705铝板密度|俄铝7075铝板强度|7075-T652铝板硬度的拷贝 ",
+            "url": "https://china.guidechem.com/trade/pdetail9674457.html",
+            "snippet": "我司别有大量库存进口国产优质 铝板 、 7075铝棒 、 7050铝板 、 6061铝板 、 6061铝棒 、6082铝板、6082铝棒、 5052铝板 、mic-6铝板、5083铝板,主要是美铝(alcoa)、凯撒(kaiser)、肯联(constellium)、奥地利(amag)、神户制钢(kobelco) 、爱励(aliers)、 俄罗斯kumz。国产铝板、铝棒主要供应商为西南铝业、 东北轻国内知名厂商。我司所有库存产品均可按客户要求规格切割下料。  7075铝板材质成分%: 硅si :0.40  铜cu :1.2~2.0  镁mg:2.1~2.9  锌zn:5.1~6.1  锰mn:≤0.30  钛ti :≤0.20  铬cr:0.18~0.28  铁fe: 0.50  注:单个:≤0.05;合计:≤0.15  铝al :余量  目前,我司进口7075铝板主要以德铝爱励7075-t651铝板为主,还备有部分规格的肯联7075铝板、俄铝kumz70705超厚铝板,国产7075铝板主要以西南铝7075-t6铝板,7075-t651铝板,东北轻7075-t651铝板为主。 进口7075铝板均有超高硬度(hb150-160)强度,适合用于超声波模具,飞机零配件,鞋模、塑胶模具、压力容器、电子电器、自动化制造行业。国产7075铝板目前由于各厂家沈北和技术实力参差不齐,致使其产品质量也良莠不齐,目前国内西南铝和东北轻两家国有大型铝厂生产的7075-t651质量*,接近于进口产品. 锻打70705铝板密度|俄铝7075铝板强度|7075-t652铝板硬度 荣创7075铝板装忒: 7075-t6铝板,7075-t651铝板,7075-t6包铝板 7075铝板薄板,7075中厚板,锻打70705-t652超厚铝板常备规格: 7075薄板:厚度2.0mm——6.38mm 长宽1250*2500mm\\1220*2440mm\\'1000*2000mm 7075锻打70705铝板密度|俄铝7075铝板强度|7075-T652铝板硬度的拷贝 东莞市荣创金属材料有限公司",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "WELDURAL模具铝的生物兼容性与精密加工 ",
+            "url": "https://www.sohu.com/a/942316970_120897428",
+            "snippet": "一、WELDURAL基本介绍 WELDURAL是法国Pechiney公司(现属Constellium集团)开发的专用模具铝合金,属于Al-Zn-Mg-Cu系合金(7000系列),其设计特别考虑了可焊性,是少数几种焊接性能优良的高强度铝合金之一。 WELDURAL化学成分: 铝Al :余量 ; 硅Si :0.25; 铜Cu :0.10; 镁g:2.2～2.8; 锌Zn:0.10; 锰n:0.10; 铬Cr:0.15～0.35 ; 铁Fe: 0.4 0 。 WELDURAL力学性能 抗拉强度(σb ) :170～305Pa 条件屈服强度 σ0.2 (Pa)≥65 弹性模量(E): 69.3～70.7Gpa 退火温度为:345℃。 质量特征 密度:2.80g/c3。 弹性模量:平均拉伸和压缩力:72.4GPa(10.5×106psi);压缩比拉伸的模量大。 刚性模量:27.5GPa(4×106psi) WELDURAL热处理规范: 均匀化退火:加热440℃;保温12～14h;空冷。 快速退火:加热350～410℃;保温时间30～120in;空或水冷。 高温退火:加热350～420℃;成品厚度≥6或<6时,保温时间为2～10in或10～30in;空冷。 低温退火:加热250～300℃或150～180℃;保温时间为1～2h,空冷. 三、关键性能参数 机械性能(T6状态): 抗拉强度:490-540 MPa 屈服强度:420-460 MPa 延伸率:8-12% 硬度:150-160 HB 疲劳极限:≈140 MPa(10⁷次循环) 物理特性: 密度:2.82 g/cm³ 热导率:134 W/(m·K)(25°C) 电导率:32% IACS 线膨胀系数:23.5×10⁻⁶/°C(20-100°C) 四、卓越特性分析 突破性的焊接性能: 焊接系数高达0.9(多数7000系仅0.6-0.7) 可采用常规TIG/MIG焊接 焊后仅需局部时效处理 焊接热影响区强度损失<15% 综合强度与韧性: 静态强度接近Alumec100水平 动态性能优异,抗冲击性好 断裂韧性KIC达30 MPa·m¹/² 独特的抗应力腐蚀性: SCC门槛值KISCC≥18 MPa·m¹/² 盐雾试验>1000小时无开裂 双级时效工艺(T73状态)下: 优异的热稳定性: 可在120°C长期工作 短期耐温达180°C 100°C下强度保持率>90% 精密加工特性: 切削力比7075低15-20% 可实现Ra<0.4μm的镜面加工 加工变形量<0.05mm/m",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "6A02合金铝板、易锻造冲压铝板",
+            "url": "https://xiangxiao.cnal.com/product/detail-37972944.shtml",
+            "snippet": "6A02合金铝板、易锻造冲压铝板 品牌: 威朗德 材质: 6A02 产地: 国产/进口 联系方式 18001746858 / 021-37722187 董志勇 先生( 销售 ) 详细信息  上海威朗德铝业—预拉伸6A02铝材,耐腐蚀铝棒、6A02铝棒,6A02超平铝板,6A02铝合金板,6A02不变形铝板,6A02抗变形铝板,6A02无应力铝板,6A02无内应力铝板,6A02机加工不变形铝板,6A02精密铝板,6A02铸造铝板,6A02铸铝板,6A02精密铸造铝板,6A02铝板平整度,6A02铝板平面度,6A02铝板光洁度,6A02铝板厚度公差,6A02耐腐蚀铝板,6A02可阳极氧化铝板,6A02可焊接铝板,6A02夹具铝板,6A02真空吸盘铝板,6A02航空工装铝板,6A02印刷机部件铝板,6A02汽车工具铝板,6A02塑料模具铝板,6A02橡胶模具铝板,6A02数控铣床工作台铝板,6A02医疗设备铝板,6A02模板用铝板,6A02模型铝板,6A02打印机铝板,6A02食品机械铝板,6A02模具冷却铝板,6A02模具加热铝板,6A02鞋模铝板,6A02低压模具铝板,6A02工具铝板,6A02工装铝板,6A02半导体设备铝板—6A02铝棒硬度, 6A02超声波铝板,6A02汽车零部件铝棒,6A02耐蚀性铝薄板,6A02 高塑性铝合金板,6A02耐蚀性6A02铝棒:金具检具铝材6A02铝板,6A02高导热铝合金,半导体6A02铝棒 工装铝板6A02,治具金具安装材料6A02铝材。金具有足够的机械强度,并能满足耐腐蚀的要求。易车耐磨圆铝棒6A02铝材,6A02高导热铝合金,6A02铝棒 德标DIN铝板,中铝6A02铝板(6A02铝板)价格———美国6A02铝板———德国6A02铝板————韩铝6A02铝板————日本6A02铝板——————西南铝6A02铝板————张家港6A02铝板 ————无锡6A02铝板——————宁波6A02铝板——————台州6A02铝板——————沧州6A02铝板——————大连6A02铝板——————山东6A02铝板——6A02阳极氧化铝板 6A02折弯90度不断裂铝板 6A02贴膜铝板耐海水腐蚀铝板 6A02铝板光洁度 6A02铝板, 6A02阳极氧化铝板, 6A02铝片, 6A02铝薄板, 6A02铝合金, 6A02合金铝板, 6A02铝合金板, 6A02铝镁合金板, 6A02防锈铝板, 6A02高强度铝板, 6A02耐腐蚀铝板, 6A02耐海水腐蚀铝板, 6A02耐盐水腐蚀铝板, 6A02抗腐蚀铝板, 6A02船舶铝板, 6A02船用铝板, 6A02舰艇铝板, 6A02造船铝板, 6A02海事铝板, 6A02船级社认证铝板, 6A02海洋用铝板, 6A02可焊接铝板, 6A02铝板焊接性能, 6A02汽车用铝板, 6A02车身铝板, 6A02铝板成形性,  6A02铝板光洁度, 6A02耐疲劳铝板, 6A02铝板疲劳强度, 6A02电子产品用铝板, 6A02高导热铝板, 6A02铝板导热性能, 6A02铝板密度, 6A02建筑铝板, 6A02结",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "sandwich_panel": {
+      "query": "site:hexcel.com aluminum honeycomb aerospace mechanical properties datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Engineering Resources, Data Sheets & Guides | Hexcel",
+            "url": "https://www.hexcel.com/Resources/UAM",
+            "snippet": "Hexcel HexTow® IM9 24K Carbon Fiber Bees, Honeycomb and Aerospace Hexcel Overview HiTape® Unidirectional Reinforcement for Primary Aircraft Structures",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "HexWeb",
+            "url": "https://www.hexcel.com/Products/Honeycomb/HexWeb-Honeycomb",
+            "snippet": "HexWeb ® honeycomb provides exceptional stiffness and strength with little added weight for aerospace and industrial markets. Honeycomb is a lightweight core material which is available in a variety of cell sizes and densities, providing a wide range of mechanical and thermal properties. HexWeb ® honeycomb provides a unique structure made from a variety of web materials including fiberglass, aluminum, and aramid/para-aramid mechanical papers. Hexcel provides the largest variety of structural honeycomb to the aerospace industry. We produce more than 700 varieties with new versions being continually developed to meet customer demands. Honeycomb is an outstanding core material for sandwich structures. It is also used for energy absorption, laminar flow control, sound attenuation and dielectric applications. Hexcel produces honeycomb using several production processes that enables us to offer a range of products and cell configurations that meet a wide range of requirements including formability, strength and stiffness for the customer’s application. HexWeb ® Honeycomb key products: HexWeb ® HRP-C fiberglass core for aircraft nacelle applications HexWeb ® HDC heavy density fiberglass for potting replacement in honeycomb sandwich panels Aluminum core: 5052 or 5056 alloys with CRIII or CRPAA corrosion treatment options Aramid/Para-Aramid (Nomex and Kevlar) core with phenolic dip coating Glass: with phenolic or polymide dip coating Flexcore for highly contoured applications Flex-Core ® honeycomb  HexWeb ® Flex-Core ® , when compared to a standard hexagonal configuration, provides for exceptional formability into compound curvatures with reduced anticlastic curvature, and improved cell angularity to the contour part surface. HexWeb ® Flex-Core ® is offered in both Non-Metallic and Metallic materials. Highly contoured sandwich panels, such as leading edges and flaps, nacelles, fairings, doors, and access covers, as well as other",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Honeycomb",
+            "url": "https://www.hexcel.com/products/honeycomb/",
+            "snippet": "Hexcel is the world leader in honeycomb manufacturing for the commercial aerospace market.  first company  Hexcel was the first company in the U.S. to manufacture expanded honeycomb on a commercial scale. Today, more than 700 varieties are produced in a wide range of materials and cell configurations. Industrial Applications  In addition to the aerospace market, Hexcel honeycomb is used in sandwich constructions for a wide range of industrial applications – from boat hulls and train interiors, to sports equipment and car chassis and body panels. HexWeb ® aluminum honeycomb is also used for its excellent energy absorption characteristics, for example in automotive crash test barriers. Hexcel’s industrial honeycomb HexWeb® A10 is a formable and flame-resistant honeycomb made from resin coated Aramid paper. Explore Our Product Portfolio  Discover the Range of Our HexWeb ® Honeycomb Offerings Any structure requiring exceptional stiffness combined with minimal weight gain can benefit from HexWeb ® honeycomb. HexWeb ® is a lightweight core material that is available with regular hexagonal cells or in over-expanded (OX) form. It offers versatility in density, cell size and other properties and is also suitable for high volume manufacture.  Honeycomb HexWeb ® Honeycomb Honeycomb HexWeb ® Engineered Core  Honeycomb HexWeb ® Acousti-Cap ® Engineering Starts Here  Technical Resources Find all the documentation you need to evaluate, specify, and implement Hexcel’s honeycomb.  Other Products Description Downloads  HexWeb® Aluminium and Aramid Paper Honeycombs Cross Reference Guide HexWeb® Honeycomb Cross Reference Guide Global Version Aramid Products Description Downloads  HexWeb® A1 & A10 A1 & A10 High Strength Nomex Aramid / Phenolic Resin EU Version HexWeb® HRH-10 HRH-10 Nomex Aramid Fiber / Phenolic Resin EU Version HexWeb® HRH-10 HRH-10 Nomex Aramid Fiber / Phenolic Resin US version HexWeb® HRH-310 HRH-310 Nome",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Defense & Space ",
+            "url": "https://www.hexcel.com/Markets/Space-and-Defense/",
+            "snippet": "Hexcel is a leader in the Defense & Space market, primarily in the manufacture of advanced composites used in commercial helicopters and in military aircraft.  Integrated composite solutions provider  Hexcel is the most integrated composite solutions provider in the industry experienced at all stages in the composites chain Programs & Applications  Focuses on key-performance-driven market segments Aircraft, Helicopters, UAVs, Launchers, Missiles and Space We are currently qualified to supply materials to a broad range of more than 100 helicopter, military aircraft and space programs. Key programs include the F-35 (joint strike fighter or JSF), Sikorsky CH-53K King Stallion, V-22 (Osprey) tilt rotor aircraft, UH60M Blackhawk, AH-64 Apache, A400M military transport, European Fighter Aircraft (Typhoon), F/A-18E/F (Hornet), Rafale fighter jet, and MH90 Enforcer. Space applications for advanced composites include solid rocket booster cases, fairings and payload doors for launch vehicles, and buss and solar arrays for military and commercial satellites. Hexcel also is a leader in producing advanced composites for helicopter blades. Numerous new helicopter programs in development, as well as upgrade or retrofit programs, have an increased reliance on composite materials products such as carbon fiber, prepregs, and honeycomb core to improve blade performance. Defense Aircraft Helicopters Launchers, Missiles & Space Unmanned Aerial Vehicles (UAVs)  Defense & Space  Defense Aircraft  The defense market has historically been an innovator in the use of, and source of significant demand for, adhesives and composites and Hexcel is currently qualified to supply materials to a broad range of more than 100 military aircraft and rotorcraft programs. These programs include the F-35 Jet Fighter, F/A-18E/F Hornet, Dassault Rafale, and the Eurofighter Typhoon. Hexcel also supplies composite materials for the Airbus A400M, Boeing KC-46 Pegasus, Lockheed C130, and Embraer KC-390 military",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Hexcel Purpose and Values",
+            "url": "https://www.hexcel.com/About/Hexcel-Values",
+            "snippet": "Delivering innovative, high‑performance composite material solutions that are lighter, stronger and tougher – enabling aircraft and next‑generation platforms to fly farther, operate more efficiently and perform with greater reliability. Trusted Worldwide  Proven Scale, Real-World Impact Backed by decades of innovation, Hexcel drives performance and efficiency across global markets. Our commitment to excellence ensures that we meet the highest standards in composite solutions.  75+  Years Serving Aerospace  18  Global manufacturing sites  5.8k  employees Worldwide  $1.89B  2025 sales  How We Work  Hexcel Purpose and Values OUR PURPOSE | Lightweighting to Propel the Future is the reason we exist and the impact we make on the world through developing and manufacturing innovative, lightweight advanced material science solutions. OUR VALUES | Our culture is  grounded in four core Values that define who we are and how we pursue our Purpose. These Values shape our everyday decisions — in how we work with one another, how we engage with customers and suppliers, and how we show up in the communities where we operate.  Putting Safety First, Always  We prioritize safety for everyone, in every decision. Leading with Integrity, Delivering Quality  We go above and beyond for our customers, communities, and each other. One Hexcel, Embracing the Strength Within  We collaborate as one team to serve our customers better. Improving Today, Better Tomorrow  We welcome creativity and new ideas. About Us  Hexcel’s Legacy of Innovation & Leadership HISTORY & TIMELINE HEALTH & SAFETY TRADE COMPLIANCE PRODUCT SAFETY TECHNOLOGY BREAKTHROUGHS RESEARCH & TECHNOLOGY SUPPLIERS SITE CERTIFICATIONS OFFICIAL DISTRIBUTORS  HEXCEL PAST, PRESENT & FUTURE  History & Timeline From Roger Steele’s post-war laboratory in the basement of a suburban home to the production of the lunar struts of the Apollo 11 lunar landing module, Hexcel has been synonymous with innovation throughout",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "deepseek-v4-pro",
+  "selection": {
+    "mission": "12U-class LEO technology demonstrator for broadband ground communications and telemetry relay",
+    "stages": {
+      "star_tracker": {
+        "selected_baseline": {
+          "name": "Solar MEMS STNS",
+          "source": "https://zhuanlan.zhihu.com/p/2020921357827863339",
+          "rationale": "Specifically designed for small satellites, high accuracy in a compact form factor."
+        },
+        "alternates": [
+          {
+            "name": "ST-APS3-M-2 multi-star sensor",
+            "source": "https://www.sast.net/product/70.html",
+            "comment": "Higher accuracy but mass (OH<1.8kg/unit) and power (<25W) likely exceed 12U constraints; possibly suitable only if downsized."
+          }
+        ],
+        "evidence_gaps": "Mass, power, and volume specifications for STNS not provided; accuracy and availability data missing; no flight heritage mentioned.",
+        "verification_required": "Environmental testing (vibration, thermal, vacuum), performance validation under LEO radiation, compatibility with 12U bus."
+      },
+      "gyroscope": {
+        "selected_baseline": {
+          "name": "Atlantic Inertial Systems RRS01 MEMS rate sensor",
+          "source": "http://digitalcommons.usu.edu/smallsat/2009/all2009/75",
+          "rationale": "Flown on multiple SSTL missions (NigeriaSat-2, Kanopus); space-validated MEMS technology."
+        },
+        "alternates": [
+          {
+            "name": "LINS313 IMU (MEMS gyro)",
+            "source": "https://en.lins-tech.com/",
+            "comment": "Zero bias instability 2°/h, but no space heritage; terrestrial-grade IMU, may require radiation hardening."
+          }
+        ],
+        "evidence_gaps": "RRS01 exact mass, power, and interface details not in snippet; LINS products lack space qualification data.",
+        "verification_required": "Radiation testing, vibration and shock qualification, integration with attitude determination system."
+      },
+      "reaction_wheel": {
+        "selected_baseline": {
+          "name": "RW3-0.06 reaction wheel",
+          "source": "http://www.rocketlabusa.com/assets/Uploads/60-MNMS-product-sheet.pdf",
+          "rationale": "Compact (77x65x38 mm, 226 g), suitable momentum (0.06 Nms) and torque (20 mNm) for microsatellites."
+        },
+        "alternates": [],
+        "evidence_gaps": "Power consumption, maximum speed, and interface (RS-485/CAN) details not fully specified; no explicit 12U CubeSat heritage.",
+        "verification_required": "Functional testing at system level, momentum unloading capability with magnetorquers, long-term reliability."
+      },
+      "gnss_receiver": {
+        "selected_baseline": null,
+        "alternates": [],
+        "evidence_gaps": "No space-qualified GNSS receiver product identified in search evidence. Terrestrial devices (e.g., Trimble R9s, AT6558F chip) are not rated for LEO environment.",
+        "verification_required": "Selection of a radiation-tolerant GNSS receiver (e.g., NovAtel OEM719, SkyTraq, or similar) with form factor and power suitable for 12U; environmental testing."
+      },
+      "broadband_payload": {
+        "selected_baseline": null,
+        "alternates": [],
+        "evidence_gaps": "No specific broadband communications payload product for 12U CubeSat found. Search results discuss large constellations (LeoSat, Starlink) and general trends, not a ready-to-integrate unit.",
+        "verification_required": "Custom development or procurement of a Ka/Ku-band software-defined radio (SDR) payload; link budget analysis, antenna design, and regulatory compliance."
+      },
+      "ttc_transceiver": {
+        "selected_baseline": {
+          "name": "COM DEV STC-MS03 S-Band TT&C transceiver",
+          "source": "http://digitalcommons.usu.edu/smallsat/2014/Poster/5",
+          "rationale": "Designed for small spacecraft, ECSS class-3 components, mass 2.2 lbs, volume 7x5.5x1.8 in, flexible in-flight configuration."
+        },
+        "alternates": [],
+        "evidence_gaps": "Power consumption, data rates, modulation schemes, and compatibility with 12U not detailed in snippet.",
+        "verification_required": "Link budget analysis for LEO, environmental testing, integration with spacecraft bus."
+      }
+    },
+    "notes": "All selections are based solely on the provided search evidence. Web results should be reviewed by a subject-matter expert before final design. Evidence gaps must be filled with additional vendor data or testing."
+  }
+}

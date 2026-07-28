@@ -1,0 +1,856 @@
+﻿{
+    "mission":  {
+                    "agent":  "MissionAgent",
+                    "scenario_id":  "leo_communications_demo",
+                    "central_body":  "earth",
+                    "mission_name":  "Mass-optimized LEO broadband communications and telemetry relay demonstrator",
+                    "mission_goal":  "Demonstrate LEO broadband ground communications and telemetry relay using an original mass-optimized smallsat architecture without copying an existing constellation satellite.",
+                    "target_orbit":  "500 km near-circular 53 degree inclination LEO",
+                    "mission_lifetime_days":  365,
+                    "payload":  "Ka-band software-defined broadband user link and telemetry relay payload",
+                    "key_constraints":  [
+                                            "Wet mass is minimized subject to a 25.0 kg launch allocation.",
+                                            "Ka-band user link and S-band telemetry tracking and command links shall retain at least 3.0 dB link margin.",
+                                            "User communication and telemetry relay require ground-station access and antenna pointing.",
+                                            "Broadband payload and TT\u0026C operation are time-shared at this stage to control peak power and self-interference.",
+                                            "Candidate component names are preliminary and require vendor datasheets, environmental qualification, and procurement review.",
+                                            "This is a single-satellite demonstrator and does not claim Starlink-equivalent constellation capacity."
+                                        ]
+                },
+    "mass":  {
+                 "agent":  "MassAgent",
+                 "subsystems_kg":  {
+                                       "payload":  2.2,
+                                       "structure":  3.188,
+                                       "power":  3.885714,
+                                       "adcs":  1.3,
+                                       "telecom":  1.0,
+                                       "propulsion":  1.5,
+                                       "cdh":  0.7,
+                                       "thermal":  0.5
+                                   },
+                 "total_mass_kg":  14.274,
+                 "system_limit_kg":  25.0,
+                 "margin_kg":  10.726,
+                 "status":  "pass",
+                 "tool_result":  "Mass budget total 14.27 kg; limit 25.00 kg; margin 10.73 kg (42.9%); status: pass."
+             },
+    "power":  {
+                  "agent":  "PowerAgent",
+                  "average_load_w":  43.808,
+                  "static_all_loads_w":  108.107,
+                  "average_heater_load_w":  15.25,
+                  "peak_heater_load_w":  90.0,
+                  "solar_array_power_w":  160.0,
+                  "effective_average_generation_w":  74.733333,
+                  "generation_margin_w":  30.925,
+                  "eclipse_energy_wh":  26.285,
+                  "battery_capacity_wh":  180.0,
+                  "battery_margin_wh":  153.715,
+                  "status":  "pass",
+                  "tool_result":  "Average load 92.9 W; solar generation margin 67.1 W; eclipse energy 55.7 Wh; battery margin 124.3 Wh; status: pass."
+              },
+    "telecom":  {
+                    "agent":  "TelecomAgent",
+                    "assumptions":  {
+                                        "transmit_power_w":  8.0,
+                                        "power_amplifier_efficiency":  0.35,
+                                        "electronics_power_w":  8.0,
+                                        "tx_antenna_gain_dbi":  24.0,
+                                        "rx_antenna_gain_dbi":  32.0,
+                                        "frequency_ghz":  26.0,
+                                        "distance_km":  2500.0,
+                                        "required_margin_db":  6.0
+                                    },
+                    "tool_result":  "Free-space loss 188.7 dB; received power -123.7 dBW; link margin 36.3 dB; required margin 6.0 dB; status: pass.",
+                    "free_space_loss_db":  188.708,
+                    "received_power_dbw":  -123.677,
+                    "link_margin_db":  36.323,
+                    "required_margin_db":  6.0,
+                    "status":  "pass"
+                },
+    "propulsion":  {
+                       "agent":  "OrbitPropulsionAgent",
+                       "assumptions":  {
+                                           "dry_mass_kg":  13.673714,
+                                           "propellant_mass_kg":  0.6,
+                                           "tank_thruster_hardware_mass_kg":  0.9,
+                                           "specific_impulse_s":  220.0
+                                       },
+                       "scope":  "correction_and_maintenance",
+                       "mvp_assumption":  "Launch vehicle performs orbit insertion; onboard propulsion supports correction, collision avoidance demonstration, and disposal reserve.",
+                       "risk":  "The propulsion model supports concept-level correction, maintenance, and disposal assessment only.",
+                       "available_delta_v_m_s":  92.651,
+                       "required_delta_v_m_s":  80.0,
+                       "delta_v_margin_m_s":  12.651,
+                       "tool_result":  "Dry mass 13.67 kg; propellant 0.60 kg; specific impulse 220 s; available delta-v about 92.7 m/s.",
+                       "status":  "pass"
+                   },
+    "thermal_summary":  {
+                            "status":  "pass",
+                            "hot":  null,
+                            "cold":  null,
+                            "heater_wh":  366.0
+                        },
+    "adcs":  {
+                 "agent":  "AdcsAgent",
+                 "assumptions":  {
+                                     "payload_pointing_requirement_deg":  1.0,
+                                     "payload_pointing_estimate_deg":  0.25,
+                                     "antenna_pointing_requirement_deg":  0.5,
+                                     "antenna_pointing_estimate_deg":  0.25,
+                                     "required_slew_rate_deg_s":  0.3,
+                                     "max_slew_rate_deg_s":  1.2,
+                                     "reaction_wheel_torque_nm":  0.02,
+                                     "reaction_wheel_momentum_nms":  0.06,
+                                     "settling_time_s":  15.0,
+                                     "minimum_stable_imaging_time_s":  60.0,
+                                     "mutually_exclusive_modes":  [
+                                                                      "payload_imaging",
+                                                                      "high_gain_downlink"
+                                                                  ]
+                                 },
+                 "payload_pointing_margin_deg":  0.75,
+                 "antenna_pointing_margin_deg":  0.25,
+                 "slew_rate_margin_deg_s":  0.9,
+                 "mode_conflict_policy":  "payload_imaging and high_gain_downlink execute in separate time slots to prevent simultaneous payload, Earth, and Sun pointing conflicts.",
+                 "status":  "pass",
+                 "tool_result":  "ADCS pointing estimate: payload pointing margin 0.75 deg; antenna pointing margin 0.25 deg; slew-rate margin 0.90 deg/s; status: pass."
+             },
+    "attitude":  {
+                     "status":  "pass",
+                     "inertia":  0.155834851,
+                     "peak_torque":  0.02,
+                     "peak_momentum":  0.003263797
+                 },
+    "orbit":  {
+                  "numerical":  {
+                                    "backend":  "scipy_two_body",
+                                    "model":  "adaptive DOP853 Cartesian two-body propagation",
+                                    "maturity":  "engineering_cross_check",
+                                    "status":  "pass",
+                                    "central_body":  "earth",
+                                    "propagation_duration_s":  5676.978029,
+                                    "integration_steps":  35,
+                                    "specific_energy_drift":  3.30946898369E-12,
+                                    "radius_drift_percent":  3.42567751105E-10,
+                                    "period_error_percent":  4.75162229287E-13,
+                                    "checks":  [
+                                                   {
+                                                       "check_id":  "specific_energy_conservation",
+                                                       "status":  "pass",
+                                                       "actual":  3.30946898369E-12,
+                                                       "limit":  1E-08,
+                                                       "unit":  "ratio"
+                                                   },
+                                                   {
+                                                       "check_id":  "orbital_radius_stability",
+                                                       "status":  "pass",
+                                                       "actual":  3.42567751105E-10,
+                                                       "limit":  0.05,
+                                                       "unit":  "%"
+                                                   },
+                                                   {
+                                                       "check_id":  "numerical_period_closure",
+                                                       "status":  "pass",
+                                                       "actual":  4.75162229287E-13,
+                                                       "limit":  0.1,
+                                                       "unit":  "%"
+                                                   }
+                                               ],
+                                    "failed_checks":  [
+
+                                                      ],
+                                    "evidence":  {
+                                                     "gravitational_parameter_source":  "mission body constants",
+                                                     "solver":  "SciPy solve_ivp DOP853",
+                                                     "limitations":  "Two-body propagation excludes harmonics, third bodies, drag, SRP, and maneuver execution errors."
+                                                 }
+                                },
+                  "gmat":  {
+                               "backend":  "gmat",
+                               "model":  "GMAT R2026a RungeKutta89 point-mass propagation",
+                               "maturity":  "independent_solver_cross_check",
+                               "status":  "pass",
+                               "return_code":  0,
+                               "elapsed_seconds":  5676.978029,
+                               "final_radius_km":  6878.043494166,
+                               "expected_radius_km":  6878.137,
+                               "radius_difference_percent":  0.00135946454806,
+                               "maximum_radius_difference_percent":  0.05,
+                               "script_path":  "F:\\program\\env\\GMAT\\runs\\cubesat_mvp\\leo_communications_demo\\orbit_cross_check.script",
+                               "report_path":  "F:\\program\\env\\GMAT\\runs\\cubesat_mvp\\leo_communications_demo\\orbit_cross_check.txt",
+                               "log_path":  "F:\\program\\env\\GMAT\\logs\\cubesat_mvp\\leo_communications_demo_orbit_cross_check.log",
+                               "evidence":  {
+                                                "solver":  "NASA GMAT R2026a GmatConsole",
+                                                "installation":  "F:\\program\\env\\GMAT\\R2026a",
+                                                "limitations":  "Cross-check uses central-body point-mass propagation for consistency with the SciPy baseline."
+                                            }
+                           }
+              },
+    "physical":  {
+                     "status":  "pass",
+                     "mode":  "mass_optimized_unconstrained_volume",
+                     "objective":  "minimize_wet_mass_subject_to_physical_density_constraints",
+                     "volume_limit_active":  false,
+                     "legacy_unit_size_geometry_ignored":  true,
+                     "bus_dimensions_mm":  [
+                                               320.0,
+                                               320.0,
+                                               440.0
+                                           ],
+                     "required_bus_volume_l":  38.763309,
+                     "actual_bus_volume_l":  45.056,
+                     "internal_equipment_volume_l":  12.404259,
+                     "maximum_internal_packing_fraction":  0.32,
+                     "actual_internal_packing_fraction":  0.275308,
+                     "optimized_total_mass_kg":  14.273714,
+                     "mass_limit_kg":  25.0,
+                     "battery":  {
+                                     "capacity_wh":  180.0,
+                                     "minimum_cell_pack_mass_kg":  1.285714,
+                                     "minimum_pack_volume_l":  1.0,
+                                     "specific_energy_wh_kg":  140.0,
+                                     "volumetric_energy_wh_l":  180.0
+                                 },
+                     "solar_array":  {
+                                         "rated_power_w":  160.0,
+                                         "required_active_area_m2":  0.727273,
+                                         "minimum_mass_kg":  2.0
+                                     },
+                     "propulsion":  {
+                                        "propellant_mass_kg":  0.6,
+                                        "propellant_density_kg_l":  1.0,
+                                        "tank_fill_fraction":  0.85,
+                                        "minimum_tank_internal_volume_l":  0.705882,
+                                        "hardware_mass_kg":  0.9,
+                                        "hardware_volume_l":  0.75,
+                                        "total_propulsion_envelope_volume_l":  1.455882
+                                    },
+                     "subsystem_minimum_volumes_l":  {
+                                                         "payload":  2.75,
+                                                         "telecom":  1.0,
+                                                         "adcs":  1.3,
+                                                         "cdh":  0.875,
+                                                         "thermal":  0.714286,
+                                                         "power":  4.309091,
+                                                         "propulsion":  1.455882
+                                                     },
+                     "subsystem_masses_kg":  {
+                                                 "payload":  2.2,
+                                                 "structure":  3.188,
+                                                 "power":  3.885714,
+                                                 "adcs":  1.3,
+                                                 "telecom":  1.0,
+                                                 "propulsion":  1.5,
+                                                 "cdh":  0.7,
+                                                 "thermal":  0.5
+                                             },
+                     "checks":  [
+                                    {
+                                        "check_id":  "battery_specific_energy",
+                                        "status":  "pass",
+                                        "actual":  3.885714,
+                                        "limit":  3.885714286,
+                                        "unit":  "kg"
+                                    },
+                                    {
+                                        "check_id":  "internal_packing_fraction",
+                                        "status":  "pass",
+                                        "actual":  0.275307594,
+                                        "limit":  0.32,
+                                        "unit":  "ratio"
+                                    },
+                                    {
+                                        "check_id":  "mass_optimization_limit",
+                                        "status":  "pass",
+                                        "actual":  14.273714,
+                                        "limit":  25.0,
+                                        "unit":  "kg"
+                                    }
+                                ],
+                     "failed_checks":  [
+
+                                       ]
+                 },
+    "structure_screening":  {
+                                "backend":  "equivalent_beam",
+                                "model":  "thin-wall rectangular cantilever equivalent launch screening",
+                                "maturity":  "engineering_screening",
+                                "status":  "pass",
+                                "material":  "aluminum_6061_t6",
+                                "material_model":  "mixed_material_bus_with_joint_and_cutout_knockdown",
+                                "base_elastic_modulus_gpa":  68.9,
+                                "stiffness_knockdown":  0.08,
+                                "equivalent_elastic_modulus_gpa":  5.512,
+                                "solid_equivalent_elastic_modulus_gpa":  0.270475428,
+                                "solid_homogenization_basis":  "Equivalent solid modulus preserves the conservative thin-wall bending stiffness E*I; it is not a bulk material property.",
+                                "equivalent_allowable_mpa":  120.0,
+                                "component_materials":  {
+                                                            "structure":  "aluminum_7075_t6",
+                                                            "solar_array":  "cfrp_aluminum_honeycomb",
+                                                            "deployable":  "titanium_6al4v_and_steel",
+                                                            "payload":  "aluminum_housing_fr4_electronics",
+                                                            "power":  "lithium_ion_pack_fr4_aluminum",
+                                                            "avionics":  "fr4_aluminum_electronics",
+                                                            "adcs":  "aluminum_steel_electronics",
+                                                            "propulsion":  "titanium_6al4v_tank_and_aluminum_valves",
+                                                            "telecom":  "rf_laminate_copper_aluminum"
+                                                        },
+                                "spacecraft_length_m":  0.44,
+                                "bus_dimensions_mm":  [
+                                                          320.0,
+                                                          320.0,
+                                                          440.0
+                                                      ],
+                                "form_factor_note":  "Geometry is supplied by physical packaging closure; no deployer volume cap is applied in mass-optimized smallsat mode.",
+                                "total_mass_kg":  14.273714,
+                                "combined_launch_stress_mpa":  1.579561,
+                                "yield_safety_factor":  75.970454,
+                                "first_mode_hz":  246.715603,
+                                "checks":  [
+                                               {
+                                                   "check_id":  "yield_safety_factor",
+                                                   "status":  "pass",
+                                                   "actual":  75.9704543784,
+                                                   "limit":  1.5,
+                                                   "unit":  "ratio"
+                                               },
+                                               {
+                                                   "check_id":  "first_structural_mode",
+                                                   "status":  "pass",
+                                                   "actual":  246.715602704,
+                                                   "limit":  25.0,
+                                                   "unit":  "Hz"
+                                               }
+                                           ],
+                                "failed_checks":  [
+
+                                                  ],
+                                "evidence":  {
+                                                 "material_properties":  "Configured Aluminum 6061-T6 screening values",
+                                                 "load_basis":  "Configured equivalent axial and lateral quasi-static launch loads",
+                                                 "limitations":  "Not an FEM result; joints, cutouts, local modes, fasteners, panels, and random vibration are excluded."
+                                             }
+                            },
+    "structure_fem":  {
+                          "status":  "pass",
+                          "return_code":  0,
+                          "bus_dimensions_mm":  [
+                                                    320.0,
+                                                    320.0,
+                                                    440.0
+                                                ],
+                          "node_count":  5454,
+                          "tetrahedron_count":  26569,
+                          "input_path":  "F:\\program\\PrePoMax\\runs\\cubesat_mvp\\leo_communications_demo\\equivalent_bus.inp",
+                          "result_path":  "F:\\program\\PrePoMax\\runs\\cubesat_mvp\\leo_communications_demo\\equivalent_bus.frd",
+                          "log_path":  "F:\\program\\PrePoMax\\logs\\cubesat_mvp\\leo_communications_demo_equivalent_bus.log",
+                          "modeled_mass_kg":  14.273714,
+                          "mass_residual_kg":  0.0,
+                          "maximum_displacement_mm":  0.082042192,
+                          "maximum_von_mises_stress_mpa":  0.083040205,
+                          "yield_safety_factor":  1445.083138,
+                          "material_model":  "mixed_material_bus_with_joint_and_cutout_knockdown",
+                          "equivalent_elastic_modulus_gpa":  5.512,
+                          "solid_equivalent_elastic_modulus_gpa":  0.270475428,
+                          "frequencies_hz":  [
+                                                 191.0433,
+                                                 191.0802,
+                                                 308.4753,
+                                                 533.8104,
+                                                 594.3647,
+                                                 594.5069
+                                             ],
+                          "first_mode_hz":  191.0433
+                      },
+    "cad":  {
+                "status":  "pass",
+                "file":  "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\cad\\leo_communications_mass_optimized.step",
+                "dimensions":  [
+                                   320.0,
+                                   320.0,
+                                   440.0
+                               ],
+                "components":  28,
+                "checks":  [
+                               {
+                                   "check_id":  "step_file_written",
+                                   "status":  "pass",
+                                   "actual":  415015.0,
+                                   "limit":  10000,
+                                   "unit":  "byte",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "detailed_component_count",
+                                   "status":  "pass",
+                                   "actual":  28.0,
+                                   "limit":  25,
+                                   "unit":  "count",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "positive_bus_dimensions",
+                                   "status":  "pass",
+                                   "actual":  320.0,
+                                   "limit":  0,
+                                   "unit":  "mm",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "payload_optical_clearance",
+                                   "status":  "pass",
+                                   "actual":  12.0,
+                                   "limit":  8.0,
+                                   "unit":  "mm",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "mission_payload_geometry",
+                                   "status":  "pass",
+                                   "actual":  1.0,
+                                   "limit":  1.0,
+                                   "unit":  "boolean",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "deployed_panel_bus_clearance",
+                                   "status":  "pass",
+                                   "actual":  14.0,
+                                   "limit":  8.0,
+                                   "unit":  "mm",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "solar_array_symmetry",
+                                   "status":  "pass",
+                                   "actual":  0.0,
+                                   "limit":  1E-06,
+                                   "unit":  "mm",
+                                   "comparison":  "maximum"
+                               },
+                               {
+                                   "check_id":  "battery_volume_density_closure",
+                                   "status":  "pass",
+                                   "actual":  1.76750592,
+                                   "limit":  1.0,
+                                   "unit":  "L",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "propellant_tank_volume_closure",
+                                   "status":  "pass",
+                                   "actual":  0.7764702,
+                                   "limit":  0.705882,
+                                   "unit":  "L",
+                                   "comparison":  "minimum"
+                               },
+                               {
+                                   "check_id":  "propulsion_envelope_volume_closure",
+                                   "status":  "pass",
+                                   "actual":  1.5264702,
+                                   "limit":  1.455882,
+                                   "unit":  "L",
+                                   "comparison":  "minimum"
+                               }
+                           ],
+                "materials":  {
+                                  "outer_shell":  "aluminum_7075_t6",
+                                  "primary_rail_neg_x_neg_y":  "aluminum_7075_t6",
+                                  "primary_rail_neg_x_pos_y":  "aluminum_7075_t6",
+                                  "primary_rail_pos_x_neg_y":  "aluminum_7075_t6",
+                                  "primary_rail_pos_x_pos_y":  "aluminum_7075_t6",
+                                  "internal_deck_1":  "aluminum_7075_t6",
+                                  "internal_deck_2":  "aluminum_7075_t6",
+                                  "internal_deck_3":  "aluminum_7075_t6",
+                                  "broadband_sdr_processor":  "aluminum_housing_fr4_electronics",
+                                  "ka_band_phased_array_panel":  "aluminum_housing_fr4_electronics",
+                                  "battery_pack":  "lithium_ion_pack_fr4_aluminum",
+                                  "avionics_stack":  "fr4_aluminum_electronics",
+                                  "reaction_wheel_cluster":  "aluminum_steel_electronics",
+                                  "propulsion_tank":  "titanium_6al4v_tank_and_aluminum_valves",
+                                  "propulsion_control_module":  "titanium_6al4v_tank_and_aluminum_valves",
+                                  "main_thruster_nozzle":  "titanium_6al4v_tank_and_aluminum_valves",
+                                  "x_band_patch_antenna":  "rf_laminate_copper_aluminum",
+                                  "s_band_patch_antenna":  "rf_laminate_copper_aluminum",
+                                  "star_tracker":  "aluminum_steel_electronics",
+                                  "harness_service_tray":  "fr4_aluminum_electronics",
+                                  "left_deployed_solar_panel":  "cfrp_aluminum_honeycomb",
+                                  "left_solar_cell_blanket":  "cfrp_aluminum_honeycomb",
+                                  "left_solar_array_hinge":  "titanium_6al4v_and_steel",
+                                  "left_solar_array_drive":  "titanium_6al4v_and_steel",
+                                  "right_deployed_solar_panel":  "cfrp_aluminum_honeycomb",
+                                  "right_solar_cell_blanket":  "cfrp_aluminum_honeycomb",
+                                  "right_solar_array_hinge":  "titanium_6al4v_and_steel",
+                                  "right_solar_array_drive":  "titanium_6al4v_and_steel"
+                              }
+            },
+    "verification":  {
+                         "agent":  "VerificationAgent",
+                         "status":  "pass",
+                         "rule_results":  [
+                                              {
+                                                  "rule_id":  "observation_resolution_gate",
+                                                  "title":  "Observation resolution closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "engineering_simulation_gate",
+                                                  "title":  "Engineering simulations close",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "cross_domain_coupling_gate",
+                                                  "title":  "Cross-domain coupling synchronized",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "physics_conservation_gate",
+                                                  "title":  "Physics and conservation checks pass",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "negotiation_consensus_gate",
+                                                  "title":  "Specialist negotiation reaches consensus",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "consensus",
+                                                  "expected":  "consensus",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "telecom_link_margin",
+                                                  "title":  "Telecom link margin closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  36.323,
+                                                  "expected":  3.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "propulsion_delta_v_margin",
+                                                  "title":  "Propulsion delta-v closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  12.651,
+                                                  "expected":  0.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "long_horizon_mandatory_completion",
+                                                  "title":  "Mandatory requests complete",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  1.0,
+                                                  "expected":  1.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "long_horizon_battery_soc_margin",
+                                                  "title":  "Long-horizon battery SOC closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  55.263,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "long_horizon_unmet_load",
+                                                  "title":  "Long-horizon load is served",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "long_horizon_storage_overflow",
+                                                  "title":  "Long-horizon storage does not overflow",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "long_horizon_data_backlog",
+                                                  "title":  "Long-horizon data backlog closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_orbit_period_consistency",
+                                                  "title":  "Configured orbit period is consistent",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  0.406,
+                                                  "expected":  5.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_all_opportunities_scheduled",
+                                                  "title":  "All required opportunities are scheduled",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_battery_soc_margin",
+                                                  "title":  "Timeline battery SOC closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  53.513,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_unmet_load",
+                                                  "title":  "Timeline load is served",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_storage_margin",
+                                                  "title":  "Timeline storage margin is nonnegative",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  127.969584,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_data_backlog",
+                                                  "title":  "Timeline data backlog closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "operations_storage_overflow",
+                                                  "title":  "Timeline storage does not overflow",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.0,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "mass_margin_non_negative",
+                                                  "title":  "Mass margin is nonnegative",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  10.726,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "power_generation_margin_non_negative",
+                                                  "title":  "Generation margin is nonnegative",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  30.925,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "battery_margin_non_negative",
+                                                  "title":  "Eclipse battery margin is nonnegative",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  153.715,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "transient_thermal_gate",
+                                                  "title":  "Transient thermal model closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "attitude_payload_dynamics_gate",
+                                                  "title":  "Attitude and payload dynamics close",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "attitude_solar_power_gate",
+                                                  "title":  "Attitude-coupled solar power closes",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "thermal_hot_case_below_limit",
+                                                  "title":  "Hot case is below limit",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  20.0,
+                                                  "expected":  50.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "thermal_cold_case_above_limit",
+                                                  "title":  "Cold case is above limit",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  -15.3236,
+                                                  "expected":  -20.0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "adcs_payload_pointing_margin",
+                                                  "title":  "Payload pointing margin is nonnegative",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  0.75,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "adcs_antenna_pointing_margin",
+                                                  "title":  "Antenna pointing margin is nonnegative",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  0.25,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "adcs_slew_rate_margin",
+                                                  "title":  "Slew-rate margin is nonnegative",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  0.9,
+                                                  "expected":  0,
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "cad_required_components",
+                                                  "title":  "STEP declares required components",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  [
+                                                                 "outer_shell",
+                                                                 "primary_rail_neg_x_neg_y",
+                                                                 "primary_rail_neg_x_pos_y",
+                                                                 "primary_rail_pos_x_neg_y",
+                                                                 "primary_rail_pos_x_pos_y",
+                                                                 "internal_deck_1",
+                                                                 "internal_deck_2",
+                                                                 "internal_deck_3",
+                                                                 "broadband_sdr_processor",
+                                                                 "ka_band_phased_array_panel",
+                                                                 "battery_pack",
+                                                                 "avionics_stack",
+                                                                 "reaction_wheel_cluster",
+                                                                 "propulsion_tank",
+                                                                 "propulsion_control_module",
+                                                                 "main_thruster_nozzle",
+                                                                 "x_band_patch_antenna",
+                                                                 "s_band_patch_antenna",
+                                                                 "star_tracker",
+                                                                 "harness_service_tray",
+                                                                 "left_deployed_solar_panel",
+                                                                 "left_solar_cell_blanket",
+                                                                 "left_solar_array_hinge",
+                                                                 "left_solar_array_drive",
+                                                                 "right_deployed_solar_panel",
+                                                                 "right_solar_cell_blanket",
+                                                                 "right_solar_array_hinge",
+                                                                 "right_solar_array_drive"
+                                                             ],
+                                                  "expected":  [
+                                                                   "outer_shell",
+                                                                   "battery_pack",
+                                                                   "avionics_stack",
+                                                                   "propulsion_tank",
+                                                                   "propulsion_control_module",
+                                                                   "x_band_patch_antenna",
+                                                                   "s_band_patch_antenna",
+                                                                   "left_deployed_solar_panel",
+                                                                   "right_deployed_solar_panel",
+                                                                   "left_solar_array_hinge",
+                                                                   "right_solar_array_hinge",
+                                                                   "primary_rail_neg_x_neg_y",
+                                                                   "primary_rail_neg_x_pos_y",
+                                                                   "primary_rail_pos_x_neg_y",
+                                                                   "primary_rail_pos_x_pos_y",
+                                                                   "internal_deck_1",
+                                                                   "internal_deck_2",
+                                                                   "internal_deck_3",
+                                                                   "reaction_wheel_cluster",
+                                                                   "main_thruster_nozzle",
+                                                                   "star_tracker",
+                                                                   "harness_service_tray",
+                                                                   "left_solar_cell_blanket",
+                                                                   "right_solar_cell_blanket",
+                                                                   "left_solar_array_drive",
+                                                                   "right_solar_array_drive"
+                                                               ],
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "cad_geometry_gate",
+                                                  "title":  "Detailed CAD geometry checks pass",
+                                                  "severity":  "high",
+                                                  "status":  "pass",
+                                                  "actual":  "pass",
+                                                  "expected":  "pass",
+                                                  "message":  "pass"
+                                              },
+                                              {
+                                                  "rule_id":  "propulsion_mvp_scope",
+                                                  "title":  "Propulsion scope is supported",
+                                                  "severity":  "medium",
+                                                  "status":  "pass",
+                                                  "actual":  "correction_and_maintenance",
+                                                  "expected":  [
+                                                                   "correction_and_maintenance",
+                                                                   "deorbit_only",
+                                                                   "none"
+                                                               ],
+                                                  "message":  "pass"
+                                              }
+                                          ],
+                         "findings":  [
+                                          "Directional telecom requires ADCS transitions among Earth, payload, and Sun pointing.",
+                                          "CAD includes interface-aware detailed envelopes; fastener preload, connector geometry, harness bend radius, release internals, and joint stiffness remain release-level work."
+                                      ]
+                     }
+}

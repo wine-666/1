@@ -1,0 +1,24 @@
+name: cubesat_env
+variables:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - cadquery
+  - pip
+  - pip:
+      - langchain
+      - langchain-openai
+      - langchain-core
+      - python-dotenv
+      - pypdf
+      - python-docx
+      - numpy
+      - scipy
+      - openai
+      - requests
+      - pyyaml

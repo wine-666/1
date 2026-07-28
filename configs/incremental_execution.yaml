@@ -1,0 +1,30 @@
+schema_version: 1
+always_run_steps: []
+
+invalidation_rules:
+  - path_prefix: scenario
+    steps: [capability_route, capability_arbitration, knowledge, mission]
+  - path_prefix: mission
+    steps: [mission, design_loop]
+  - path_prefix: requirements
+    steps: [mission, design_loop]
+  - path_prefix: platform
+    steps: [design_loop, platform_resizing, cross_domain_routing, electrical_interface_integrity, telecom_antenna, structure_cad]
+  - path_prefix: budgets
+    steps: [design_loop, platform_resizing, cross_domain_routing, electrical_interface_integrity, telecom_antenna, structure_cad, thermal]
+  - path_prefix: product_evidence
+    steps: [product_evidence, evidence_parameter_promotion, product_assembly_integration, product_interface_budget, product_geometry_allocation, product_installed_interface, cross_domain_routing, electrical_interface_integrity, structure_cad, thermal]
+  - path_prefix: operations.environment
+    steps: [platform_resizing, engineering_simulation, operations, long_horizon]
+  - path_prefix: operations.schedule
+    steps: [payload_modes, platform_resizing, operations, long_horizon]
+  - path_prefix: operations.assumptions
+    steps: [platform_resizing, operations, long_horizon]
+  - path_prefix: operations.payload_mode_matrix
+    steps: [payload_modes]
+  - path_prefix: operations.mode_timeline
+    steps: [operations]
+  - path_prefix: long_horizon
+    steps: [long_horizon]
+  - path_prefix: simulation_overrides
+    steps: [engineering_simulation]

@@ -1,0 +1,336 @@
+{
+  "status": "pass",
+  "generated_at": "2026-07-28T08:15:19.333058+00:00",
+  "workflow_version": "0.47.0",
+  "execution_mode": "refresh_stale",
+  "missions": [
+    {
+      "mission_id": "large_earth_observation",
+      "status": "pass",
+      "scenario_id": "large_earth_observation_stage_test",
+      "mission_family": "earth_observation",
+      "central_body": "earth",
+      "platform_class": "hundred_kg_high_resolution_eo_platform",
+      "output_root": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test",
+      "state_path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\outputs\\state\\design_state.json",
+      "report_path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\docs\\latest_multi_agent_report.md",
+      "cad_path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\outputs\\cad\\large_earth_observation_stage_design.step",
+      "core_closure_ratio": 1.0,
+      "pdr_support_status": "pass_with_gaps",
+      "cdr_readiness_status": "blocked",
+      "open_item_count": 1,
+      "checks": [
+        {
+          "check_id": "mission_family_isolation",
+          "status": "pass",
+          "actual": "earth_observation",
+          "expected": "earth_observation"
+        },
+        {
+          "check_id": "central_body_isolation",
+          "status": "pass",
+          "actual": "earth",
+          "expected": "earth"
+        },
+        {
+          "check_id": "platform_class_isolation",
+          "status": "pass",
+          "actual": "hundred_kg_high_resolution_eo_platform",
+          "expected": "hundred_kg_high_resolution_eo_platform"
+        },
+        {
+          "check_id": "mission_design_contract",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "physics_closure",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "engineering_simulation",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "final_verification",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "workflow_convergence",
+          "status": "pass",
+          "actual": "convergence_ready",
+          "expected": "convergence_ready"
+        },
+        {
+          "check_id": "pdr_support",
+          "status": "pass",
+          "actual": "pass_with_gaps",
+          "expected": [
+            "pass",
+            "pass_with_gaps"
+          ]
+        },
+        {
+          "check_id": "telecom_antenna_isolation",
+          "status": "pass",
+          "actual": "applied",
+          "expected": "applied"
+        },
+        {
+          "check_id": "ground_segment_isolation",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "antenna_deployment_isolation",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        }
+      ],
+      "failed_checks": [],
+      "execution_source": "reused_passing_state"
+    },
+    {
+      "mission_id": "lunar_12u_observation",
+      "status": "pass",
+      "scenario_id": "lunar_12u_stage_test",
+      "mission_family": "planetary_observation",
+      "central_body": "moon",
+      "platform_class": "constrained_12u_lunar_observer",
+      "output_root": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test",
+      "state_path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\outputs\\state\\design_state.json",
+      "report_path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\docs\\latest_multi_agent_report.md",
+      "cad_path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\outputs\\cad\\lunar_12u_stage_design.step",
+      "core_closure_ratio": 1.0,
+      "pdr_support_status": "pass_with_gaps",
+      "cdr_readiness_status": "blocked",
+      "open_item_count": 0,
+      "checks": [
+        {
+          "check_id": "mission_family_isolation",
+          "status": "pass",
+          "actual": "planetary_observation",
+          "expected": "planetary_observation"
+        },
+        {
+          "check_id": "central_body_isolation",
+          "status": "pass",
+          "actual": "moon",
+          "expected": "moon"
+        },
+        {
+          "check_id": "platform_class_isolation",
+          "status": "pass",
+          "actual": "constrained_12u_lunar_observer",
+          "expected": "constrained_12u_lunar_observer"
+        },
+        {
+          "check_id": "mission_design_contract",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "physics_closure",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "engineering_simulation",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "final_verification",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "workflow_convergence",
+          "status": "pass",
+          "actual": "convergence_ready",
+          "expected": "convergence_ready"
+        },
+        {
+          "check_id": "pdr_support",
+          "status": "pass",
+          "actual": "pass_with_gaps",
+          "expected": [
+            "pass",
+            "pass_with_gaps"
+          ]
+        },
+        {
+          "check_id": "telecom_antenna_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        },
+        {
+          "check_id": "ground_segment_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        },
+        {
+          "check_id": "antenna_deployment_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        }
+      ],
+      "failed_checks": [],
+      "execution_source": "reused_passing_state"
+    },
+    {
+      "mission_id": "leo_communications",
+      "status": "pass",
+      "scenario_id": "leo_communications_demo",
+      "mission_family": "leo_communications",
+      "central_body": "earth",
+      "platform_class": "unconstrained_volume_smallsat",
+      "output_root": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo",
+      "state_path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\state\\design_state.json",
+      "report_path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\docs\\latest_multi_agent_report.md",
+      "cad_path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\cad\\leo_communications_mass_optimized.step",
+      "core_closure_ratio": 1.0,
+      "pdr_support_status": "pass_with_gaps",
+      "cdr_readiness_status": "blocked",
+      "open_item_count": 4,
+      "checks": [
+        {
+          "check_id": "mission_family_isolation",
+          "status": "pass",
+          "actual": "leo_communications",
+          "expected": "leo_communications"
+        },
+        {
+          "check_id": "central_body_isolation",
+          "status": "pass",
+          "actual": "earth",
+          "expected": "earth"
+        },
+        {
+          "check_id": "platform_class_isolation",
+          "status": "pass",
+          "actual": "unconstrained_volume_smallsat",
+          "expected": "unconstrained_volume_smallsat"
+        },
+        {
+          "check_id": "mission_design_contract",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "physics_closure",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "engineering_simulation",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "final_verification",
+          "status": "pass",
+          "actual": "pass",
+          "expected": "pass"
+        },
+        {
+          "check_id": "workflow_convergence",
+          "status": "pass",
+          "actual": "convergence_ready",
+          "expected": "convergence_ready"
+        },
+        {
+          "check_id": "pdr_support",
+          "status": "pass",
+          "actual": "pass_with_gaps",
+          "expected": [
+            "pass",
+            "pass_with_gaps"
+          ]
+        },
+        {
+          "check_id": "telecom_antenna_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        },
+        {
+          "check_id": "ground_segment_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        },
+        {
+          "check_id": "antenna_deployment_isolation",
+          "status": "pass",
+          "actual": "not_applicable",
+          "expected": "not_applicable"
+        }
+      ],
+      "failed_checks": [],
+      "execution_source": "reused_passing_state"
+    }
+  ],
+  "cross_mission_checks": [
+    {
+      "check_id": "unique_scenario_ids",
+      "status": "pass",
+      "actual": [
+        "large_earth_observation_stage_test",
+        "lunar_12u_stage_test",
+        "leo_communications_demo"
+      ],
+      "expected": "all_unique"
+    },
+    {
+      "check_id": "unique_output_roots",
+      "status": "pass",
+      "actual": [
+        "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test",
+        "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test",
+        "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo"
+      ],
+      "expected": "all_unique"
+    },
+    {
+      "check_id": "unique_state_paths",
+      "status": "pass",
+      "actual": [
+        "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\outputs\\state\\design_state.json",
+        "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\outputs\\state\\design_state.json",
+        "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\state\\design_state.json"
+      ],
+      "expected": "all_unique"
+    },
+    {
+      "check_id": "distinct_platform_classes",
+      "status": "pass",
+      "actual": [
+        "hundred_kg_high_resolution_eo_platform",
+        "constrained_12u_lunar_observer",
+        "unconstrained_volume_smallsat"
+      ],
+      "expected": "all_unique"
+    }
+  ],
+  "failed_cross_mission_checks": []
+}

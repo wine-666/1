@@ -1,0 +1,406 @@
+{
+  "generated_at": "2026-07-21T08:05:19.984629+00:00",
+  "policy": "Web evidence is P4 fresh context. Values require source review before they become production constraints or final selections.",
+  "queries": {
+    "optical_payload": {
+      "query": "official satellite Earth observation optical payload 1 m GSD aperture mass power datasheet small satellite",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Fabrication and testing of STREEGO: a compact optical payload for earth observation on small satellites",
+            "url": "http://www.researchgate.net/publication/300345683_Fabrication_and_testing_of_STREEGO_a_compact_optical_payload_for_earth_observation_on_small_satellites",
+            "snippet": "Fabrication and testing of STREEGO: a compact optical payload for earth observation on small satellitesIn the framework of an European Space Agency contract, Media Lario Technologies is developing an optical payload for Earth Observation targeted to small satellites. In this paper we present a detailed description of the imager which, by leveraging on aspheric surfaces, bonnet polishing, lightweight materials, an off-the-shelf large format CMOS detector and multispectral filters integrated in the FPA, achieves remarkable image quality with compact volume claim and mass of only 15 kg. The instrument is based on a three mirror anastigmat (TMA) design with an aperture of 200 mm and an F/number of 6. The payload is designed to provide a ground sampling distance (GSD) of 2.75 m for the panchromatic channel at a reference altitude of 600 km, a field of view of 1° and a nominal MTF greater than 60% at Nyquist frequency with a Signal to Noise Ratio (SNR) greater than 100.doi:10.1117/12.2191285Massimiliano RossiIvan FerrarioRiccardo GhislanzoniPiet HolbrouckFabio E. Zocchi",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "HiSea-1: A smart eye for ocean and Earth observation",
+            "url": "https://en.xmu.edu.cn/info/1086/20212.htm",
+            "snippet": "In the vast expanse of space, the satellite HiSea-1 stands out as China's first small C-band Synthetic Aperture Radar (SAR) satellite, jointly developed by Xiamen University (XMU), the Tianyi Research Institute and the 38th Research Institute of China Electronics Technology Group Corporation (CETC). Weighing only 185 kilograms, it offers high-resolution Earth observation regardless of night or adverse weather conditions. Previous C-band SAR satellites designed for ocean monitoring typically weighed several tons, incurring substantial development and launch costs. The key to HiSea-1's lightweight design lies in the integration of the satellite platform and radar payload. The team consolidated traditionally separate components – solar panels, radar antennas, and more – into a slim, board-like structure, concentrating essential functions in minimal space. Achieving high performance in such a compact body posed significant technical challenges. The radar requires substantial power to capture clear images, yet all systems must operate without interference. Through optimized electronic layouts, commercial-grade components, and modular design, the team succeeded in delivering powerful observation capabilities within a compact frame. HiSea-1 is equipped with an active deorbit device, allowing it to safely burn up in the atmosphere at the end of its lifespan, avoiding the creation of space debris. The satellite's SAR operates by emitting microwave signals that bounce off Earth's surface, generating high-resolution imagery like a bat's echolocation. With a maximum resolution of one meter and an imaging width of up to 100 kilometers, it can revisit designated areas every three days, enabling frequent monitoring of dynamic targets. Microwaves penetrate clouds, rain, and fog, providing all-weather, round-the-clock observation. From ocean monitoring to disaster response, HiSea-1 has proven invaluable. It supplied timely imagery during emergencies such as the eruption of the Hu",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Support for DJI Terra",
+            "url": "https://www.dji.com/mt/support/product/dji-terra",
+            "snippet": "How do I purchase DJI Terra? DJI Official Store : Agriculture version, Standard version (online), and Flagship version.  Dealer: Standard version (online/offline), Flagship version (online/offline), and Cluster version (offline).  In addition, a license for the Agriculture version (1 year) will be available free of charge with the purchase of MG-1S Advanced, MG-1P, and AGRAS T-series agriculture drones. How to activate DJI Terra license? Online license: 1. To use the licenses with the desired DJI accounts and on the desired computers, license activation and device binding are required.  2. Enter the activation page via the two methods below: DJI Terra: Launch DJI Terra > User Center > Activated License(s) > Activate New License Activation Link: Visit https://license.dji.com 3. Input the activation code you received and the desired DJI account that you want to use the license with, then click \"Activate.\" 4. After successful activation, view the license na",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "SDGSAT-1 Starts On-orbit Scientific Service",
+            "url": "https://english.cas.cn/newsroom/news--archives/2022/news-updates/202207/t20220727_1125582.shtml",
+            "snippet": "China's Earth Science Satellite called Guangmu, or SDGSAT-1, after 6-month on-orbit testing phase, was officially delivered to the International Research Center of Big Data for Sustainable Development Goals (CBAS) on July 18, marking the start of its on-orbit scientific services. SDGSAT-1 has completed the tests of satellite systems, ground systems and satellite-ground integration during the on-orbit testing phase. The satellite operates stably in sound condition, with functions and performances meeting the requirements of its developer. As world's first science satellite dedicated to serving the UN 2030 Agenda, SDGSAT-1 was developed by the Chinese Academy of Sciences (CAS) and was launched into space on Nov. 5, 2021. Three payloads were designed onboard the SDGSAT-1 including the thermal infrared spectrometer, glimmer imager and multispectral imager, which can provide Earth observation data for the monitoring, evaluation and study of SDG indicators that representing the interactions between human activities and nature environment. The glimmer imager reflects the level of social and economic development in an area and the pattern of human settlements by detecting the intensity and distribution of night lights. The multispectral imager monitors the watercolor index and transparency of various turbid water bodies, and the multispectral data can be used to analyze changes in glaciers, melting snow and vegetation coverage. The thermal infrared imager can survey changes in land surface and water temperature as well as urban heat energy distribution, providing basic data for crop cultivation, pest control and disease control. \"The satellite will provide data support for the entire international community, especially developing countries in monitoring, evaluating and researching the interaction between humans and the nature\", said Prof. GUO Huadong, Director-General of CBAS.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "On-orbit absolute radiometric calibration for optical remote sensing satellites: Progress and trends",
+            "url": "https://www.ygxb.ac.cn/en/article/doi/10.11834/jrs.20222117/",
+            "snippet": "On-orbit absolute radiometric calibration is an important prerequisite for the quantitative application of optical remote sensing satellite data. Given the complicated transfer chain of the radiometric benchmark that is difficult to realize, traditional field calibration (which takes at-ground measured target characteristics as a radiometric benchmark) may be inevitably affected by uncertainty factors, such as scale effect, atmospheric condition, and space environment perturbation. To date, the accuracy, consistency, and traceability of on-orbit radiometric calibration are still difficult to be solved. To address these problems, the “calibration benchmark satellite” can be used to carry spaceborne radiometric benchmark sensors and transfer their high-accuracy radiometric measurement values to other operational optical remote sensing satellites by synchronously observing the same at-ground targets/scenes. By precisely assessing the uncertainties introduced in various steps in the whole transfer chain, high consistency and traceability among different satellite remote sensing products can be achieved. In this study, starting with the technical requirements of on-orbit radiometric calibration for optical remote sensing satellites, the authors reviewed and described the developing processes and technical challenges related to common methods of on-orbit radiometric calibration, such as on-board, field, cross, and lunar-based calibrations. Furthermore, the most advanced calibration technology at present, namely, space-borne radiometric benchmark transfer calibration, was illustrated. In this advanced calibration scheme, radiometric benchmark sources that are traceable to the international system of units are installed in a small number of benchmark satellites. Consistent, high-accuracy, on-board radiometric benchmarks can be transferred to multi-series of operational satellites by means of cross-calibration based on synchronous observation of Earth/moon scenes. This ca",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "reaction_wheel": {
+      "query": "official spacecraft reaction wheel datasheet 1 Nms 0.1 Nm Blue Canyon NewSpace Systems",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "BCT PROVIDES HARDWARE ON SPACECRAFT TRANSPORTER 3",
+            "url": "http://www.nstl.gov.cn/paper_detail.html?id=06f6f6364d86495e014f559fd35abfb3",
+            "snippet": "BCT PROVIDES HARDWARE ON SPACECRAFT TRANSPORTER 3Blue Canyon Technologies LLC, a wholly-owned subsidiary of Raytheon Technologies, has unveiled that several of their components successfully launched aboard the SpaceX Falcon 9 Transporter-3 mission last month. For this rideshare mission, Blue Canyon provided reaction wheels and the company's integrated Attitude Control Systems, known as the XACT and FleXcore, to support four CubeSats and five microsats, all of which showcase the company's expansive product line. With partners such as Capella Space and several other commercial customers, Blue Canyon is working to enable a broad range of missions and technological advancements for the new space economy.Worldwide VideotexElectro manufacturing",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Blue Canyon ",
+            "url": "http://bluecanyontech.com/",
+            "snippet": "Blue Canyon  Technologies Spacecraft buses, systems and solutions Space  Awaits On-Orbit Heritage 92 Spacecraft Launched 4,000 Components Launched Reliable. High performance. Flight proven. WHO WE ARE Blue Canyon Technologies is ready to adapt our standard products to your mission needs, solving the toughest challenges in space. Total Integrated Mission Solutions With our suite of spacecraft technology and services, your team can build, test and operate, all using our revolutionary line of small satellite buses and components. With high-volume manufacturing, highly integrated bus platforms and flexible ground software, every step of our process is designed to maximize your payload mass and volume on orbit, while minimizing overall mission costs. Big Discoveries  Start Small Reliable Spacecraft Solutions No matter the mission, our affordable spacecraft systems and components meet the needs of commercial, civil and government customers. With cost-efficient, flight-proven, high-performing and reliable spacecraft solutions, we support all types of space missions from university-led science exploration to national defense constellations. Through the launch of 90+ small satellites, Blue Canyon has amassed a wide variety of mission and product type successes. DEPLOYMENT FOOTAGE: Tempest-D and CubeRRT ACHIEVEMENTS OVER 90+ LAUNCHES Low jitter, arcsecond-class on-orbit pointing systems VLEO, LEO, GEO, Lunar, interplanetary and deep space missions More than 230 years on-orbit heritage for spacecraft 350+ years for avionics assemblies and 3,600+ for components Proven ability to integrate custom capabilities into standard products to achieve a variety of mission success Spacecraft Buses Our suite of bus platforms offers complete end-to-end solutions for your mission needs. Get ready for a new era of peak-performance, cost-efficient spacecraft. Components And Subsystems We offer a wide range of high-performance, low-recurring cost and rapid-response spacecraft systems and compo",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Blue Canyon Technologies ",
+            "url": "https://www.linkedin.com/company/blue-canyon-technologies",
+            "snippet": "reliable. high performance. flight proven.blue canyon technologies is an end-to-end spacecraft manufacturer and leading provider of turnkey small satellite solutions. we are a dedicated mission partner, delivering innovative hardware, software, and systems engineering solutions to meet the toughest challenges in space.spacecraft buses: our suite of small satellites features extremely precise, highly powerful bus platforms ranging from 3u cubesats to espa-grande or equivalent minisatellites.components and subsystems: blue canyon offers a wide range of high-performance, low-cost and rapid-response components, including attitude control systems with industry-leading pointing accuracy.mission services: blue canyon's state-of-the-art mission operations center supports client needs ranging from advanced testing to full-service mission control.blue canyon technologies is part of rtx, the world's largest aerospace and defense company. through industry-leading businesses– collins aerospace, pratt &amp; whitney, and raytheon– we are advancing aviation, engineering integrated defense systems for operational success, and developing next-generation technology solutions and manufacturing to help global customers address their most critical challenges. 网站 http://www.bluecanyontech.com 所属行业 航空航天组件制造业 规模 201-500人 总部 lafayette,colorado 类型 上市公司 创立 2008 领域 aerospace engineering,small satellites,attitude control systems,cubesat systems,reaction wheels,star trackers和power systems 地点 主要 2550 crescent dr us,colorado,lafayette,80026 获取路线 5330 airport road us,co,boulder ,80301 获取路线 blue canyon technologies员工 mike vega sr. mechanical engineer at bct ian orzechowski rick lucky embedded systems engineer adam laughrey 查看全部员工",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "新格伦",
+            "url": "https://sat.huijiwiki.com/wiki/新格伦",
+            "snippet": "基本信息 一级(GS1) 液氧甲烷 一级 新格伦一级直径7米,长度57.5米(包括级间段)。贮箱筒段内壁使用正交网格进行加强,由铝锂合金板整体铣削,去除90%的材料后折弯成型制成。一级使用7台 BE-4 引擎,设计支持25次发射任务。发动机使用液氧/甲烷作为推进剂,海平面推力2446 kN(250吨),海平面比冲约310 s,最大节流至45%。其中3台发动机可以水平摆动。7台发动机总推力达17126 kN,都被收纳在直径8.5米的发动机舱内,这使得新格伦的一级回收不需要像 猎鹰9号 一样进行再入点火,因为发动机舱可以保护发动机,因此新格伦按计划只需进行一次着陆点火。  BE-4发动机 编者注:目前,蓝色起源选择将一级的再入点火加回来,而不是像其宣称的那样仅进行着陆点火,这也影响了早期新格伦的运力,但是蓝色起源仍计划在后续的某次新格伦发射任务中取消再入点火。 一级装有4个全动气动舵面(安装于级间段,长约5米,向外伸出约2米)和2个边条翼,总共可提供80吨的升力,使得新格伦可以以更大的攻角再入大气,依靠机翼的升力滑翔至回收船,减少底部的热冲击。一级在级间段位置安装12组热气RCS(过氧化氢分解单组元推进系统),可以在任何方向上提供约9吨的推力,能够对一级姿态进行精确控制,其中8组负责在一级滑行段、舵面舵效较差时控制俯仰、偏航和滚转,另外4组控制分离。发动机舱上安装有着陆所需的6条着陆腿,单个着陆腿可提供最高1500千牛(150吨)的支撑力。发动机舱和级间段大部分均为铝制",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "https://news.qq.com/rain/a/20260109A0672I00",
+            "url": "https://news.qq.com/rain/a/20260109A0672I00",
+            "snippet": "这批任务团队将比原计划提前大约一个月返回。未来几天内,美国太空探索技术公司(SpaceX)“载人龙”飞船将携“Crew-11”4名航天员离开国际空间站,返回地球。NASA将尽快公布飞船脱离空间站和返回地球的具体时间表。法案否决了政府对NASA相关领域的大幅削减提案,在载人航天相关领域重点明确多项资金支持,包括为“国际空间站”及商业空间站支持的空间运行项目划拨41.75亿美元,为载人深空探测领域划拨77.83亿美元。此外,法案为2030年月球核反应堆项目提供2.5亿美元,为核热推进和核电推进技术分别预留最高1.2亿和0.5亿美元资金并要求NASA制定相关技术发展战略。 3.蓝源公司将首位轮椅使用者送入太空 2025年12月20日,蓝源公司(Blue Origin)完成“新谢泼德”(New Shepard)亚轨道飞行器年度收官飞行,搭载6名乘客从得克萨斯州发射场升空,乘员舱抵达约106km的高度后顺利着陆。本次飞行的最大亮点是欧洲航天局工程师米凯拉・本特豪斯(Michaela Benthaus)成为首位进入太空的轮椅使用者,她因脊髓损伤需借助轮椅行动。 3.蓝源公司将首位轮椅使用者送入太空",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "star_tracker": {
+      "query": "official spacecraft star tracker datasheet mass power accuracy Sodern Terma NewSpace Systems",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "New generation of autonomous star trackers",
+            "url": "http://spie.org/Publications/Proceedings/Paper/10.1117/12.298121",
+            "snippet": "The most accurate instrument for spacecraft attitude determination is a star tracker. Generally, these are CCD- based instruments. Until recently, only first-generation units were available. However, these first-generation designs are limited to outputting positions of a few stars in sensor- referenced coordinates and require extensive external processing. Fortunately, advancing technology has enabled the development of a new second-generation class of star trackers. These designs are fully autonomous, solve the lost-in-space problem, have large internal star catalogs, use many stars for each data frame, have higher accuracy, smoother and more robust operation, potentially lower cost, and output attitudes which are referenced directly to inertial space without any further external data processing. Two currently available designs which are in production and meet these requirements are the AST-201 from Lockheed Martin Missile & Space and the ASC from the Technical University of Denmark. The first design is in the general size, power, mass, and reliability class of typical, conventional star trackers. The second one features reduced size, power, mass, and cost, with commercial off-the- shelf components. Second-generation star trackers have a promising future with a likely evolution to low cost, miniature, stock instruments with wide application to a growing variety of space missions.doi:10.1117/12.298121Allan R. EisenmanCarl C. LiebeJohn L. JoergensenProceedings of Spie the International Society for Optical EngineeringA.R.Eisenman,C. C. Liebe,J.L.Toergensen.The new generation of autonomous star trackers, sensor systems and next-generation satellites. SPIE Proceeding . 1997Eisenman R, Liebe C C, Joergensen J L. The new genera- tion of autonomous star trackers. Proceedings of SPIE, 1997, 3221: 524-535.Allan R Eisenman, Carl C Liebe, and John L Joergensen. New generation of autonomous star trackers",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Miniature wide field-of-view star trackers for spacecraft attitude sensing and navigation",
+            "url": "http://ntrs.nasa.gov/search.jsp?R=19940025290",
+            "snippet": "Miniature wide field-of-view star trackers for spacecraft attitude sensing and navigationATTITUDE CONTROLMINIATURIZATIONSPACE NAVIGATIONSPACECRAFT CONTROLSPACECRAFT GUIDANCESPACECRAFT INSTRUMENTSSTAR TRACKERSCAMERASFIELD OF VIEWLOW COSTIntroducing a family of miniature, wide field-of-view star trackers for low cost, high performance spacecraft attitude determination and navigation applications. These devices, derivative of the WFOV Star Tracker Camera developed cooperatively by OCA Applied Optics and the Lawrence Livermore National Laboratory for the Brilliant Pebbles program, offer a suite of options addressing a wide range of spacecraft attitude measurement and control requirements. These sensors employ much wider fields than are customary (ranging between 20 and 60 degrees) to assure enough bright stars for quick and accurate attitude determinations without long integration intervals. The key benefit of this approach are light weight, low power, reduced data processing loads and high information carrier rates for wide ACS bandwidths. Devices described range from the proven OCA/LLNL WFOV Star Tracker Camera (a low-cost, space-qualified star-field imager utilizing the spacecraft's own computer and centroiding and position-finding), to a new autonomous subsystem design featuring dual-redundant cameras and completely self-contained star-field data processing with output quaternion solutions accurate to 100 micro-rad, 3 sigma, for stand-alone applications.Mccarty, WilliamNASA (non Center Specific)Curtis, EricHull, AnthonyMorgan, William",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Introducing SOST: An Ultra-Low-Cost Star Tracker Concept Based on a Raspberry Pi and Open-Source Astronomy Software",
+            "url": "http://ieeexplore.ieee.org/document/9179736/",
+            "snippet": "Introducing SOST: An Ultra-Low-Cost Star Tracker Concept Based on a Raspberry Pi and Open-Source Astronomy SoftwareSoftwareEstimationHardwareMagnetic sensorsAbsolute attitude estimation sensors provide high accuracy pointing capabilities to spacecraft, but as developed thus far, they constitute a large fraction of CubeSat mission's budget. We introduce SPE Lab Open Star Tracker (SOST), an ultra-low-cost solution that currently provides sub-arcminute precision at a frequency of 1 to 3 estimations per minute in the Lost-In-Space scenario. Our Star Tracker development rests on open source astronomy software, the Raspberry Pi 3 B+, and its camera. We developed a new algorithm to solve the Lost-In-Space problem that works by acquiring an image and comparing it with different stellar catalog segments. We tested our algorithm using images from working satellites. The functioning of our platform was evaluated by using night-sky pictures taken from ground. We also conducted environmental tests of our platform by using a thermal-vacuum chamber. We optimized the catalog segment separation by analyzing the execution time, success rate, precision, and power consumption of the full platform. SOST delivers a mean precision below 1-arcminute for the boresight direction. With a segment separation of 10掳, the attitude estimation is found in the 97.3% of the cases with processing time under 20s. The success rate improves to 99.8% by using 5掳 as segments separation but processing time doubles. This platform is open and freely available to CubeSat researchers interested in further development or deployment.doi:10.1109/ACCESS.2020.3020048Samuel T. GutierrezCesar I. FuentesMarcos A. DiazIEEE Access",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Star trackers for spacecraft applications",
+            "url": "http://www.researchgate.net/publication/252522823_Star_trackers_for_spacecraft_applications",
+            "snippet": "During the last 10 years the need for a new generation of star trackers emerged as the requirements for space platform attitude control became more stringent. The Advanced Star Tracker (ASTRA) combines the high sensitivity and resolution inherent in a modern CCD detector with the versatile processing capability of a 16-bit microprocessor to achieve a level of performance surpassing existing trackers. In this paper, star tracker error sources and the design and calibration techniques utilized in ASTRA to eliminate or minimize those errors are explored. An error tree presents high and low special frequency centroiding error sources and their influence on the tracker's design. Requirements for thermal control of the detector and for optical calibration are discussed along with an overview of the data processing function. Finally, hardware test results are presented that demonstrate a significant improvement in accuracy and sensitivity relative to existing tube-type trackers.Lawrence W. CassidyRene AbreuProceedings of SPIE - The International Society for Optical EngineeringCassidy L W,Abreu R.Star trackers for spacecraft applications.Proceedings of SPIE the International Society for Optical Engineering. 1990Star trackers for spacecraft applications. Lawrence W Cassidy,Rene Abreu. Proceedings of SPIE the International Society for Optical Engineering . 1990Lawrence W Cassidy; Rene Abreu.Star trackers for space- craft applications.SPIE.1990.58-74Lawrence W Cassidy, Rene Abreu. Star trackers for space- craft applications [ J ]. SPIE, 1990,1304:58 - 74.Cassidy L W,Abreu R.Star trackers for spacecraft applications. Proceedings of SPIE the International Society for Optical Engineering . 1990Cassidy, L. W. and Abreu, R., \"Star Trackers for Spacecraft Application,\" Ac- quisition,Tracking, and Pointing IV, Proceedings of SPIE, Vol. 1304, 1990, pp. 58-74.Cassidy L W,Abreu R.Star trackers for spacecraft applications. Proceedings of",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Attitude Control System and Star Tracker Performance of the Wide-Field Infrared Explorer Spacecraft",
+            "url": "http://www.researchgate.net/publication/228606375_Attitude_Control_System_and_Star_Tracker_Performance_of_the_Wide-Field_Infrared_Explorer_Spacecraft",
+            "snippet": "Attitude Control System and Star Tracker Performance of the Wide-Field Infrared Explorer SpacecraftWheatAe.Kotschyicytoplasmic male sterilityrestoring fertilitymonoploidsheterosisThe Wide-Field Infrared Explorer (WIRE) spacecraft was launched into sun-synchronous orbit on March 4, 1999. An anomaly that occurred soon after successful orbital insertion rendered its science instrument useless. Nevertheless, WIRE operations have continued, utilizing the spacecraft as an engineering test bed, and for new science experiments. On-orbit data from the GSFC-developed attitude control system and Ball Aerospace CT-601 star-tracker have been analyzed to assess their performance. All applicable requirements have been met or exceeded. In particular, the results show that the pointing accuracy and stability of the spacecraft are excellent.Russ LaherJoe CatanzariteTim ConrowTom CorrellKen Lebsockpaper aasAttitude control system and star tracker performance of the wide-filed infrared explorer spacecraft. Russ Laher etc. AAS 00-145 . 2000LAHER R.Attitude control system and star track- er performance of the wide-field infrared explorer spacecraft [J].American Astronomical Society, AAS 2000,145:723-751.Laher, Russ, and others, \"Attitude Control System And Star Tracker Performance Of The Wide-Field Infrared Explorer Spacecraft,\" AAS/AIAA Space Flight Mechanics Meeting, Clearwater, Florida, January 23-26, 2000, Paper AAS 00-145.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "onboard_computer": {
+      "query": "official radiation tolerant spacecraft onboard computer datasheet mass power LEON3 LEON4",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "NASA to Test Solution for Radiation-Tolerant Computing in Space",
+            "url": "https://www.nasa.gov/missions/artemis/clps/nasa-to-test-solution-for-radiation-tolerant-computing-in-space/",
+            "snippet": "Onboard computers are critical to space exploration, aiding nearly every spacecraft function from propulsion and navigation systems to life support technology, science data retrieval and analysis, communications, and reentry. But computers in space are susceptible to ionizing solar and cosmic radiation. Just one high-energy particle can trigger a so-called “single event effect,” causing minor data errors that lead to cascading malfunctions, system crashes, and permanent damage. NASA has long sought cost-effective solutions to mitigate radiation effects on computers to ensure mission safety and success. Enter the Radiation Tolerant Computer (RadPC) technology demonstration, one of 10 NASA payloads set to fly aboard the next lunar delivery for the agency’s CLPS (Commercial Lunar Payload Services) initiative. RadPC will be carried to the Moon’s surface by Firefly Aerospace’sBlue Ghost 1 lunar lander. Developed by researchers at Montana State University in Bozeman, RadPC aims to demonstrate computer recovery from faults caused by single event effects of ionizing radiation. The computer is designed to gauge its own real-time state of health by employing redundant processors implemented on off-the-shelf integrated circuits called field programmable gate arrays. These tile-like logic blocks are capable of being easily replaced following a confirmed ionizing particle strike. In the event of a radiation strike, RadPC’s patented recovery procedures can identify the location of the fault and repair the issue in the background. As an added science benefit, RadPC carries three dosimeters to measure varying levels of radiation in the lunar environment with each tuned to different sensitivity levels. These dosimeters will continuously measure the interaction between Earth’s magnetosphere and the solar wind during its journey to the Moon. It will also provide detailed radiation information about Blue Ghost’s lunar landing site at Mare Crisium, which could help to safeguard",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "CR3L Module Datasheet",
+            "url": "https://developer.tuya.com/en/docs/iot/cr3l-module-datasheet?id=Ka3gl6ria8f1t",
+            "snippet": "CR3L is a low-power embedded Wi-Fi+Bluetooth module that Tuya has developed. It consists of a highly integrated RF chip (W701M-VT2-CG), with an embedded Wi-Fi network protocol stack and rich library functions. Overview With the maximum CPU clock rate of 100MHz, CR3L contains a low-power KM4 MCU, a WLAN MAC, a 1T1R WLAN module, 4-MB SRAM, 4-MB ﬂash memory, and extensive peripherals. CR3L is an RTOS platform that integrates all function libraries of the Wi-Fi MAC and TCP/IP protocols. You can develop embedded Wi-Fi products as required. Features Embedded low-power KM4 MCU, which can also function as an application processor; Clock rate: 100MHz Operating voltage: 3.0 to 3.6 V Peripherals: 9 GPIOs, 1 UART, and 1 Log_Tx Wi-Fi/BT connectivity  802.11 B/G/N20 Channels 1 to 14 at 2.4 Ghz (channels 1 to 11 for US/CA and channels 1 to 13 for EU/CN) Support WPA2/WPA2 PSK (AES) security modes Support Bluetooth LE 4.2 Up to +20 dBm output power in 802.11b mode Support SmartConfig functions for Android and iOS devices Onboard PCB antenna or IPEX antenna Passed CE and FCC certifications Operating temperature: -40℃ to 105℃ Applications Smart building Smart household and home appliances Smart socket and light Industrial wireless control Baby monitor Network camera Smart bus Module interfaces Dimensions and footprint CR3L has two lines of pins with a pin spacing of 2 mm. Each line has 8 pins. The CR3L dimensions are 16±0.35 mm (W)×24±0.35 mm (L) ×2.8±0.15 mm (H). The dimensions of CR3L are as follows: Pin definition The definition of interface pins is shown in the following table:",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "NM1-CT Module Datasheet",
+            "url": "https://developer.tuya.com/en/docs/iot/nm1ct-datasheet?id=K99333y492o97",
+            "snippet": "NM1 contains a highly integrated Soc MT2625 ( which consists of an application processor, a low-power multi-band NB-IoT transceiver, and a power management unit (PMU)) and a few peripherals. NM1-CT further contains an embedded low-power 32-bit central processing unit (CPU), is integrated with 32-MB pseudo static random access memory (PSRAM), and 16-MB flash memory and supports interfaces including UART, I2C, SPI, PWM, ADC, USB, keyboard, and USIM. Features Embedded low-power 32-bit ARM Cortex-M4 processor CPU operation frequency: 104MHz Power supply voltage  Working voltage: 2.1 to 3.63V Typical working voltage: 3.3V Peripherals: 26 GPIOs, 3 universal asynchronous receiver/transmitters (UART), 4 pulse width modulations (PWM), 1 analog-to-digital converter (ADC), 1 serial peripheral interface (SPI), and 1 inter-integrated circuit (I2C) SIM: 1.8V SIM card USB interface: USB 1.1 NB-IoT network  Cat NB 1 Frequency band: B5/B8 Maximum transmit power: 23 dBm±2 dB Receiving sensitivity <-123 dBm/15 kHz (not retransmission) 50Ω characteristic impedance, an antenna provided by the third party Data rate  R13:  Single-tone: 25.5 kbps (downlink) and 16.7 kbps (uplink) Multi-tone: 25.5 kbps (downlink) and 62.5 kbps (uplink) R14: Multi-tone: 102 kbps (downlink) and 157 kbps (uplink) Network protocol features: UDP/TCP/CoAP/LwM2M//DTLS/ HTTP Working temperature  Normal working temperature: -35°C to +75°C 1 Extended working temperature: -40°C to +85℃ 2 Storage temperature: -40°C to +90℃ Support to upgrade firmware with the OTA technology Note : *1 * indicates that when the module is in this temperature range, the relevant performance of the module meets the 3GPP specifications. *2 * indicates that when the module is in this temperature range, the module can still work normally, but several RF indicators might slightly exceed indicators specified in the 3GPP specifications.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "CL-BPT8-02 Datasheet",
+            "url": "https://developer.tuya.com/en/docs/iot/CL-BPT8-02?id=Ke7xsdg9nyskg",
+            "snippet": "This topic describes Tuya’s proprietary radar and Bluetooth low energy (LE) printed circuit board assembly (PCBA). It consists of a highly integrated Bluetooth chip, a radar IC, and a few peripheral circuits. It has built-in Bluetooth protocol stacks and a rich set of library functions. Overview CL-BPT8-02 is built around a 32-bit MCU, Bluetooth 5.4 LE, 5.8 GHz radio, 64 KB SRAM, and 8 KB retention SRAM. It has 16 KB OTP and 5 GPIOs. It uses radar sensing and is not affected by ambient temperature, humidity, airflow, dust, noise, light and dark when working. The module has built-in multiple filtering algorithms with strong anti-interference capability, and the signal can penetrate non-metallic materials such as glass and acrylic. Therefore, the module can be used in various scenarios such as detecting human presence or sensing moving objects, making it especially suitable for garage lighting. Features Built-in low-power 32-bit MCU that also acts as an application processor Clock rate of 64 MHz Operating voltage range: 3.6V to 5.5V Peripherals: 5 GPIO pins Bluetooth LE radio frequency (RF) features Bluetooth LE 5.4 RF data rate of up to 2 Mbit/s Transmitter (TX) power: +8 dBm Receiver (RX) sensitivity: -87 dBm@Bluetooth LE 1 Mbit/s Integrated microwave sensor (radar) with Doppler effect 5.8 GHz ISM band Sensing distance and delay can be flexibly adjusted as needed Self-calibration function, not affected by external interference, supporting dense distribution Embedded hardware Advanced Encryption Standard (AES) encryption The chip has a built-in low-dropout (LDO) regulator and supports a power supply with a wide voltage range Onboard printed circuit board (PCB) antenna Operating temperature range: -20°C to +85°C Applications Smart garage lighting Smart industrial lighting Smart office lighting Module interfaces Dimensions and footprint CL-BPT8-02 This topic describes Tuya’s proprietary CL-BPT8-02 radar and Bluetooth low energy (LE) printed circuit board assembly",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "ZSU-P Module Datasheet",
+            "url": "https://developer.tuya.com/en/docs/iot/ZSU-P?id=Kbpv3b2b8sc41",
+            "snippet": "ZSU-P is a Zigbee module that Tuya has developed. It consists of a highly integrated RF processing chip (EFR32MG21A020F1024IM32-B), a few peripherals, a built-in 802.15.4 PHY/MAC Zigbee network protocol stack, and rich library functions. Product overview ZSU-P is embedded with a low-power 32-bit ARM Cortex-M33 core, 1024-KB flash program memory, 96-KB RAM, and abundant peripheral resources. It integrates all function libraries of the Zigbee MAC and TCP/IP. You can develop embedded Zigbee products as required. Features Embedded ARM Cortex-M 33 processor having a low-power 32-bit CPU and having DSP instructions and floating-point units, which can also function as an application processor. Clock rate: 80 MHz Wide operating voltage: 2.0 to 3.8 V Peripherals: 9 GPIOs, 1 UART, 2 ADCs, and 5 PWMs Zigbee connectivity  Support 802.15.4 MAC/PHY Working channels 11 to 26 @2.400 to 2.483 GHz, air interface rate: 250 Kbps Up to +20dBm output power 60 μA/MHz power consumption during running; 5-μA sleep current PCB antenna inside Onboard antenna with a gain of 1.36 dBi Operating temperature: -40°C to 105°C Support hardware encryption and AES 128/256 Applications Smart building Smart household and home appliances Smart socket and light Industrial wireless control Baby monitor Network camera Intelligent bus Change history <table><tr><th>Update date</th><th>Updated content</th><th>Version after update</th></tr><tr><td>06/30/2022</td><td>This is the first release.</td><td>V1.0.0</td></tr></table> Module interfaces Dimensions and footprint ZSU-P has 3 lines of pins. The spacing of pins at the two sides is 1.4±0.1 mm, and the spacing of pins at the bottom is 1.8±0.1 mm. The dimensions of the ZSU-P are 20.3±0.35 mm (L)×15.8±0.35 mm (W) ×3.0±0.1 mm (H). The dimensions of ZSU-P are as follows: Pin definition",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "electric_propulsion": {
+      "query": "official small satellite electric propulsion thruster datasheet 100 kg spacecraft thrust specific impulse power",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "Small Satellite LEO Maneuvers with Low-Power Electric Propulsion",
+            "url": "http://www.semanticscholar.org/paper/105b74404d8db6560dc3f23f63ebd1550c2c086e",
+            "snippet": "Small Satellite LEO Maneuvers with Low-Power Electric Propulsiondoi:10.2514/6.2008-4516Chemical propulsion currently provides the means for near-Earth satellite orbit maneuvers. As electric propulsion (EP) devices become more accepted and flight qualified, EP may enable increases in satellite payload mass while decreasing satellite propellant mass. The Air Force Operationally-Responsive Space (ORS) program proposes the use of commercially available and readily configurable satellite buses with masses of approximately 500 kg for near-Earth missions. This paper discusses three orbital maneuvers considered important in the characterization of EP use for satellites in near-Earth orbits. The first maneuver changes an orbit from low-Earth orbit (LEO) at 800 km to mediumEarth orbit (MEO) at 20,000 km. The second maneuver changes the inclination of an orbit at LEO by 90°, while the third maneuver rephases a satellite in LEO orbit by 180°. Each maneuver considers thruster specific impulse, Isp, from 1,000 to 3,000 s and thruster power from 100 W to 1.5 kW for a 500 kg satellite to obtain propellant mass and transfer time. In general, as Isp increases the transfer time increases and the propellant mass decreases. These transfer times range from hours to years, but mission constraints will define appropriate levels of Isp and power. Analysis of these maneuvers finds that EP is beneficial to near-Earth satellites for altitude and phase changes. EP is not currently beneficial to missions requiring large inclination changes, but identifies a key interest in future low-power EP devices.S. KingM. WalkerC. KlueverScott T. King and Mitchell L. R. Walker, \"Small Satellite LEO Maneuvers with Low-Power Electric Propulsion\", AIAA 2008-4516",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Small satellite electric propulsion options",
+            "url": "http://www.semanticscholar.org/paper/1674095b3151d7f48def939fac87c1dc9e4794af",
+            "snippet": "Low power electric propulsion offers attractive options for small satellite propulsion. Applications include orbit raising, orbit maintenance, attitude control, repositioning, and deorbit of both Earth-space and planetary spacecraft. Potential electric propu+lsion technologies include very low power arcjets, Hall thrusters, and pulsed plasma thrusters, all of which have been shown to operate at power levels consistent with currently planned small satellites. Mission analyses show that insertion of electric propulsion technology enables and/or greatly enhances many currently planned small satellite missions. Examples of commercial, DoD, and NASA missions are shown to illustrate the potential benefits of using electric propulsion. Introduction The current emphasis on cost reduction and spacecraft downsizing has forced a reevaluation of technologies with critical impact on spacecraft mass. For a large number of commercial, scientific, and DoD near-Earth missions, on-board propulsion is the largest single spacecraft mass driver. Therefore, high performance electric propulsion systems offer high leverage for reducing injected mass requirements. Additional issues resulting from the use of new launch vehicles, spacecraft architectures, and the costs associated with ground testing and handling toxic fuels have also led to the consideration of electric propulsion technologies. Small spacecraft require propulsion for a wide range of on-orbit functions, including orbit raising and adjustment, drag make-up and stationkeeping, sunsynchronous orbit maintenance, and satellite orientation control. In addition, new communications and remote sensing markets and requirements for constellation maintenance and de-orbit are emerging. This diverse set of propulsion functions results in a wide range of propulsion requirements. Figure 1 shows the total impulse required by a number of planned NASA, DoD, and commercial small spacecraft. The values range from a low of 1.4 x lo4 N-s for the HET",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Micro-electric propulsion (EP) solutions for small satellite missions",
+            "url": "http://ieeexplore.ieee.org/document/6064668/",
+            "snippet": "Micro-electric propulsion (EP) solutions for small satellite missionsaerospace propulsionartificial satelliteselectric propulsionelectrochemical electrodesSTRanD-1 nanosatellite missionUniversity of Surreyelectrothermal thrusterhelicon double layer thrusterhollow cathode thrusterlow altitude Earth observationThe advent of microelectronics and space technology has enabled the design and testing of many micro-electric propulsion technologies. The University of Surrey has been designing and testing 3 types of thrusters for various space missions, many of which will soon be tested in orbit: The Helicon Double Layer Thruster is an RF thruster that does not use any grids and has been tested on a thrust balance at Surrey, producing thrust of 2-5 mN an Isp of 400s at 500W: The Hollow Cathode Thruster is a Cathode used as an electrothermal thruster for microsatellite and has been tested to produce thrust at 2 mN, Isp of 150s at 100W: The Pulsed Plasma Thruster is a micro thruster for nanosatellites, to be flown on the STRanD-1 nanosatellite mission in 2011. Micro (EP) solutions open a whole new dimension in small satellite missions, enabling new missions for space exploration, low altitude earth observation and many others. The paper will address the key micro-EP technologies and highlight some new space mission concepts which use EP technologies.doi:10.1109/ICSpT.2011.6064668",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "Hall thuster",
+            "url": "https://jlpp.buaa.edu.cn/index.php/research-publications/ep-thruster/hall-thruster/",
+            "snippet": "In spacecraft propulsion, a Hall-effect thruster (HET) is a type of ion thruster in which the propellant is accelerated by an electric field. Hall-effect thrusters (based on the discovery by Edwin Hall) are sometimes referred to as Hall thrusters or Hall-current thrusters. Hall-effect thrusters use a magnetic field to limit the electrons’ axial motion and then use them to ionize propellant, efficiently accelerate the ions to produce thrust, and neutralize the ions in the plume. The Hall-effect thruster is classed as a moderate specific impulse (1,600 s) space propulsion technology and has benefited from considerable theoretical and experimental research since the 1960s. The principal of Hall thruster Hall thrusters operate on a variety of propellants, the most common being xenon and krypton. Other propellants of interest include argon, bismuth, iodine, magnesium, zinc and adamantane. Hall thrusters are able to accelerate their exhaust to speeds between 10 and 80 km/s (1,000–8,000 s specific impulse), with most models operating between 15 and 30 km/s. The thrust produced depends on the power level. Devices operating at 1.35 kW produce about 83 mN of thrust. High-power models have demonstrated up to 5.4 N in the laboratory. Power levels up to 100 kW have been demonstrated for xenon Hall thrusters. As of 2009, Hall-effect thrusters ranged in input power levels from 1.35 to 10 kilowatts and had exhaust velocities of 10–50 kilometers per second, with thrust of 40–600 millinewtons and efficiency in the range of 45–60 percent. The applications of Hall-effect thrusters include control of the orientation and position of orbiting satellites and use as a main propulsion engine for medium-size robotic space vehicles. (from Wikipedia) Beihang Hall thruster In our lab, we have developed the cylindrical Hall-effect thruster and several stationary plasma thrusters. The designed stationary plasma thrusters use permanent magnets as the magnetic field source, and a variety of Ha",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "【科普】巴掌大的小发动机如何飞向深空?--电推进卫星微纳卫星展望 ",
+            "url": "https://www.bilibili.com/read/cv12744561",
+            "snippet": "近日电视剧《你是我的荣耀》热播,其中出现了一个镜头,是个巴掌大的小推进器的样机,台词称,这玩样儿比冲3800s,总冲100000Ns。从外观上看,这是个离子推进器,10万牛秒总冲不算高,也就是让一个100kg的小卫星产生1km/s的速度增量。但这些速度增量,足够把它从GTO(同步转移轨道)踢到月球飞掠。 等等,这个推进器看着也不重,那岂不是弄个更小的卫星,比如20kg,就有5km/s速度增量了,如果用好引力弹弓,遨游太阳系似乎完全不成问题?众所周知卫星是论斤卖的,轻就是省钱,所以按这么算,简单的深空探测任务,岂不是很容易玩得起? 本文浅显的分析了一下,目前可用的电推进器,适用于这种穷人的深空任务,如果谁想自己造个小飞船玩玩,本文或许能在挑选发动机的时候提供一点参考。不过本人不是搞这行的,文章有错请各位多指正,内容仅供参考。 1. 深空微纳卫星的现状 近十年来,电子、通信技术发展迅速,曾经被认为是“玩具”的微纳卫星甚至是立方星,已经成为各项复杂航天任务的探路者,以较低的成本对推进、通讯、制导及载荷等技术进行验证。一般认为10~100kg的卫星属于微卫星,1~10kg属于纳卫星,许多微纳卫星由10cm边长的立方体模块组成,也被成为“立方星”。当前各国的深空探测活动空前活跃,商业化航天大幅降低了进入太空的成本,可回收火箭的近地轨道发射价格已低至每千克5000美元,这些条件为微纳卫星走向深空带来了绝佳的搭车发射机会。 2018年是微纳卫星走向深空的起点。我国东北一所大学的“龙江二号(DSLWP,又名 对数龙王炮)”微卫星搭载鹊桥卫星任务升空,其质量仅47kg(含15kg燃料),首次实现了微小卫星自主地月转移、近月制动、绕月飞行和受控撞击月球。卫星用于观测月球对超长波的遮挡,并验证了微卫星执行深空任务的能力[1]。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "battery_and_solar": {
+      "query": "official spacecraft lithium ion battery module solar array specific energy specific power datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "SPACE ",
+            "url": "https://www.enersys.com/en/industries/aerospace-defense/space/",
+            "snippet": "Since building the first Lithium-ion (Li-ion) battery to power a satellite, technological breakthroughs from EnerSys® have extended satellite operational life and have lengthened the life of space missions to benefit our scientific communities.  It is a record that supports the quality and reliability to ensure the success of every space flight mission. Pioneering EnerSys® ABSL™ rechargeable Lithium-ion (Li-ion) batteries were the first onboard a mission in space, the first to orbit the Earth, Mars and Venus, and have been influential in powering the National Aeronautics and Space Administration (NASA®) Parker Solar Probe in its orbit of the sun. Whether a short-term repositioning energy requirement or high current demand such as a pyrotechnic system actuation, our batteries stand ready to meet the challenges of space flight with advanced high voltage, long-life Li-ion solutions. Today, ABSL batteries range from the size of a small shoebox (8.4 Ah) to a large microwave oven (448 Ah). Whatever the size, all undergo stringent design, structural and thermal analyses to help ensure mission-critical performance. Whether your project application involves a launch, Earth orbit or interplanetary travel, the EnerSys ABSL team is ready to develop a Li-ion voltage system to meet and exceed your mission requirements. RANGES FOR SPACE  EnerSys® batteries supply power for platform and payload systems and are also essential prior to the deployment of any solar array apparatus. Whether a short-term repositioning energy requirement or high current demand such as a pyrotechnic system actuation, our batteries stand ready to meet the challenges of space flight with advanced high voltage, long-life Li-ion solutions.  Batteries ABSL™ Space Batteries  Quallion® Lithium Ion Cells  BROCHURE Pioneering Power Solutions for Space Flight Missions Since building the first Li-ion battery to power a satellite, the ABSL™ team developed technological breakthroughs that have",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "What is 206ah Electric LiFePO4 Lithium Ion Battery for Electric Forklift/Truck with CE Un38.3 ISO/Solar Battery ",
+            "url": "https://www.made-in-china.com/video-channel/enerbyte2016_GnFrdRMbXVUc_206ah-Electric-LiFePO4-Lithium-Ion-Battery-for-Electric-Forklift-Truck-with-CE-Un38-3-ISO-Solar-Battery.html",
+            "snippet": "What is 206ah Electric LiFePO4 Lithium Ion Battery for Electric Forklift/Truck with CE Un38.3 ISO/Solar Battery About this Item Details  Company Profile  Price Purchase Qty. Reference FOB Price 1-19 Pieces US$3,187.00  20-49 Pieces US$3,090.00  50-199 Pieces US$3,000.00  200-9,999 Pieces US$2,812.00  10,000+ Pieces US$1,900.00  Sepcifications Type Li-ion Battery Cathode Material LFP Rechargeable Yes Size Medium Transport Package Wooden Case + Pallet Specification LFP Battery Trademark ENERBYTE Origin China Type Li-ion Battery Cathode Material LFP Rechargeable Yes Size Medium Usage Car, Bus, UPS, Electric Power, Lighting, Electric Bicycle, Boat Discharge Rate Medium Discharge Rate Shape Square Battery Installation Fixed Nominal Voltage 38.4V Electrolyte LiFePO4 Battery Certificate CE Un38.3 IEC62133 RoHS MSDS Cycle Life(80dod%) >3000 Times Self-Discharge Rate ≤3%(Month) Weight (Approx.) 1352kg Battery Dimensions 970×564×774mm Product Description Preface At present, it is not only in the automotive world that there are signs of a change to electromobility. The material handling equipment industry has long been a pioneer in this field. For some time now, there has been increasing demand for electric forklifts instead of IC engine-powered ",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "宇宙人(1900期)中国空间站完成锂离子电池微重力环境原位观测实验;祝融号有新发现!日本欲打造本土版星链;L3哈里斯宣布重大重组 ",
+            "url": "https://www.sohu.com/a/973637690_466840",
+            "snippet": "宇宙人(1900期)中国空间站完成锂离子电池微重力环境原位观测实验;祝融号有新发现!日本欲打造本土版星链;L3哈里斯宣布重大重组 宇宙人(1900期)中国空间站完成锂离子电池微重力环境原位观测实验;祝融号有新发现!日本欲打造本土版星链;L3哈里斯宣布重大重组 色彩调整亮度 标准饱和度 100对比度 100恢复默认设置关闭单语言双语言 没有目的,就做不成任何事情。目的渺小,就做不成任何大事。 # 中国空间站完成锂离子电池微重力环境原位观测实验 载荷专家张洪章助力破解太空电池性能密码 神舟二十一号航天员乘组在中国空间站成功实施\"面向空间应用的锂离子电池电化学光学原位研究\"项目,中国科学院研究员张洪章作为载荷专家发挥关键作用。锂离子电池是航天器核心能源,但地面研究受重力与电场耦合干扰,难以揭示其微观机理。太空微重力环境为观测电解液内部分布、离子传输等关键过程提供了理想实验场。 实验中,载荷专家通过原位光学技术全程捕捉锂枝晶生长影像,完成精密电化学调节、流程执行、状态监控及关键现象识别,其科学判断对获取新发现至关重要。该项目旨在厘清微重力对电池性能的影响机理,突破电化学理论认知瓶颈,推动基础科学发展。研究成果不仅将优化现有在轨电池系统,更为下一代高比能、高安全太空电池设计提供科学依据,助力中国航天能源技术自主可控与跨越发展。 火星水活动持续至7.5亿年前,刷新气候演化认知 中国科学院地质与地球物理研究所团队通过分析祝融号火星车雷达数据发现,火星在约7.5亿年前仍存在显著水活动,将火星含水历史推延数亿年。此前科学界认为火星30亿年前已进入干旱期。祝融号在乌托邦平原南部行驶1.9公里,利用高频四极化雷达开展浅层探测,如同为火星做CT扫描。 数据显示,着陆区地下覆盖着约4米厚的均匀沉积层,下埋陨石坑,其厚度均匀、连续性好,排除了火山或风沙成因,唯一合理解释为水沉积环境。雷达还捕捉到厘米级薄层沉积层理,与地表水成沉积岩相似,支持该区域曾存在浅水环境。结合陨石坑定年,科研团队确定该沉积层形成于亚马逊纪中晚期,表明当时火星经历了地表重塑过程。 这一发现发表于《国家科学评论》,为重新认识火星气候演化、地质过程及潜在生命宜居性提供了关键证据,标志着中国火星探测在行星科学前沿取得重要突破。 中国空间站巡天望远镜科学仿真研究获重大突破 RAA专刊发表系列成果",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "原子层沉积包覆锂电池首次进入太空",
+            "url": "https://zhuanlan.zhihu.com/p/415352837",
+            "snippet": "原子层沉积包覆锂电池首次进入太空 已认证机构号 收录于 · 粉末原子层沉积技术 锂离子电池技术的进步推动了新能源 汽车行业 的快速发展,而PALD包覆技术可以改进电极材料的使用寿命及电化学性能,有效提升电池整体性能。Forge Nano公司长期以来一直致力于将该技术应用在各种锂电电池材料的改性生产工艺中。 经过PALD技术加成的锂电池 在征服了地面交通后,锂离子电池的步伐也迈向了太空。在2021.6.20日,美国SpaceX Transporter-2 的发射任务圆满完成,而在此次发射的Spire Global公司的LEMUR-2卫星中,便搭载了全新的锂离子电池作为储能模块。 SpaceX公司负责此次搭载了PALD包覆锂电池的LEMUR-2卫星发射 值得注意的是,PALD(粉末原子层沉积)技术改性的锂离子电池第一次被真正应用在太空环境。送往太空的电池组原材料由总部位于 华盛顿州 斯波坎的Pyrotek公司提供的 负极材料 和Forge Nano提供的正极材料组成。这两种电极材料都结合了Forge Nano原子层沉积(PALD)包覆技术与EnerSys ZeroVolt 技术,以提高电池的循环寿命稳定性、能量密度和低温性能。 电池会在特定 放电深度 (Depth of Discharge,DOD)水平上进行电循环以确定它们在太空环境中的",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "搭上低地球轨道卫星热潮,抗辐射电源模块需求升温",
+            "url": "https://mp.weixin.qq.com/s?__biz=MjM5MTIwMjY1Mg==&mid=2650073824&idx=6&sn=fd0430288885ae6504bdbe87842a60fd&chksm=bf4331576fa4a9232b3de9a94dd4deb081175543416b0084a90e8b309bc6ae63d879c0b35545&scene=27",
+            "snippet": "搭上低地球轨道卫星热潮,抗辐射电源模块需求升温 我一直对一些“软法”感兴趣,例如意想不到或无法预见的后果定律。根据许多实例显示,长期的因果关系——无论是有利或有害——都可能相互影响,甚至形成一种正反馈的自我强化循环。 近期我们目睹了低地球轨道(LEO,距地表约500至2,000km)和中地球轨道(MEO,距地表约2,000至36,000km)等卫星的大量部署,带来了许多令人欣喜的后续效应。在这些卫星的多数内部功能中,尤其是电源子系统(这是所有卫星都不可或缺的基础设施),现已逐步转化为标准可供应的现成产品。 目前究竟有多少颗LEO和其他卫星正运行中?这是一个复杂的问题,但我们可以追踪诸如Orbiting Now活跃卫星轨道数据等资源,从而获得更准确的答案。据该网站估计,目前太空中约有8,000颗LEO卫星正执行着气象预测、数据传输,以及为偏远地区提供宽带网络等功能。 SpaceX Starlink宽带通信卫星或许最为人熟知,但亚马逊(Amazon)也已启动其竞争计划——Project Kuiper卫星。此外,还有寿命较短的LEO立方卫星(CubeSat),采用模块化、标准化的10×10×10cm 1U基本单元设计。再者,目前在MEO上还运行着大约200颗卫星(图1)。 图1:由于卫星发射数量迅速增加,LEO、MEO以及地球同步轨道(GEO)卫星的数量变动频繁,图中提供了大致的数量(HEO指高度椭圆轨道)。(来源:Orbiting Now) 从商业角度来看,不仅是轨道中的卫星数量,每年的平均发射量如何显著增加也值得关注(图2)。 图2:比起卫星总数,或许更令人印象深刻的是卫星数量的年增长速度。(来源:U.N. Office for Outer Space Affairs、Our World in Data) 抗辐射设计的演进 随着卫星设计从定制化过渡到更频繁的生产,市场对于具备明确定义的功能模块需求也越来越高,因为这些模块可以支撑合理的量产规模,并附带文件与应用支持。虽然生产量还无法达到消费市场的规模,一旦达到年产数百套的“小型量产”模式,依然能带来实质的效益。 值得注意的是,从运算放大器、逻辑功能芯片到高端处理器等基本的抗辐射器件,已经存在多年并具有多种辐射耐受等级。尽管抗辐射经常是必要条件之一,但仅有器件本身,并不足以保证整体的抗辐射电路功能。 传统上,这类设计要求器件通过合格制造商列表(QML)V等级的制造与测试认证。一般来说,这些器件以陶瓷封装密封,能抵抗高辐射剂量,并防止塑料封装中释放化学物质对传感器阵列造成影响(即气体释放问题)。 现在,市场上出现了新的分类:“航天级QML P级器件”。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "aluminum_7075": {
+      "query": "official 7075 T6 aluminum datasheet elastic modulus density aerospace plate",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "西南铝7075铝排/西南铝7075T6铝棒/铝扁/铝扁棒",
+            "url": "https://m.makepolo.com/product-detail/100283353125.html",
+            "snippet": "西南铝7075铝排/西南铝7075t6铝棒/铝扁/铝扁棒 7075铝合金主要合金元素为锌,还可以添加镁形成强化效果显著的合金。经过热处理,该合金能达到非常高的强度。具有良好的切削加工性能,机械性能及阳极反应。广泛应用于航空航天、模具加工、机械设备、工装夹具,特别用于制造飞机结构及其他要求强度高、抗腐蚀性能强的高应力结构件。 我公司供应的西南铝7075t6铝排(铝扁棒),经过了预拉伸处理消除了绝大部分的内应力,可保证材料在切削加工后极少产生变形,适用于客户较高的尺寸精度要求。 7075 主要化学成分 (chemical composition limits wt%) : ●铜cu:1.2-2.0●硅si:0.4●铁fe:0.5●锰mn:0.3●镁mg:2.1-2.9●锌zn:5.1-6.1●铬cr:0.18-0.28●钛ti:0.2 ●铅pb.铋bi:/ ●铝al:余量 ■7075t651状态铝合金典型机械和物理性能 ● 电导率20℃(68℉)(%iacs):40-50● 密度(20℃)(g/cm3):2.80● 抗拉强度(25°c mpa):540● 屈服强度(25°c mpa):475● 硬度500kg力10mm球:140● 延伸率1.6mm(1/16in)厚度:7● 最大剪应力mpa:330● 焊接性:一般● 切削性:很好● 耐蚀性:一般",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "7075铝合金的数据表 ",
+            "url": "https://m.sohu.com/a/814581889_120879107/?pvid=000115_3w_a",
+            "snippet": "7075铝合金的数据表,这是一种可热处理的航空用铝,含有锌、镁、铜、锰和铬的添加物。以下是7075铝合金的详细信息: 化学成分 元素含量铝余量硅最大0.40%铜1.2-2.0%铁最大0.50%锰最大0.30%镁2.1-2.9%锌5.1-6.1%铬0.18-0.28%钛最大0.20%其它元素总量最大0.15% 相关规格 UNS97075 7075-T6 QQ A-200/11 AlZn5.5MgCu SAE J454 MIL A-12545 主要特性 非常好的机械强度 高抗应力腐蚀开裂性 合理的耐腐蚀性 非常好的低温性能 典型物理性能 属性值密度2.81 g/cm³热导率130 W/m°K热膨胀系数23.6 x 10⁻⁶弹性模量71.7 GPa 加工性能 属性描述熔点477-635°C冷加工性平均(退火状态)可加工性好(退火状态)可焊性电阻焊 - 可以;气焊 - 不推荐",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "AlZn5.5MgCu常被称作“超硬铝”",
+            "url": "https://baijiahao.baidu.com/s?id=1871229885176598042&wfr=spider&for=pc",
+            "snippet": "AlZn5.5MgCu 是欧标(EN)与 ISO 体系下对一种超硬铝合金的命名,国内行业里通常把它等同或对应于 7075 铝合金(EN AW-7075、德标 3.4365 / AlZnMgCu1.5,国标近似 7A09 / 7075,美标 UNS A97075)。从合金系看,它属于典型的 Al-Zn-Mg-Cu 系可热处理强化变形铝合金,是 7000 系里强度最高、应用最广的代表牌号之一,常被称作\"超硬铝\"。 1. 牌号归属与标准定位 AlZn5.5MgCu 这个写法来自 ISO 209 与 EN 573-3 的化学成分命名法——用主要合金元素的含量区间直接构成牌号:Zn≈5.5%、Mg≈Cu 量级。它在各国标准里的对应关系如下: 欧标/ ISO:EN AW-7075、AlZn5.5MgCu、ISO 209德标:AlZnMgCu1.5、W-Nr 3.4365美标:AA 7075、UNS A97075国标:GB/T 3190 中的 7075,旧牌号对照 7A09日标:JIS 7075,俄标:ГОСТВ95 💡 注意:另有 7475(AlZn5.5MgCu(A)) 是这一系的派生牌号,Zn、Mg 含量略调,主打更高的断裂韧性和抗疲劳裂纹扩展能力,常用于飞机蒙皮,不要和本题的 7075 级 AlZn5.5MgCu 混为一谈。 2. 化学成分(质量分数 %) 按EN 573-3 / DIN EN 573 的典型范围: Al 余量;Zn 5.1–6.1;Mg 2.1–2.9;Cu 1.2–2.0Cr 0.18–0.28;Fe ≤ 0.50;Si ≤ 0.40;Mn ≤ 0.30;Ti ≤ 0.20其他单元素 ≤ 0.05,合计 ≤ 0.15;经协商可允许 Zr+Ti ≤ 0.25 锌是该系的主强化元素,配合镁形成 MgZn₂(η相)强化相,铜与铬则分别贡献固溶强化和改善抗应力腐蚀性能。 3. 热处理状态与力学性能 AlZn5.5MgCu 必须通过固溶热处理 + 人工时效才能发挥强度,常用状态有 T6 / T651(T6510、T6511) 与 T7 系过时效 T73 / T7351(T73510、T73511)。 典型力学指标(以挤压棒 T6、直径 25–125 mm 为例): 抗拉强度 Rm ≥ 560 MPa屈服强度 Rp0.2 ≥ 500 MPa断后伸长率 A ≥ 7%布氏硬度 HBW 约 150 T73 过时效状态下,Rm 降至 470–475 MPa、Rp0.2 约 390–405 MPa,但抗应力腐蚀与海水腐蚀能力显著提升——这是它在航空主承力件上选用 T7351 的根本原因。 物理常数方面:密度 2.80–2.81 g/cm³,弹性模量约 70–72 GPa,热膨胀系数 23.4×10⁻⁶ /K,导热系数 130–160 W/(m·K),电导率 19–23 MS/m。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "7075航空铝板7075-T6超硬铝板去应力铝合金板6063",
+            "url": "http://china.makepolo.com/product-detail/101106893184.html",
+            "snippet": "价格: 35元/千克 最小采购量: 不限 主营产品: 钛合金、铝合金、镁合金、不锈钢、石墨制品 供应商: 天津鸿铄金属材料有限公司 更多优质供应商> 所在地: 中国 天津 联系人: 康恒星 马可会员 天津鸿铄金属材料有限公司 身份验证:  产品分类 产品详情  品牌/厂家: 西南铝 牌号: 7075-T6 类型: 热轧板 材质: 铝镁合金 不平度: 高精级 铝含量: 95% 产地: 国标 厚度: 1mm-200mm 宽度: 1220mm 长度: 2440mm 铝薄板厚度: 1.0mm-6.0mm 中厚铝板: 8mm-200mm 超厚铝板: 200mm-500mm 规格: 可切割 7075铝板是一种Al-Zn-Mg-Cu系超硬铝合金,在航空航天等领域应用广泛。 以下是其详细说明: •特性 高强度:是商用强力合金之一,固溶处理后塑性好,热处理强化效果显著,在 150℃以下有高的强度,尤其以7075-T651状态性能尤为突出,抗拉强度可达525MPa以上,屈服强度达503MPa以上,远胜于软钢。 加工性能:具有良好的切削性能,适合进行机械加工,但冷作硬化后加工难度会增加。 耐腐蚀性能:抗腐蚀性能普通,通常需要进行阳极氧化处理、涂漆等表面处理来提高耐腐蚀性,其应力腐蚀开裂性能优于 7A04等合金。 其他性能:细小晶粒使得深度钻孔性能更好,工具耐磨性增强,螺纹滚制效果好,同时具有良好的机械性能及阳极反应。 •化学成分 硅( Si)≤0.40%,铁(Fe)≤0.50%,铜(Cu)1.2%-2.0%,锰(Mn)≤0.30%,镁(Mg)2.1%-2.9%,铬(Cr)0.18%-0.28%,锌(Zn)5.1%-6.1%,钛(Ti)≤0.20%,铝(Al)余量。 •物理性能 热膨胀系数( 20-100℃)为23.6μm/m·K,熔点范围475-635℃,电导率20℃时为33%IACS,电阻率20℃时为0.0515Ωmm²/m,密度20℃时约为2.9g/cm³,弹性模量71GPa。 •常用状态及用途 T6状态:经过固溶处理和人工时效处理,强度高,适用于制造飞机结构件、模具等对强度和硬度要求高,但对尺寸精度和变形控制要求相对较低的场合。 T651状态:在T6基础上经过预拉伸处理,消除了残余应力,尺寸稳定性好,适用于航空航天领域的关键承力部件,如飞机的大梁、机翼等,也可用于汽车制造中需承受较大载荷的部件。 •应用领域 广泛应用于航空航天领域,如制造飞机机身、机翼、起落架等关键部件;在军事领域用于制造装甲板、导弹外壳等;汽车工业中可用于制造轮毂、悬挂系统部件等;还常用于运动器材,如自行车车架、高尔夫球杆等,以及高端电子产品外壳、精密机械部件、模具等。 地址: 中北镇",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "7075-T651",
+            "url": "https://baike.baidu.com/item/7075-T651/10167180",
+            "snippet": "7075-T651是以铝为基体的锌镁铜系超硬铝合金,通过热处理(T6状态)和预拉伸工艺(T651状态)实现卓越机械性能,其抗拉强度达572MPa、屈服强度503MPa。 该材料锌含量5.1-6.1%、镁2.1-2.9%、铜1.2-2.0%的合金配比形成MgZn2强化相,密度2.81-2.85g/cm³,热膨胀系数23.6μm/m·k(20-100℃)。美国ASTM标准度工会评价该合金具有B类机械性能,兼具优良的机械加工性能和阳极氧化能力。 该产品作为航空领域核心材料,应用于飞机结构件、火箭锻环等场景,在模具制造、高速列车及运动器材领域可替代钛合金实现轻量化。 材料类型:超硬铝合金 密度:2.81-2.85g/cm³ 抗拉强度:572MPa 屈服强度:503MPa 合金系列:锌镁铜系 处理状态:T651 钛(Ti):≤0.2% 硅(Si):≤0.4% 锰(Mn):≤0.3% 材料特性 7075-T651通过锌镁铜合金元素形成固溶强化效应,锌元素含量5.1-6.1%为主要强化成分,其他主要合金成分包括铜(Cu)1.2-2.0%、镁(Mg)2.1-2.9%、铬(Cr)0.18-0.28%。经T6固溶淬火和人工时效处理后,材料硬度可达150HB,其典型机械性能还包括抗拉强度可达572MPa,屈服强度可达503MPa,弹性模量71GPa,延伸率≥6%。预拉伸工艺使残余应力降低80%以上,切割加工变形量小于0.1mm/m。 材料密度为2.81-2.85 g/cm³。对比普通钢材,其比强度(强度/密度比)高出40%,在保持成本优势的同时实现结构轻量化。电导率33% IACS(20℃)、熔点475-635℃的特性使其适用于电气元件制造,热膨胀系数(20-100℃)为23.6 μm/m·k。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    },
+    "sandwich_panel": {
+      "query": "official spacecraft CFRP aluminum honeycomb sandwich panel elastic modulus density datasheet",
+      "result": {
+        "enabled": true,
+        "provider": "dashscope_websearch",
+        "results": [
+          {
+            "title": "低速冲击下铝蜂窝夹层板的动态响应研究",
+            "url": "http://d.wanfangdata.com.cn/periodical/blgfhcl201905001",
+            "snippet": "为了研究铝蜂窝夹层板在低速冲击下的动力学响应,通过有限元仿真软件ANSYS/LS-DYNA分析了半球头圆柱低速冲击铝蜂窝夹层板的损伤变形,建立了含蒙皮,蜂窝芯和胶层的铝蜂窝夹层板精细化仿真模型,通过与文献试验结果对比,验证了模型的准确性,并研究了铝蜂窝芯单元尺寸,高度以及金属,碳纤维增强复合材料(CFRP)两种蒙皮材料对蜂窝夹层板冲击响应的影响.结果表明:铝蜂窝芯单元尺寸越大,夹层板的刚度和稳定性越低;芯层高度对吸能的影响较小;胶层对吸能的影响不可忽略;相对于铝蒙皮,CFRP蒙皮铝蜂窝夹层板的吸能效果较好.",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "航空制造与材料研发手册(执行版).docx 34页VIP",
+            "url": "https://m.book118.com/html/2026/0607/6123214234012143.shtm",
+            "snippet": "1.1航空材料分类及性能要求 航空材料首先依据其服役环境分为非晶态金属、粉末冶金材料、铝合金、钛合金、高温合金及复合材料六大类,其中铝合金(如2024-T3)在飞机蒙皮结构中应用占比最高,其屈服强度(YieldStrength)通常需在240MPa以上,且需具备良好的延展性以承受冲压成型应力。非晶态金属因其无晶界特性,具有极高的比强度,其密度仅为普通钢的50%左右,且室温下不发生时效硬化,这对于制造轻量化且无需二次退火处理的航空结构件至关重要,例如在起落架主梁中广泛使用。 粉末冶金材料(如粉末冶金钢PM200)通过高压成形工艺制备,其疲劳极限(FatigueLimit)可达1000MPa以上,且抗蠕变性能优异,特别适合制造承受高频振动冲击的航空发动机叶片及涡轮盘关键部件。钛合金(如Ti-6Al-4V)凭借优异的比强度(强度与密度的比值)和耐蚀性,是航空发动机压气机叶片的首选材料,其蠕变断裂温度(CreepFractureTemperature)通常在650°C以上,满足超高温发动机长期运行需求。高温合金(如Inconel625)作为航空发动机热端材料的代表,其固溶温度(SolubilityTemperature)可达1100°C,且在此温度下仍能保持强度不显著下降,是喷气发动机涡轮盘及导向叶片的核心材料。 复合材料(如碳纤维增强树脂CFRP)具有极高的比模量和比强度,其断裂韧性(FractureToughness)优于金属,特别适用于制造飞机机身蒙皮、尾翼等对重量敏感且需抗冲击的结构件,大幅降低全机重量。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "【Scientific Reports】纤维取向如何调控镁碳纤维夹层复合材料的力学与热性能?",
+            "url": "https://www.bilibili.com/read/cv46883448",
+            "snippet": "本研究针对航空应用,研究了镁-碳纤维夹层复合材料的制备、力学测试、热分析和微观结构表征。复合材料板采用传统方法制备,包括纤维丝缠绕、手糊成型和模压成型,共设计了六种堆叠顺序,包括单向([0°]、[45°]、[90°])、双向([0°/90°]、[45°/-45°])和多向([0°/90°/45°/-45°])纤维取向。X射线衍射分析了物相组成和晶体结构。热重分析显示两阶段降解行为,其中[0°/90°]层合板残留质量最高(73-75%),准各向同性层合板次之(69-71%),而[90°]层合板稳定性最低(51-53%)。差示扫描量热法确认分解起始温度在250°C至380°C之间,平衡型层合板表现出减小的吸热峰。力学测试揭示了强烈的取向依赖性,[0°]层合板表现出最高的拉伸强度(223.8 MPa)和弯曲强度(700.9 MPa),而[90°]构型强度最低。冲击行为与拉伸和弯曲结果形成对比,[45°/-45°]层合板吸收了最高的冲击能量(0.42 kg·m;101.43 kJ/m²)。准各向同性堆叠顺序Mg/CF[0°/90°/45°/-45°]/Mg在所有评估层合板中表现出均衡的多功能响应,拉伸强度排名第三,弯曲强度排名第二,冲击能量吸收排名第二,同时通过更高的TGA残留质量和更稳定的DSC转变行为证明了其增强的热稳定性。微观结构分析揭示了元素组成和微观结构特征,包括纤维-基体结合、分层和断裂形态。结果表明,不同纤维取向的力学和热性能存在显著差异,为轻量化、高性能航空应用中的镁-碳纤维夹层复合材料设计提供了指导。由刚性高强度面板与轻质芯材粘合而成的夹层复合材料,因其优异的刚度-重量比、增强的能量吸收能力和良好的损伤容限,已成为关键的结构系统。这些特性使其适用于飞机蒙皮、机翼结构、控制面、雷达罩和航天器面板等关键航空航天部件。其整体性能受面板和芯材选择的显著影响,聚合物泡沫、Nomex蜂窝和金属泡沫等芯材在苛刻的航空航天应用中增强了载荷分布、弯曲刚度和耐撞性。 镁及其合金因其极低的密度、高比刚度、良好的阻尼能力、高热导率和固有的电磁屏蔽能力而特别具有吸引力。这些特性使镁合金成为下一代轻量化飞机结构的有力候选材料,其中质量的减少直接提高燃油效率和有效载荷能力。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "【复材资讯】碳纤维复合材料的十六个主要应用领域及技术进展(上)",
+            "url": "http://baijiahao.baidu.com/s?id=1686451194944580652&wfr=spider&for=pc",
+            "snippet": "01 CFRP作为导弹、空间平台和运载火箭的关键材料  碳纤维是现代宇航工业的物质基础,具有不可替代性。CFRP被广泛应用于导弹武器、空间平台和运载火箭等航天领域。在导弹武器应用方面,CFRP主要用于制造弹体整流罩、复合支架、仪器舱、诱饵舱和发射筒等主次承力结构部件(图1);在空间平台应用方面,CFRP可确保结构变形小、承载力好、抗辐射、耐老化和空间环境耐受性良好,主要用于制造卫星和空间站的承力筒、蜂窝面板、基板、相机镜筒和抛物面天线等结构部件(图2);在运载火箭应用方面,CFRP主要用于制造箭体整流罩、仪器舱、壳体、级间段、发动机喉衬和喷管等部件(图3)。目前,CFRP在航天器上的应用已日臻成熟,其是实现航天器轻量化、小型化和高性能化不可或缺的关键材料。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          },
+          {
+            "title": "《龙腾华章》武器解析:高新材料的食蝠鸢",
+            "url": "https://zhuanlan.zhihu.com/p/1934928041299144740",
+            "snippet": "三角空天防务装备制造公司:专注于航空器的整机制造,涵盖战斗机、运输机、直升机、无人机等多种机型,具备先进的生产工艺和严格的质量控制体系,确保每一架航空器都符合高性能标准。 三角空天防务工业公司:负责原材料的生产、零部件加工以及相关工业设备的研发,为集团提供基础的物料和技术支持,确保供应链的稳定和高效。 三角空天防务科技公司:致力于航空科技的研发,包括航电系统、隐身技术、新材料应用等前沿领域,不断推动集团的技术进步和创新。 三角天擎航空动力研究所:专注于航空发动机的研发和制造,致力于开发高性能、高可靠性的航空发动机,为航空器提供强劲动力,乃是尚时航空发动机股份公司研发中心和华国天擎联合研究所联动机构,关注涡桨和活塞发动机的研发。 三角天脉航空电子科技公司:专注于航空电子系统的研发和生产,包括航电、通信、导航、雷达等系统,提升航空器的智能化水平和任务执行能力。 三角空防材料科技公司:专注于高性能航空材料的研发和生产,如新型铝合金、镁合金、复合材料等,从材料源头为航空器的性能提升提供支持。 在百鸟争鸣计划颁布后,国家战时航空装备评审委员会的专业评审层从以下从航空工程学、战争经济学、近代战争经验和工业管理学四个维度,对三款概念设计进行专业评估(他们的评审数据库来源甚至包括穿越事件前的:Jane's Defence Weekly、AIAA期刊、RAND Corporation报告、FlightGlobal)。",
+            "provider": "dashscope_websearch",
+            "doc_type": "web",
+            "source_priority": "P4"
+          }
+        ],
+        "note": "Web results should be checked by the review agent before use."
+      }
+    }
+  }
+}

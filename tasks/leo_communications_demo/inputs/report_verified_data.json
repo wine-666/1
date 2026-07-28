@@ -1,0 +1,692 @@
+{
+  "mission": {
+    "agent": "MissionAgent",
+    "scenario_id": "leo_communications_demo",
+    "central_body": "earth",
+    "mission_name": "12U LEO broadband communications and telemetry relay demonstrator",
+    "mission_goal": "Demonstrate LEO broadband ground communications and telemetry relay using an original 12U-class architecture without copying an existing constellation satellite.",
+    "target_orbit": "500 km near-circular 53 degree inclination LEO",
+    "mission_lifetime_days": 365,
+    "payload": "Ka-band software-defined broadband user link and telemetry relay payload",
+    "key_constraints": [
+      "System mass shall not exceed 12.0 kg.",
+      "Ka-band user link and S-band telemetry tracking and command links shall retain at least 3.0 dB link margin.",
+      "User communication and telemetry relay require ground-station access and antenna pointing.",
+      "Broadband payload and TT&C operation are time-shared at this stage to control peak power and self-interference.",
+      "Candidate component names are preliminary and require vendor datasheets, environmental qualification, and procurement review.",
+      "This is a single-satellite demonstrator and does not claim Starlink-equivalent constellation capacity."
+    ]
+  },
+  "mass": {
+    "agent": "MassAgent",
+    "subsystems_kg": {
+      "payload": 2.2,
+      "structure": 1.8,
+      "power": 1.7,
+      "adcs": 1.3,
+      "telecom": 1.0,
+      "propulsion": 1.5,
+      "cdh": 0.7,
+      "thermal": 0.5
+    },
+    "total_mass_kg": 10.7,
+    "system_limit_kg": 12.0,
+    "margin_kg": 1.3,
+    "status": "pass",
+    "tool_result": "Mass budget total 10.70 kg; limit 12.00 kg; margin 1.30 kg (10.8%); status: pass."
+  },
+  "power": {
+    "agent": "PowerAgent",
+    "average_load_w": 44.558,
+    "static_all_loads_w": 108.857,
+    "average_heater_load_w": 16.0,
+    "peak_heater_load_w": 90.0,
+    "solar_array_power_w": 160.0,
+    "effective_average_generation_w": 74.733333,
+    "generation_margin_w": 30.175,
+    "eclipse_energy_wh": 26.735,
+    "battery_capacity_wh": 180.0,
+    "battery_margin_wh": 153.265,
+    "status": "pass",
+    "tool_result": "Average load 92.9 W; solar generation margin 67.1 W; eclipse energy 55.7 Wh; battery margin 124.3 Wh; status: pass."
+  },
+  "telecom": {
+    "agent": "TelecomAgent",
+    "assumptions": {
+      "transmit_power_w": 8.0,
+      "power_amplifier_efficiency": 0.35,
+      "electronics_power_w": 8.0,
+      "tx_antenna_gain_dbi": 24.0,
+      "rx_antenna_gain_dbi": 32.0,
+      "frequency_ghz": 26.0,
+      "distance_km": 2500.0,
+      "required_margin_db": 6.0
+    },
+    "tool_result": "Free-space loss 188.7 dB; received power -123.7 dBW; link margin 36.3 dB; required margin 6.0 dB; status: pass.",
+    "free_space_loss_db": 188.708,
+    "received_power_dbw": -123.677,
+    "link_margin_db": 36.323,
+    "required_margin_db": 6.0,
+    "status": "pass"
+  },
+  "propulsion": {
+    "agent": "OrbitPropulsionAgent",
+    "assumptions": {
+      "dry_mass_kg": 10.1,
+      "propellant_mass_kg": 0.6,
+      "tank_thruster_hardware_mass_kg": 0.9,
+      "specific_impulse_s": 220.0
+    },
+    "scope": "correction_and_maintenance",
+    "mvp_assumption": "Launch vehicle performs orbit insertion; onboard propulsion supports correction, collision avoidance demonstration, and disposal reserve.",
+    "risk": "The propulsion model supports concept-level correction, maintenance, and disposal assessment only.",
+    "available_delta_v_m_s": 124.504,
+    "required_delta_v_m_s": 80.0,
+    "delta_v_margin_m_s": 44.504,
+    "tool_result": "Dry mass 10.10 kg; propellant 0.60 kg; specific impulse 220 s; available delta-v about 124.5 m/s.",
+    "status": "pass"
+  },
+  "adcs": {
+    "agent": "AdcsAgent",
+    "assumptions": {
+      "payload_pointing_requirement_deg": 1.0,
+      "payload_pointing_estimate_deg": 0.25,
+      "antenna_pointing_requirement_deg": 0.5,
+      "antenna_pointing_estimate_deg": 0.25,
+      "required_slew_rate_deg_s": 0.3,
+      "max_slew_rate_deg_s": 1.2,
+      "reaction_wheel_torque_nm": 0.02,
+      "reaction_wheel_momentum_nms": 0.06,
+      "settling_time_s": 15.0,
+      "minimum_stable_imaging_time_s": 60.0,
+      "mutually_exclusive_modes": [
+        "payload_imaging",
+        "high_gain_downlink"
+      ]
+    },
+    "payload_pointing_margin_deg": 0.75,
+    "antenna_pointing_margin_deg": 0.25,
+    "slew_rate_margin_deg_s": 0.9,
+    "mode_conflict_policy": "payload_imaging and high_gain_downlink execute in separate time slots to prevent simultaneous payload, Earth, and Sun pointing conflicts.",
+    "status": "pass",
+    "tool_result": "ADCS pointing estimate: payload pointing margin 0.75 deg; antenna pointing margin 0.25 deg; slew-rate margin 0.90 deg/s; status: pass."
+  },
+  "communications": {
+    "agent": "ObservationPerformanceAgent",
+    "domain": "communications_payload_performance",
+    "status": "pass",
+    "checks": [
+      {
+        "check_id": "communications_user_rate",
+        "status": "pass",
+        "actual": 81.6,
+        "limit": 50.0,
+        "unit": "Mbps",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "communications_latency",
+        "status": "pass",
+        "actual": 1.667820476,
+        "limit": 5.0,
+        "unit": "ms",
+        "comparison": "maximum"
+      },
+      {
+        "check_id": "communications_pointing",
+        "status": "pass",
+        "actual": 0.25,
+        "limit": 0.5,
+        "unit": "deg",
+        "comparison": "maximum"
+      },
+      {
+        "check_id": "communications_frequency_positive",
+        "status": "pass",
+        "actual": 26.0,
+        "limit": 0,
+        "unit": "GHz",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "telemetry_collection_rate_positive",
+        "status": "pass",
+        "actual": 2.0,
+        "limit": 0,
+        "unit": "Mbps",
+        "comparison": "minimum"
+      }
+    ],
+    "failed_checks": [],
+    "target_ground_resolution_m": 50.0,
+    "achieved_ground_resolution_m": 81.6,
+    "sampling_gsd_m": 81.6,
+    "diffraction_ground_resolution_m": 81.6,
+    "motion_smear_m": 0.0,
+    "jitter_smear_m": 0.25,
+    "ground_speed_m_s": 0.0,
+    "swath_width_km": 0.0,
+    "line_rate_hz": 0.0,
+    "raw_data_rate_mbps": 81.6,
+    "compressed_data_rate_mbps": 2.0,
+    "signal_electrons": 0.0,
+    "signal_electrons_per_stage": 0.0,
+    "tdi_stages": 0,
+    "noise_electrons": 0.0,
+    "snr": 0.0,
+    "well_fill_fraction": 0.0,
+    "optical_mtf_nyquist": 0.0,
+    "detector_mtf_nyquist": 0.0,
+    "motion_mtf_nyquist": 0.0,
+    "jitter_mtf_nyquist": 0.0,
+    "system_mtf_nyquist": 0.0,
+    "target_user_data_rate_mbps": 50.0,
+    "achievable_user_data_rate_mbps": 81.6,
+    "telemetry_collection_rate_mbps": 2.0,
+    "one_way_space_latency_ms": 1.66782,
+    "required_payload_mass_kg": 2.2,
+    "required_payload_power_w": 35.0,
+    "maturity": "stage_design_assumption_requiring_rf_hardware_validation"
+  },
+  "operations": {
+    "simulation_duration_hours": 24.0,
+    "mode_minutes": {
+      "safe": 80,
+      "sun_acquisition": 1195,
+      "payload_imaging": 45,
+      "high_gain_downlink": 45,
+      "orbit_correction": 75
+    },
+    "minimum_battery_soc_percent": 77.636,
+    "battery_soc_margin_percent": 52.636,
+    "generated_data_gb": 0.44866,
+    "downlinked_data_gb": 0.44866,
+    "storage_margin_gb": 127.970089,
+    "unscheduled_opportunities": 0,
+    "environment": {
+      "model": "analytical_circular_two_body",
+      "maturity": "analysis_assumption",
+      "central_body": "earth",
+      "computed_orbit_period_min": 94.616,
+      "configured_orbit_period_min": 95,
+      "period_error_percent": 0.406,
+      "period_error_abs_percent": 0.406,
+      "window_sets": {
+        "telemetry_service_region": [
+          [
+            81,
+            84
+          ]
+        ],
+        "user_gateway": [
+          [
+            78,
+            87
+          ]
+        ],
+        "backup_gateway": []
+      },
+      "eclipse_windows": [
+        [
+          0,
+          18
+        ],
+        [
+          77,
+          95
+        ]
+      ],
+      "eclipse_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "opportunities": [
+        {
+          "mode": "payload_imaging",
+          "duration_min": 3,
+          "priority": 100,
+          "windows": [
+            [
+              81,
+              84
+            ]
+          ],
+          "source_id": "telemetry_service_region"
+        },
+        {
+          "mode": "high_gain_downlink",
+          "duration_min": 3,
+          "priority": 90,
+          "windows": [
+            [
+              78,
+              87
+            ]
+          ],
+          "source_id": "user_gateway",
+          "after_mode": "payload_imaging"
+        }
+      ]
+    }
+  },
+  "thermal": {
+    "status": "pass",
+    "node_minimum_temperatures_c": {
+      "bus": -15.503,
+      "payload": -15.4007,
+      "battery": -15.2516,
+      "avionics": -14.9163,
+      "radiator": -31.969,
+      "solar_array": 7.2958
+    },
+    "node_maximum_temperatures_c": {
+      "bus": 20.0,
+      "payload": 20.0,
+      "battery": 20.0,
+      "avionics": 20.0,
+      "radiator": 20.0,
+      "solar_array": 71.4832
+    },
+    "heater_energy_wh": 384.0,
+    "peak_heater_power_w": 90.0,
+    "thermal_energy_accounting": {
+      "initial_stored_energy_j": 2666199.25,
+      "final_stored_energy_j": 2375190.078414,
+      "incoming_energy_j": 8619574.886099,
+      "radiated_energy_j": 8910584.057686,
+      "conservation_residual_j": 9.22e-07,
+      "residual_limit_j": 0.008619574886099074
+    }
+  },
+  "attitude": {
+    "status": "pass",
+    "principal_axis_inertia_kg_m2": 2.085596437,
+    "reaction_wheel_torque_nm": 0.02,
+    "reaction_wheel_momentum_nms": 0.06,
+    "peak_required_momentum_nms": 0.04368063,
+    "momentum_margin_nms": 0.01631937,
+    "transition_count": 6,
+    "failed_transition_count": 0,
+    "total_stable_imaging_time_s": 119.642751
+  },
+  "solar": {
+    "generated_energy_wh": 1793.6,
+    "average_generation_w": 74.733333333,
+    "average_sunlit_incidence_factor": 1.0,
+    "tracking_saturation_fraction": 0.0
+  },
+  "cad": {
+    "model_file": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\cad\\leo_communications_12u.step",
+    "component_count": 27,
+    "bus_dimensions_mm": [
+      226.3,
+      226.3,
+      366.0
+    ],
+    "interfaces_modeled": [
+      "primary rails and internal decks",
+      "payload mount and optical keepout",
+      "battery, avionics, and wheel envelopes",
+      "tank and thrust-axis nozzle",
+      "patch antenna mounting faces",
+      "solar panel, cell blanket, hinge, and drive envelopes",
+      "star tracker and harness service tray"
+    ],
+    "checks": [
+      {
+        "check_id": "step_file_written",
+        "status": "pass",
+        "actual": 398875.0,
+        "limit": 10000,
+        "unit": "byte",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "detailed_component_count",
+        "status": "pass",
+        "actual": 27.0,
+        "limit": 25,
+        "unit": "count",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "positive_bus_dimensions",
+        "status": "pass",
+        "actual": 226.3,
+        "limit": 0,
+        "unit": "mm",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "payload_optical_clearance",
+        "status": "pass",
+        "actual": 12.0,
+        "limit": 8.0,
+        "unit": "mm",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "mission_payload_geometry",
+        "status": "pass",
+        "actual": 1.0,
+        "limit": 1.0,
+        "unit": "boolean",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "deployed_panel_bus_clearance",
+        "status": "pass",
+        "actual": 14.0,
+        "limit": 8.0,
+        "unit": "mm",
+        "comparison": "minimum"
+      },
+      {
+        "check_id": "solar_array_symmetry",
+        "status": "pass",
+        "actual": 0.0,
+        "limit": 1e-06,
+        "unit": "mm",
+        "comparison": "maximum"
+      }
+    ],
+    "limitations": "Detailed envelope model only; fastener preload, connector geometry, harness bend radius, release mechanism internals, and joint stiffness remain release-level work."
+  },
+  "engineering": {
+    "agent": "EngineeringSimulationAgent",
+    "status": "pass",
+    "backend_registry": {
+      "policy": "analytical and numerical baselines remain mandatory; external solvers are optional",
+      "python_modules": {
+        "numpy": true,
+        "scipy": true,
+        "cadquery": true,
+        "orekit": false,
+        "poliastro": false
+      },
+      "executables": {
+        "gmat": "F:\\program\\env\\GMAT\\R2026a\\bin\\GmatConsole.exe",
+        "calculix": "F:\\program\\PrePoMax\\app\\PrePoMax v2.5.0\\Solver\\ccx_dynamic.exe",
+        "gmsh": "F:\\program\\Gmsh\\app\\gmsh-4.15.2-Windows64\\gmsh.exe",
+        "freecad": null,
+        "java": "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\java.EXE"
+      },
+      "selected_backends": {
+        "orbit": "scipy_two_body+gmat",
+        "structure": "equivalent_beam+gmsh+calculix",
+        "cad": "cadquery"
+      },
+      "external_backends_available": [
+        "gmat",
+        "calculix",
+        "gmsh",
+        "java"
+      ]
+    },
+    "orbit_numerical": {
+      "backend": "scipy_two_body",
+      "model": "adaptive DOP853 Cartesian two-body propagation",
+      "maturity": "engineering_cross_check",
+      "status": "pass",
+      "central_body": "earth",
+      "propagation_duration_s": 5676.978029,
+      "integration_steps": 35,
+      "specific_energy_drift": 3.30946898369e-12,
+      "radius_drift_percent": 3.42567751105e-10,
+      "period_error_percent": 4.75162229287e-13,
+      "checks": [
+        {
+          "check_id": "specific_energy_conservation",
+          "status": "pass",
+          "actual": 3.30946898369e-12,
+          "limit": 1e-08,
+          "unit": "ratio"
+        },
+        {
+          "check_id": "orbital_radius_stability",
+          "status": "pass",
+          "actual": 3.42567751105e-10,
+          "limit": 0.05,
+          "unit": "%"
+        },
+        {
+          "check_id": "numerical_period_closure",
+          "status": "pass",
+          "actual": 4.75162229287e-13,
+          "limit": 0.1,
+          "unit": "%"
+        }
+      ],
+      "failed_checks": [],
+      "evidence": {
+        "gravitational_parameter_source": "mission body constants",
+        "solver": "SciPy solve_ivp DOP853",
+        "limitations": "Two-body propagation excludes harmonics, third bodies, drag, SRP, and maneuver execution errors."
+      }
+    },
+    "orbit_gmat": {
+      "backend": "gmat",
+      "model": "GMAT R2026a RungeKutta89 point-mass propagation",
+      "maturity": "independent_solver_cross_check",
+      "status": "pass",
+      "return_code": 0,
+      "elapsed_seconds": 5676.978029,
+      "final_radius_km": 6878.043494166,
+      "expected_radius_km": 6878.137,
+      "radius_difference_percent": 0.00135946454806,
+      "maximum_radius_difference_percent": 0.05,
+      "script_path": "F:\\program\\env\\GMAT\\runs\\cubesat_mvp\\leo_communications_demo\\orbit_cross_check.script",
+      "report_path": "F:\\program\\env\\GMAT\\runs\\cubesat_mvp\\leo_communications_demo\\orbit_cross_check.txt",
+      "log_path": "F:\\program\\env\\GMAT\\logs\\cubesat_mvp\\leo_communications_demo_orbit_cross_check.log",
+      "evidence": {
+        "solver": "NASA GMAT R2026a GmatConsole",
+        "installation": "F:\\program\\env\\GMAT\\R2026a",
+        "limitations": "Cross-check uses central-body point-mass propagation for consistency with the SciPy baseline."
+      }
+    },
+    "structure_screening": {
+      "backend": "equivalent_beam",
+      "model": "thin-wall square cantilever equivalent launch screening",
+      "maturity": "engineering_screening",
+      "status": "pass",
+      "material": "aluminum_6061_t6",
+      "spacecraft_length_m": 0.3405,
+      "form_factor_note": "Screening uses a maximum 3U rail length; larger buses expand the cross-section rather than extending all units axially.",
+      "total_mass_kg": 10.7,
+      "combined_launch_stress_mpa": 7.297943,
+      "yield_safety_factor": 37.818875,
+      "first_mode_hz": 253.228064,
+      "checks": [
+        {
+          "check_id": "yield_safety_factor",
+          "status": "pass",
+          "actual": 37.8188747896,
+          "limit": 1.5,
+          "unit": "ratio"
+        },
+        {
+          "check_id": "first_structural_mode",
+          "status": "pass",
+          "actual": 253.228064224,
+          "limit": 25.0,
+          "unit": "Hz"
+        }
+      ],
+      "failed_checks": [],
+      "evidence": {
+        "material_properties": "Configured Aluminum 6061-T6 screening values",
+        "load_basis": "Configured equivalent axial and lateral quasi-static launch loads",
+        "limitations": "Not an FEM result; joints, cutouts, local modes, fasteners, panels, and random vibration are excluded."
+      }
+    },
+    "structure_fem": {
+      "backend": "gmsh+calculix",
+      "status": "pass",
+      "maturity": "engineering_fem_cross_check",
+      "assembly_mesh": {
+        "status": "pass",
+        "step_path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\cad\\leo_communications_12u.step",
+        "mesh_path": "F:\\program\\PrePoMax\\runs\\cubesat_mvp\\leo_communications_demo\\assembly_mesh.msh",
+        "log_path": "F:\\program\\Gmsh\\logs\\cubesat_mvp\\leo_communications_demo_assembly_mesh.log",
+        "return_code": 1,
+        "solver_warning": "Gmsh returned a nonzero code after writing a valid tetrahedral mesh.",
+        "volume_count": 27,
+        "node_count": 8681,
+        "tetrahedron_count": 23502
+      },
+      "equivalent_bus": {
+        "status": "pass",
+        "return_code": 0,
+        "node_count": 689,
+        "tetrahedron_count": 2433,
+        "input_path": "F:\\program\\PrePoMax\\runs\\cubesat_mvp\\leo_communications_demo\\equivalent_bus.inp",
+        "result_path": "F:\\program\\PrePoMax\\runs\\cubesat_mvp\\leo_communications_demo\\equivalent_bus.frd",
+        "log_path": "F:\\program\\PrePoMax\\logs\\cubesat_mvp\\leo_communications_demo_equivalent_bus.log",
+        "modeled_mass_kg": 10.7,
+        "mass_residual_kg": 0.0,
+        "maximum_displacement_mm": 0.006883912,
+        "maximum_von_mises_stress_mpa": 0.844782454,
+        "yield_safety_factor": 326.711331,
+        "frequencies_hz": [
+          663.0926,
+          663.7238,
+          2244.18,
+          3157.379,
+          3161.367,
+          3491.261
+        ],
+        "first_mode_hz": 663.0926
+      },
+      "evidence": {
+        "geometry_scope": "Full STEP assembly is checked for tetrahedral meshability.",
+        "load_scope": "Static and modal solutions use a mass-equivalent connected bus solid.",
+        "limitations": "Assembly contacts, fasteners, hinges, release hardware, and joint stiffness are not yet defined; claiming full-assembly stress would be false precision."
+      }
+    }
+  },
+  "robustness": {
+    "samples": 64,
+    "all_rules_pass_probability": 0.625,
+    "minimum_high_severity_pass_probability": 0.6719,
+    "rule_pass_probabilities": {
+      "observation_resolution_gate": 1.0,
+      "long_horizon_mandatory_completion": 1.0,
+      "long_horizon_battery_soc_margin": 1.0,
+      "long_horizon_unmet_load": 1.0,
+      "long_horizon_storage_overflow": 1.0,
+      "long_horizon_data_backlog": 1.0,
+      "operations_orbit_period_consistency": 1.0,
+      "operations_all_opportunities_scheduled": 1.0,
+      "operations_battery_soc_margin": 1.0,
+      "operations_unmet_load": 1.0,
+      "operations_storage_margin": 1.0,
+      "operations_data_backlog": 1.0,
+      "operations_storage_overflow": 1.0,
+      "mass_margin_non_negative": 1.0,
+      "power_generation_margin_non_negative": 1.0,
+      "battery_margin_non_negative": 1.0,
+      "thermal_hot_case_below_limit": 0.9531,
+      "thermal_cold_case_above_limit": 0.6719,
+      "adcs_payload_pointing_margin": 1.0,
+      "adcs_antenna_pointing_margin": 1.0,
+      "adcs_slew_rate_margin": 1.0,
+      "cad_required_components": 1.0,
+      "propulsion_mvp_scope": 1.0
+    },
+    "robust": false
+  },
+  "verification": "pass"
+}

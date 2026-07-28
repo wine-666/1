@@ -1,0 +1,17 @@
+units:
+  mass: {symbol: kg, description: Mass budget unit.}
+  power: {symbol: W, description: Instantaneous or average electrical power unit.}
+  energy: {symbol: Wh, description: Battery capacity and energy unit.}
+  length_mm: {symbol: mm, description: CAD envelope and structural length unit.}
+  distance_km: {symbol: km, description: Orbit altitude and large-distance unit.}
+  frequency: {symbol: GHz, description: Telecom frequency unit.}
+  antenna_gain: {symbol: dBi, description: Antenna gain unit.}
+  link_margin: {symbol: dB, description: Link gain, loss, and margin unit.}
+  angle: {symbol: deg, description: Attitude and field-of-view angle unit.}
+  time_day: {symbol: day, description: Mission lifetime unit.}
+  time_minute: {symbol: min, description: Timeline and contact duration unit.}
+  time_second: {symbol: s, description: Short dynamic duration unit.}
+  delta_v: {symbol: m/s, description: Delta-v unit.}
+  temperature: {symbol: degC, description: Thermal temperature unit.}
+  data_rate: {symbol: Mbps, description: Payload and downlink data-rate unit.}
+  data_volume: {symbol: GB, description: Storage and mission-data volume unit.}

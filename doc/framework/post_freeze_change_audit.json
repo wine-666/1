@@ -1,0 +1,253 @@
+{
+  "status": "pass",
+  "generated_at": "2026-07-28T08:25:00.488162+00:00",
+  "policy_version": "1.1",
+  "baseline_path": "doc\\framework\\convergence_release_v0.47.0\\schema_freeze_baseline.json",
+  "frozen_file_count": 22,
+  "drift_count": 0,
+  "approved_drift_count": 0,
+  "file_results": [
+    {
+      "interface_id": "workflow_contract",
+      "path": "configs/workflow.yaml",
+      "baseline_path": "configs/workflow.yaml",
+      "current_path": "configs/workflow.yaml",
+      "relocated": false,
+      "baseline_sha256": "d17c49d7dab1e51b7b10cb0555dfcdd1917fee52f701468e6ee11b12f72e6849",
+      "current_sha256": "d17c49d7dab1e51b7b10cb0555dfcdd1917fee52f701468e6ee11b12f72e6849",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "agent_contract",
+      "path": "configs/agents.yaml",
+      "baseline_path": "configs/agents.yaml",
+      "current_path": "configs/agents.yaml",
+      "relocated": false,
+      "baseline_sha256": "7be77350215090398e55bbb6fc8f67d43c214bca34f89521444ed15e1105986e",
+      "current_sha256": "7be77350215090398e55bbb6fc8f67d43c214bca34f89521444ed15e1105986e",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "subsystem_interface_contract",
+      "path": "configs/interfaces.yaml",
+      "baseline_path": "configs/interfaces.yaml",
+      "current_path": "configs/interfaces.yaml",
+      "relocated": false,
+      "baseline_sha256": "040e75319a3067cdd0ff2b2de351709f7d0238def014281c4b097a3a85eede5b",
+      "current_sha256": "040e75319a3067cdd0ff2b2de351709f7d0238def014281c4b097a3a85eede5b",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "physical_constraint_contract",
+      "path": "configs/constraints.yaml",
+      "baseline_path": "configs/constraints.yaml",
+      "current_path": "configs/constraints.yaml",
+      "relocated": false,
+      "baseline_sha256": "a67d0ac9696ea1893bccc63e596480a13907589fc224e08f29823a00a71911b6",
+      "current_sha256": "a67d0ac9696ea1893bccc63e596480a13907589fc224e08f29823a00a71911b6",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "verification_rule_contract",
+      "path": "configs/verification_rules.yaml",
+      "baseline_path": "configs/verification_rules.yaml",
+      "current_path": "configs/verification_rules.yaml",
+      "relocated": false,
+      "baseline_sha256": "5ce16c3a0bf0e0ba36c36e01474cdeac1a55357d679078e921f77c7c4246d1e2",
+      "current_sha256": "5ce16c3a0bf0e0ba36c36e01474cdeac1a55357d679078e921f77c7c4246d1e2",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "mission_family_contract",
+      "path": "configs/mission_families.yaml",
+      "baseline_path": "configs/mission_families.yaml",
+      "current_path": "configs/mission_families.yaml",
+      "relocated": false,
+      "baseline_sha256": "1c7817dc8819ab33a443265ece050b4a20a41b6ff707c1d19d63baff274c5324",
+      "current_sha256": "1c7817dc8819ab33a443265ece050b4a20a41b6ff707c1d19d63baff274c5324",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "capability_promotion_contract",
+      "path": "configs/capability_promotion.yaml",
+      "baseline_path": "configs/capability_promotion.yaml",
+      "current_path": "configs/capability_promotion.yaml",
+      "relocated": false,
+      "baseline_sha256": "9aa0070bad6cd52c95654a95f86c6bf360b49cca794984d2fbaca6ec39374d00",
+      "current_sha256": "9aa0070bad6cd52c95654a95f86c6bf360b49cca794984d2fbaca6ec39374d00",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "simulation_backend_contract",
+      "path": "configs/simulation.yaml",
+      "baseline_path": "configs/simulation.yaml",
+      "current_path": "configs/simulation.yaml",
+      "relocated": false,
+      "baseline_sha256": "dc23c0c2b701bb5f0ef643dc693aaf561147f32ef51c365c845c2b76d08abad5",
+      "current_sha256": "dc23c0c2b701bb5f0ef643dc693aaf561147f32ef51c365c845c2b76d08abad5",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "material_property_contract",
+      "path": "configs/materials.yaml",
+      "baseline_path": "configs/materials.yaml",
+      "current_path": "configs/materials.yaml",
+      "relocated": false,
+      "baseline_sha256": "b5944d663b1cd8b8f19301dcdb416569c4f7ab491a507a2977ae4ea5e4738d0a",
+      "current_sha256": "b5944d663b1cd8b8f19301dcdb416569c4f7ab491a507a2977ae4ea5e4738d0a",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "mission_profile_interface",
+      "path": "spacecraft_design/missions/mission_profiles.py",
+      "baseline_path": "spacecraft_design/missions/mission_profiles.py",
+      "current_path": "spacecraft_design/missions/mission_profiles.py",
+      "relocated": false,
+      "baseline_sha256": "7be47257a3dc45106d8c35cd77cd4aacfee1dd5be3a8e5fd666d36d281e81488",
+      "current_sha256": "7be47257a3dc45106d8c35cd77cd4aacfee1dd5be3a8e5fd666d36d281e81488",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "mission_routing_interface",
+      "path": "spacecraft_design/missions/mission_routing.py",
+      "baseline_path": "spacecraft_design/missions/mission_routing.py",
+      "current_path": "spacecraft_design/missions/mission_routing.py",
+      "relocated": false,
+      "baseline_sha256": "51fe5ce2ee3d2b21a1f20d5766969c0ccb31703c449bdf72fe9992e81105bb4f",
+      "current_sha256": "51fe5ce2ee3d2b21a1f20d5766969c0ccb31703c449bdf72fe9992e81105bb4f",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "multi_agent_workflow_interface",
+      "path": "spacecraft_design/agents/multi_agent.py",
+      "baseline_path": "spacecraft_design/agents/multi_agent.py",
+      "current_path": "spacecraft_design/agents/multi_agent.py",
+      "relocated": false,
+      "baseline_sha256": "3bff1d079d8f635b3ab546ff42302fb4fec89a01f4417723847e39348edf664d",
+      "current_sha256": "3bff1d079d8f635b3ab546ff42302fb4fec89a01f4417723847e39348edf664d",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "requirements_compiler_interface",
+      "path": "spacecraft_design/workflow/requirements_engine.py",
+      "baseline_path": "spacecraft_design/workflow/requirements_engine.py",
+      "current_path": "spacecraft_design/workflow/requirements_engine.py",
+      "relocated": false,
+      "baseline_sha256": "7576bb527cc5a8304b745170788ce1c77252c454d63c2ac9fc45f731b3b0fbe2",
+      "current_sha256": "7576bb527cc5a8304b745170788ce1c77252c454d63c2ac9fc45f731b3b0fbe2",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "physics_gate_interface",
+      "path": "spacecraft_design/gates/physics_constraints.py",
+      "baseline_path": "spacecraft_design/gates/physics_constraints.py",
+      "current_path": "spacecraft_design/gates/physics_constraints.py",
+      "relocated": false,
+      "baseline_sha256": "3f98e0297e0d66d4727f5577538f248a0df0a5c043925ea31a6576b440d9fc71",
+      "current_sha256": "3f98e0297e0d66d4727f5577538f248a0df0a5c043925ea31a6576b440d9fc71",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "engineering_simulation_interface",
+      "path": "spacecraft_design/engineering/engineering_simulation.py",
+      "baseline_path": "spacecraft_design/engineering/engineering_simulation.py",
+      "current_path": "spacecraft_design/engineering/engineering_simulation.py",
+      "relocated": false,
+      "baseline_sha256": "829e07ee66a299c388ddf13bc10bc8886bc078c015c6ec9a8d9a45c78ec42cec",
+      "current_sha256": "829e07ee66a299c388ddf13bc10bc8886bc078c015c6ec9a8d9a45c78ec42cec",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "spacecraft_cad_interface",
+      "path": "spacecraft_design/engineering/spacecraft_cad.py",
+      "baseline_path": "spacecraft_design/engineering/spacecraft_cad.py",
+      "current_path": "spacecraft_design/engineering/spacecraft_cad.py",
+      "relocated": false,
+      "baseline_sha256": "f33916ba2ba8bae85365d610e3f0169313bc81dedebe787f72c674b12741ec36",
+      "current_sha256": "f33916ba2ba8bae85365d610e3f0169313bc81dedebe787f72c674b12741ec36",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "cross_family_release_command",
+      "path": "scripts/release/run_cross_family_release_matrix.py",
+      "baseline_path": "scripts/release/run_cross_family_release_matrix.py",
+      "current_path": "scripts/release/run_cross_family_release_matrix.py",
+      "relocated": false,
+      "baseline_sha256": "39bf7299e2c5adb8386639c57c663b95f77493e2268a0cc43e9e728573a6a8f0",
+      "current_sha256": "39bf7299e2c5adb8386639c57c663b95f77493e2268a0cc43e9e728573a6a8f0",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "convergence_release_command",
+      "path": "scripts/release/generate_convergence_release.py",
+      "baseline_path": "scripts/release/generate_convergence_release.py",
+      "current_path": "scripts/release/generate_convergence_release.py",
+      "relocated": false,
+      "baseline_sha256": "165efad9b79e9e5fb3cbc4f188cfb3548efd11228d917738919d748e6f2170de",
+      "current_sha256": "165efad9b79e9e5fb3cbc4f188cfb3548efd11228d917738919d748e6f2170de",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "post_freeze_audit_command",
+      "path": "scripts/release/audit_post_freeze_changes.py",
+      "baseline_path": "scripts/release/audit_post_freeze_changes.py",
+      "current_path": "scripts/release/audit_post_freeze_changes.py",
+      "relocated": false,
+      "baseline_sha256": "efe673bb72c509bb1178c88b16f36be90f9f08502860552e3720c65184136ca0",
+      "current_sha256": "efe673bb72c509bb1178c88b16f36be90f9f08502860552e3720c65184136ca0",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "task_closure_plan_command",
+      "path": "scripts/release/generate_task_capability_closure_plan.py",
+      "baseline_path": "scripts/release/generate_task_capability_closure_plan.py",
+      "current_path": "scripts/release/generate_task_capability_closure_plan.py",
+      "relocated": false,
+      "baseline_sha256": "71c1b6e6d6fc52d75ff6ee7ccd71d334b43990588405ae1787a05d1b53ca2a75",
+      "current_sha256": "71c1b6e6d6fc52d75ff6ee7ccd71d334b43990588405ae1787a05d1b53ca2a75",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "project_acceptance_command",
+      "path": "scripts/validation/run_project_final_acceptance.py",
+      "baseline_path": "scripts/validation/run_project_final_acceptance.py",
+      "current_path": "scripts/validation/run_project_final_acceptance.py",
+      "relocated": false,
+      "baseline_sha256": "f653e471f6810081e108a5f74a438cbe495cbc369658dffc6540c095452fe153",
+      "current_sha256": "f653e471f6810081e108a5f74a438cbe495cbc369658dffc6540c095452fe153",
+      "status": "unchanged",
+      "approval": null
+    },
+    {
+      "interface_id": "regression_runner_command",
+      "path": "scripts/validation/run_tests.py",
+      "baseline_path": "scripts/validation/run_tests.py",
+      "current_path": "scripts/validation/run_tests.py",
+      "relocated": false,
+      "baseline_sha256": "5011ea6d4c6c3dc0eb78b39085ce0d5581059386522f33bf94e07bc9cb0113d2",
+      "current_sha256": "5011ea6d4c6c3dc0eb78b39085ce0d5581059386522f33bf94e07bc9cb0113d2",
+      "status": "unchanged",
+      "approval": null
+    }
+  ]
+}

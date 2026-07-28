@@ -1,0 +1,38 @@
+design_loop:
+  enabled: true
+  max_iterations: 8
+  stop_when_all_rules_pass: true
+  output_path: tasks/lunar_6u_observation/outputs/state/design_iterations.json
+
+proposal:
+  mode: deterministic
+  fallback_to_deterministic: true
+  minimum_confidence: 0.30
+
+selection:
+  high_failure_penalty: 1000000
+  medium_failure_penalty: 100000
+  change_penalty: 100
+  mass_objective_weight: 100
+
+adjustments:
+  mass_reduction_fraction: 0.05
+  solar_array_step_w: 12.0
+  battery_capacity_step_wh: 15.0
+  radiating_area_step_m2: 0.03
+  heater_power_step_w: 8.0
+  pointing_improvement_fraction: 0.15
+  slew_rate_step_deg_s: 0.15
+  storage_capacity_step_gb: 16.0
+  downlink_rate_step_mbps: 1.0
+
+bounds:
+  minimum_subsystem_mass_kg: 0.10
+  maximum_solar_array_power_w: null
+  maximum_battery_capacity_wh: null
+  maximum_radiating_area_m2: null
+  maximum_heater_power_w: null
+  minimum_pointing_estimate_deg: 0.02
+  maximum_slew_rate_deg_s: 3.0
+  maximum_storage_capacity_gb: 256.0
+  maximum_downlink_effective_rate_mbps: 250.0

@@ -1,0 +1,490 @@
+version: 1
+default_policy:
+  production_allowed: false
+  use_policy: review_required
+
+documents:
+  - id: enmap_mission_planning_system_2018
+    file: production_raw/EnMAP-MPS.pdf
+    title: The EnMAP Mission Planning System
+    organization: German Aerospace Center DLR
+    document_type: method_paper
+    publication_year: 2018
+    domains: [earth_observation, mission_planning, scheduling, constraints, onboard_memory, power, cloud_coverage, sunglint]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: Earth-observation mission planning methods and constraint-aware scheduling; do not copy EnMAP architecture or mission parameters
+
+  - id: resourcesat_1_data_users_handbook_case
+    file: case_quarantine/Resourcesat-1_Handbook.pdf
+    title: Resourcesat-1 Data User's Handbook
+    organization: National Remote Sensing Agency and ISRO
+    document_type: mission_handbook
+    publication_year: 2004
+    domains: [earth_observation, mission_case, payload, orbit, coverage, ground_segment, data_products]
+    use_policy: evaluation_only
+    production_allowed: false
+    case_copy_risk: true
+    authority: official
+    applicability: evaluation and benchmark only; do not use mission architecture or numerical parameters for design generation
+
+  - id: sentinel_3_user_handbook_case_2017
+    file: case_quarantine/Sentinel-3_User_Handbook-iss1_v1_20170113.pdf
+    title: Sentinel-3 User Handbook
+    organization: European Space Agency
+    document_type: mission_handbook
+    publication_year: 2017
+    revision: Issue 1.1 Revision 1
+    domains: [earth_observation, mission_case, instruments, orbit, coverage, ground_segment, data_products]
+    use_policy: evaluation_only
+    production_allowed: false
+    case_copy_risk: true
+    authority: official
+    applicability: evaluation and benchmark only; do not use Sentinel-3 architecture or numerical parameters for design generation
+
+  - id: nasa_orbital_flight_handbook_volume_1_part_1
+    file: production_raw/19630011221.pdf
+    title: Orbital Flight Handbook Volume 1 Part 1 - Basic Techniques and Data
+    organization: NASA
+    document_type: handbook
+    publication_year: 1963
+    domains: [astrodynamics, orbit_propagation, trajectory, mission_analysis]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: fundamental orbital mechanics methods; verify constants and models against current sources
+
+  - id: fundamentals_of_astrodynamics_wakker_2015
+    file: production_raw/Fundamentals_of_Astrodynamics_250115.pdf
+    title: Fundamentals of Astrodynamics
+    organization: Delft University of Technology
+    document_type: textbook
+    publication_year: 2015
+    domains: [astrodynamics, celestial_mechanics, orbit_propagation, perturbations]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: analytical astrodynamics and orbit propagation methods
+
+  - id: ecss_propulsion_general_requirements_2008
+    file: production_raw/ECSS-E-ST-35C15November2008.pdf
+    title: ECSS-E-ST-35C Propulsion General Requirements
+    organization: ECSS
+    document_type: standard
+    publication_year: 2008
+    revision: C
+    domains: [propulsion, requirements, interfaces, verification, safety]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: space propulsion engineering requirements; confirm current revision before formal compliance
+
+  - id: nasa_lithium_ion_battery_space_guidelines_2009
+    file: production_raw/20090023862.pdf
+    title: Guidelines on Lithium-ion Battery Use in Space Applications
+    organization: NASA
+    document_type: technical_memorandum
+    publication_year: 2009
+    domains: [power, battery, lithium_ion, safety, verification, operations]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: spacecraft lithium-ion battery selection, operation and verification guidance
+
+  - id: ccsds_orbit_data_messages_502_0_b_3
+    file: production_raw/502x0b3e2.pdf
+    title: CCSDS 502.0-B-3 Orbit Data Messages
+    organization: CCSDS
+    document_type: recommended_standard
+    publication_year: 2023
+    revision: Issue 3
+    domains: [orbit, navigation, data_exchange, interoperability]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: orbit determination and propagation data exchange formats
+
+  - id: ccsds_image_data_compression_120_1_g_3
+    file: production_raw/120x1g3.pdf
+    title: CCSDS 120.1-G-3 Image Data Compression
+    organization: CCSDS
+    document_type: informational_report
+    publication_year: 2021
+    revision: Issue 3
+    domains: [payload_data, image_compression, onboard_processing, storage, downlink]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: concept and preliminary image compression architecture and performance reasoning
+
+  - id: ccsds_spectral_preprocessing_120_3_g_1
+    file: production_raw/120x3g1.pdf
+    title: CCSDS 120.3-G-1 Spectral Pre-Processing Transform for Multispectral and Hyperspectral Image Compression
+    organization: CCSDS
+    document_type: informational_report
+    publication_year: 2019
+    revision: Issue 1
+    domains: [payload_data, multispectral, hyperspectral, preprocessing, image_compression]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: multispectral and hyperspectral payload preprocessing and compression methods
+
+  - id: ccsds_space_packet_protocol_133_0_b_2
+    file: production_raw/133x0b2e2.pdf
+    title: CCSDS 133.0-B-2 Space Packet Protocol
+    organization: CCSDS
+    document_type: recommended_standard
+    publication_year: 2020
+    revision: Issue 2 with corrigenda
+    domains: [cdh, telemetry, packetization, data_handling, interoperability]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: onboard and space-link packet data structures and service requirements
+
+  - id: ccsds_lossless_data_compression_120_0_g_4
+    file: production_raw/120x0g4.pdf
+    title: CCSDS 120.0-G-4 Lossless Data Compression
+    organization: CCSDS
+    document_type: informational_report
+    publication_year: 2021
+    revision: Issue 4
+    domains: [payload_data, lossless_compression, onboard_processing, storage, downlink]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: lossless payload and housekeeping data compression methods
+
+  - id: nasa_power_subsystem_handbook_1995
+    file: raw/19950018008.pdf
+    title: Small Spacecraft Electrical Power Systems
+    organization: NASA
+    document_type: handbook
+    publication_year: 1995
+    domains: [power, thermal, verification]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: spacecraft concept and preliminary design
+
+  - id: spacecraft_systems_engineering_9781441976710
+    file: raw/978-1-4419-7671-0.pdf
+    title: Spacecraft Systems Engineering reference
+    organization: reference publisher
+    document_type: handbook
+    domains: [systems_engineering, spacecraft_design]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: spacecraft system design methods
+
+  - id: llm_spacecraft_architecture_assessment
+    file: raw/Assessment of large language models for use in generative design of model based spacecraft system architectures.pdf
+    title: Assessment of large language models for generative spacecraft architecture design
+    organization: academic source
+    document_type: paper
+    domains: [ai_design, mbse, evaluation]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: AI-assisted architecture methodology
+
+  - id: cubesat_design_specification_rev_14_1
+    file: raw/CDS+REV14_1+2022-02-09.pdf
+    title: CubeSat Design Specification Rev. 14.1
+    organization: Cal Poly CubeSat Laboratory
+    document_type: standard
+    publication_year: 2022
+    revision: "14.1"
+    domains: [mechanical, deployment, electrical_safety, verification]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: CubeSat dispenser compatibility
+
+  - id: handbook_of_space_technology_2009
+    file: raw/Handbook of Space Technology - 2009 - Ley.pdf
+    title: Handbook of Space Technology
+    organization: reference publisher
+    document_type: handbook
+    publication_year: 2009
+    domains: [spacecraft_design, environment, subsystems]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: spacecraft concept and preliminary design
+
+  - id: mathematical_programming_satellite_power_design
+    file: raw/Mathematical Programming Approach for the Design of Satellite Pow.pdf
+    title: Mathematical Programming Approach for Satellite Power Design
+    organization: academic source
+    document_type: method_paper
+    domains: [power, optimization]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: power subsystem optimization methods
+
+  - id: nasa_cubesat_101
+    file: raw/nasa_csli_cubesat_101_508.pdf
+    title: CubeSat 101
+    organization: NASA
+    document_type: guide
+    domains: [cubesat, project_management, verification]
+    use_policy: constraint_evidence
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: CubeSat development guidance
+
+  - id: space_antenna_handbook_chapter_2
+    file: raw/Space_Antenna_Handbook_----_(Chapter_2_Space_Antenna_Modeling).pdf
+    title: Space Antenna Handbook Chapter 2
+    organization: reference publisher
+    document_type: handbook
+    domains: [telecom, antenna_modeling]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: space antenna modeling
+
+  - id: space_antenna_handbook_chapter_5
+    file: raw/Space_Antenna_Handbook_----_(Chapter_5_Mechanical_and_Thermal_Design_of_Space_Antennas).pdf
+    title: Space Antenna Handbook Chapter 5
+    organization: reference publisher
+    document_type: handbook
+    domains: [telecom, mechanical, thermal]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: mechanical and thermal design of space antennas
+
+  - id: onboard_computers_software_operations_2012
+    file: production_raw/978-3-642-25170-2.pdf
+    title: Onboard Computers, Onboard Software and Satellite Operations
+    organization: Springer
+    document_type: handbook
+    publication_year: 2012
+    domains: [cdh, software, operations, fdir, systems_engineering]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: spacecraft onboard computing, software architecture and operational concepts
+
+  - id: cubesat_adcs_handbook_chapter_2021
+    file: production_raw/3-s2.0-B978012817884300014X-main.pdf
+    title: Attitude Determination and Control Systems
+    organization: CubeSat Handbook chapter, Elsevier
+    document_type: handbook
+    publication_year: 2021
+    domains: [adcs, sensors, actuators, attitude_determination, attitude_control]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: CubeSat feasibility and preliminary ADCS design
+
+  - id: nasa_systems_engineering_handbook_rev2
+    file: production_raw/nasa_systems_engineering_handbook_0.pdf
+    title: NASA Systems Engineering Handbook
+    organization: NASA
+    document_type: handbook
+    publication_year: 2016
+    revision: Rev 2
+    domains: [systems_engineering, requirements, verification, technical_management]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: lifecycle systems engineering and technical processes
+
+  - id: cubesat_radio_power_budgets_2017
+    file: production_raw/Power_Budgets_for_CubeSat_Radios_to_Support_Ground_Communications_and_Inter-Satellite_Links.pdf
+    title: Power Budgets for CubeSat Radios to Support Ground Communications and Inter-Satellite Links
+    organization: IEEE Access
+    document_type: method_paper
+    publication_year: 2017
+    domains: [telecom, link_budget, ground_communications, intersatellite_links, power]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: CubeSat radio link and communication power budget methods
+
+  - id: flp_microsatellite_operations_manual_case
+    file: case_quarantine/full_design_reports/978-3-319-23503-5.pdf
+    title: The FLP Microsatellite Platform Flight Operations Manual
+    organization: Springer and University of Stuttgart
+    document_type: design_report
+    publication_year: 2016
+    domains: [full_system_design, operations, modes, platform_architecture]
+    use_policy: evaluation_only
+    production_allowed: false
+    case_copy_risk: true
+    authority: case_reference
+    applicability: evaluation only; do not use for design generation
+
+  - id: chinese_cubesat_complete_design_case_2023
+    file: case_quarantine/【20230717】立方星总体设计方案v6.1汇总版(1).docm
+    title: 立方星总体设计方案 v6.1 汇总版
+    organization: unknown project team
+    document_type: design_report
+    publication_year: 2023
+    language: zh
+    domains: [full_system_design, subsystem_architecture, equipment_selection]
+    use_policy: evaluation_only
+    production_allowed: false
+    case_copy_risk: true
+    authority: case_reference
+    applicability: evaluation only; do not use for design generation
+
+  - id: future_satellite_open_modular_architectures_overview
+    file: production_raw/72147.pdf
+    title: Future Satellite System Architectures and Practical Design Issues - An Overview
+    organization: Satellite Systems reference chapter
+    document_type: handbook_chapter
+    publication_year: 2021
+    domains: [spacecraft_architecture, modularity, open_interfaces, payload_bus_interfaces, systems_engineering]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: handbook
+    applicability: modular open spacecraft bus and payload interface architecture methods
+
+  - id: robotic_space_multifunctional_interface_review_2017
+    file: production_raw/9071_20170608_WenzelEtAll-technical-review-ASTRA2017.pdf
+    title: Mechanical, Thermal, Data and Power Transfer Types for Robotic Space Interfaces
+    organization: DFKI and University of Strathclyde
+    document_type: review_paper
+    publication_year: 2017
+    domains: [interfaces, modularity, mechanical, thermal, power, data, robotics]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic
+    applicability: multifunctional spacecraft interface trade studies and interface taxonomy
+
+  - id: unidentified_scanned_attachment_pending_review
+    file: production_raw/A793AE1E195CD85EE73BB5BC07DDA761_wplbn0085292572_attachment.pdf
+    title: Unidentified scanned attachment pending review
+    organization: unknown
+    document_type: reference
+    domains: [unclassified]
+    use_policy: review_required
+    production_allowed: false
+    case_copy_risk: false
+    authority: unknown
+    applicability: excluded until title, provenance, and technical scope are identified
+
+  - id: ecss_power_interface_standard_handbook_overview
+    file: production_raw/ecss-e-st-hb-20-20c-a-power-interface-standard-handbook-for-2hpb1bkilw.pdf
+    title: ECSS-E-ST and HB-20-20C Power Interface Standard and Handbook for Products Development
+    organization: ESA ESTEC and European spacecraft industry
+    document_type: method_paper
+    publication_year: 2017
+    domains: [power, electrical_interfaces, latching_current_limiters, protection, product_development]
+    use_policy: method_and_constraint_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official_industry
+    applicability: spacecraft regulated bus and protected load interface architecture
+
+  - id: spacewire_interconnect_qualification_2022
+    file: production_raw/Qualification_of_One_and_Two_Interconnects_in_a_Spacewire_Link.pdf
+    title: Qualification of One and Two Interconnects in a SpaceWire Link
+    organization: US Naval Research Laboratory
+    document_type: method_paper
+    publication_year: 2022
+    domains: [spacewire, harness, connectors, signal_integrity, thermal_testing, qualification]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: government_research
+    applicability: SpaceWire cable and connector qualification methods; test results are configuration-specific
+
+  - id: spacefibre_network_discovery_configuration_2022
+    file: production_raw/SpaceFibre_Network_Discovery_and_Configuration_Protocol_Development.pdf
+    title: SpaceFibre Network Discovery and Configuration Protocol Development
+    organization: University of Pisa, IngeniArs, and ESA ESTEC
+    document_type: method_paper
+    publication_year: 2022
+    domains: [spacefibre, spacewire, onboard_networks, network_discovery, configuration, cdh]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic_official
+    applicability: onboard high-speed network discovery, configuration, and management methods
+
+  - id: dsn_affiliated_ground_station_case_2025
+    file: production_raw/SpaceOps2025_0311.pdf
+    title: Considerations in Building a DSN-Affiliated Ground Station in Economical and Sustainable Ways
+    organization: JPL and Morehead State University
+    document_type: mission_case
+    publication_year: 2025
+    domains: [ground_segment, deep_space_network, operations, scheduling, telemetry, tracking, command]
+    use_policy: evaluation_only
+    production_allowed: false
+    case_copy_risk: true
+    authority: case_reference
+    applicability: evaluation of ground-segment operations only; do not copy station architecture or economics
+
+  - id: standardized_spacewire_spacevpx_solutions_2014
+    file: production_raw/Standardized_SpaceWire_solutions_for_next_generation_systems.pdf
+    title: Standardized SpaceWire Solutions for Next Generation Systems
+    organization: BAE Systems
+    document_type: method_paper
+    publication_year: 2014
+    domains: [spacewire, spacevpx, onboard_networks, fault_tolerance, modular_electronics, cdh]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: industry
+    applicability: interoperable and fault-tolerant spacecraft electronics architecture methods
+
+  - id: nasa_telecommunications_design_techniques_brief_1975
+    file: production_raw/telecommunications-systems-design-techniques-handbook-4zwpe381qv.pdf
+    title: Telecommunications Systems Design Techniques Handbook - NASA Tech Brief
+    organization: NASA and Jet Propulsion Laboratory
+    document_type: technical_brief
+    publication_year: 1975
+    domains: [telecom, deep_space_communications, telemetry, tracking, command, antenna]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: official
+    applicability: overview and source pointer for deep-space telecommunications design methods
+
+  - id: high_speed_spacewire_design_verification_2019
+    file: production_raw/一种高速SpaceWire系统设计与验证.pdf
+    title: Design and Verification of High-Speed SpaceWire System
+    organization: Beijing Institute of Control Engineering
+    document_type: method_paper
+    publication_year: 2019
+    language: zh
+    domains: [spacewire, onboard_networks, fpga, dma, routing, verification, cdh]
+    use_policy: method_reference
+    production_allowed: true
+    case_copy_risk: false
+    authority: academic_industry
+    applicability: high-speed onboard network architecture and verification methods; prototype values are not universal constraints

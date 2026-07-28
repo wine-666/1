@@ -1,0 +1,24 @@
+change_control:
+  policy_version: "1.1"
+  freeze_config_path: configs/release_freeze.yaml
+  baseline_path: doc/framework/convergence_release_v0.47.0/schema_freeze_baseline.json
+  approvals_directory: doc/framework/change_requests
+  audit_json_path: doc/framework/post_freeze_change_audit.json
+  audit_markdown_path: doc/framework/post_freeze_change_audit.md
+  required_approval_fields:
+    - change_id
+    - status
+    - interface_id
+    - path
+    - baseline_path
+    - current_path
+    - baseline_sha256
+    - proposed_sha256
+    - rationale
+    - affected_missions
+    - validation_evidence
+  required_validation_evidence:
+    - cross_family_matrix
+    - quick_regression
+    - encoding_gate
+    - release_checksums

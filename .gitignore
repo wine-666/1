@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.env
+tasks/generated/
+outputs/
+tasks/**/outputs/
+tasks/**/deliverables/
+tasks/**/docs/
+
+# Generated CAD / reports / local indexes.
+*.step
+*.pdf
+*.docx
+*.docm
+*.png
+*.zip
+doc/extracted/
+doc/chunks/
+doc/indexes/
+doc/raw/
+doc/production_raw/
+doc/case_quarantine/
+doc/staging/
+doc/archive/
+
+# Local editor and OS noise.
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

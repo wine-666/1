@@ -1,0 +1,68 @@
+schema_version: 1
+
+event_bus:
+  minimum_replan_interval_min: 5
+
+transport_plugins:
+  enabled: [memory, reliable_jsonl]
+  optional: [mqtt]
+  mqtt:
+    required_qos: 1
+    manual_acknowledgement_required: true
+    tls_recommended: true
+
+reliable_delivery:
+  maximum_attempts: 3
+  initial_backoff_seconds: 1.0
+  backoff_multiplier: 2.0
+  maximum_backoff_seconds: 30.0
+  dead_letter_path: outputs/state/dead_letters.jsonl
+  include_payload: false
+
+telemetry:
+  mappings:
+    battery_soc:
+      field: battery_soc_percent
+      state_path: runtime.battery_soc_percent
+      canonical_unit: percent
+      minimum: 0.0
+      maximum: 100.0
+      accepted_quality: [valid, estimated]
+    onboard_storage_used:
+      field: storage_gb
+      state_path: runtime.storage_gb
+      canonical_unit: GB
+      minimum: 0.0
+      accepted_quality: [valid, estimated]
+
+fdir:
+  rules:
+    - id: battery_soc_at_or_below_mission_minimum
+      priority: 100
+      measurement: battery_soc_percent
+      operator: le
+      threshold_path: operations.assumptions.minimum_battery_soc_percent
+      state: safe
+      severity: critical
+      actions:
+        disable_modes: [payload_imaging]
+    - id: storage_at_or_above_mission_capacity
+      priority: 80
+      measurement: storage_gb
+      operator: ge
+      threshold_path: operations.assumptions.storage_capacity_gb
+      state: degraded
+      severity: high
+      actions:
+        disable_modes: $data_generating_modes
+
+ccsds:
+  required_version: 0
+  maximum_packet_bytes: 65542
+  apids:
+    100:
+      message_type: telemetry
+      encoding: json_utf8
+    200:
+      message_type: operations_event
+      encoding: json_utf8

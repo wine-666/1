@@ -1,0 +1,190 @@
+agents:
+  capability_router:
+    role: Mission capability routing Agent
+    goal: Resolve mission family, central body, performance model, capabilities, and participating Agents without imposing a single reference architecture.
+    outputs: [mission_family, performance_model, environment_model, capabilities, active_agents]
+  resource_arbitration:
+    role: Capability resource arbitration Agent
+    goal: Detect simultaneous attitude conflicts, enumerate shared resource domains, and emit scheduling constraints before specialist design begins.
+    outputs: [resource_domains, scheduling_constraints, conflicts]
+  coordinator:
+    role: System engineering coordinator Agent
+    goal: Coordinate specialist Agents, aggregate results, and preserve traceability.
+    outputs: [design_state.json, latest_multi_agent_report.md]
+  knowledge:
+    role: Knowledge retrieval Agent
+    goal: Query local evidence first and use WebSearch only when current external evidence is required.
+    tools: [hybrid_retriever, web_search]
+    default_queries:
+      - spacecraft system engineering physical constraints and verification standards
+      - spacecraft subsystem interface mass power thermal structural design evidence
+  mission:
+    role: Mission requirements Agent
+    goal: Define mission objectives, boundaries, assumptions, and top-level constraints.
+    outputs: [mission_name, target_orbit, payload, mission_lifetime_days, key_constraints]
+  mission_design_contract:
+    role: Mission design contract Agent
+    goal: Separate hard requirements, soft objectives, assumptions, and open items before specialist design begins.
+    outputs: [hard_requirements, soft_objectives, assumptions, open_items, required_resource_domains, checks]
+  task_open_item_closure:
+    role: Task open-item closure audit Agent
+    goal: Close declared task open items only when explicit state or product-evidence contracts pass, while retaining unresolved work without silent deletion.
+    outputs: [closed_item_count, open_item_count, closure_ratio, closed_items, open_items, checks]
+  product_evidence:
+    role: Product evidence maturity Agent
+    goal: Separate search candidates, official product sources, verified interface data, and qualification evidence without treating web snippets as engineering facts.
+    outputs: [release_gate_status, candidate_coverage, items, open_items]
+  evidence_parameter_promotion:
+    role: Evidence parameter promotion Agent
+    goal: Prevent WebSearch or model-prior values from entering engineering state and approve only unit-consistent, traceable P0-P3 product interface parameters.
+    outputs: [release_gate_status, approved_patches, rejected_attributes, items]
+  product_interface_budget:
+    role: Product interface budget reconciliation Agent
+    goal: Apply approved product interfaces transactionally, raise only declared budget minima, and roll back the complete change set on local constraint failure.
+    outputs: [transaction_status, interface_patches, budget_patches, findings]
+  product_assembly_integration:
+    role: Quantity-aware product assembly integration Agent
+    goal: Convert verified unit product attributes into installed and active assembly totals using architecture-state quantities and compatibility checks.
+    outputs: [transaction_status, assemblies, aggregate_attributes, findings]
+  product_geometry_allocation:
+    role: Product geometry allocation Agent
+    goal: Convert verified product envelopes and installed quantities into traceable packing allocations, physical volume minima, platform resizing inputs, and CAD geometry gates.
+    outputs: [transaction_status, allocations, volume_minima_l, findings]
+  product_installed_interface:
+    role: Product installed-interface allocation Agent
+    goal: Convert evidence-approved mounting footprints, service keep-outs, and thermal contact areas into atomic installed-interface allocations and CAD gates.
+    outputs: [transaction_status, interfaces, findings]
+  cross_domain_routing:
+    role: Cross-domain routing closure Agent
+    goal: Close evidence-backed endpoint topology, electrical harness, propellant feed, support spacing, bend-radius, and thermal-contact resistance before CAD and thermal analysis.
+    outputs: [transaction_status, electrical_routes, data_routes, propellant_routes, thermal_contacts, findings]
+  electrical_interface_integrity:
+    role: Electrical connector and signal-integrity Agent
+    goal: Close endpoint net wire sizing, round-trip resistance and heating, temperature-dependent contacts, bonding impedance, derated ampacity, grounding, differential impedance, and shielding termination.
+    outputs: [transaction_status, power_interfaces, data_interfaces, connector_loss_w, wire_loss_w, electrical_distribution_loss_w, findings]
+  design_loop:
+    role: Autonomous design-loop Agent
+    goal: Generate candidates, evaluate constraints, and revise bounded variables until convergence.
+    outputs: [candidates, iterations, selected_candidate, convergence_reason]
+  negotiation:
+    role: Specialist negotiation coordinator Agent
+    goal: Manage shared revisions, findings, bounded proposals, and specialist recalculation.
+    outputs: [message_bus, rounds, accepted_patches, unresolved_findings]
+  physics:
+    role: Physics and conservation Agent
+    goal: Enforce mass, energy, data, thermal-domain, rocket-equation, orbit, and dynamics constraints with veto authority.
+    outputs: [checks, failed_checks, energy_conservation_residual_wh, data_conservation_residual_gb]
+  system_robustness:
+    role: Cross-domain robustness Agent
+    goal: Propagate bounded design uncertainty through coupled subsystem margins and veto non-robust designs.
+    outputs: [checks, failed_checks, governing_check_id, governing_robust_margin, evidence_gate_status]
+  robustness_recovery:
+    role: Robustness recovery coordinator Agent
+    goal: Convert inadequate robust margins into bounded physical design actions, rerun affected specialists, and verify closure without changing requirements or uncertainty assumptions.
+    outputs: [recovery_demands, candidates, selected_action, applied_patches, recalculated_state_keys, unresolved_demands]
+  convergence_assessment:
+    role: Workflow convergence and release-readiness Agent
+    goal: Separate core closed-loop completion, PDR-support freeze readiness, evidence gaps, and CDR or manufacturing blockers without inflating maturity claims.
+    outputs: [can_begin_convergence, pdr_support_status, cdr_readiness_status, core_closure_ratio, cdr_blockers, recommended_freeze_scope]
+  cross_domain_coupling:
+    role: Cross-domain engineering coupling Agent
+    goal: Synchronize telecom power and heat, propulsion wet mass, center of mass, and inertia before physical verification.
+    outputs: [telecom_power, propulsion_mass, geometry_dynamics, interfaces_updated]
+  observation_performance:
+    role: Payload performance and portfolio Agent
+    goal: Close each active payload model and aggregate namespaced payload mass, power, heat, data, telecom, and shared platform demands.
+    outputs: [performance_models, payload_results, checks, required_payload_mass_kg, required_payload_power_w, compressed_data_rate_mbps]
+  payload_interfaces:
+    role: Multi-payload interface closure Agent
+    goal: Verify payload mounting area and stiffness, electrical harness mass and loss, onboard data capacity, EMC margin, simultaneous-operation compatibility, and per-payload evidence.
+    outputs: [checks, evidence_by_payload, interface_mass_kg, interface_power_loss_w, scheduling_constraints]
+  payload_modes:
+    role: Payload operations matrix Agent
+    goal: Resolve each active payload into independently scheduled attitude, power, heat, and data modes and validate requested simultaneous operation.
+    outputs: [resolved_modes, checks, peak_payload_mode_power_w, model_mode_names]
+  platform_resizing:
+    role: Operational platform resizing Agent
+    goal: Resize solar array, battery, mass, volume, and bus geometry from the resolved mission timeline before CAD generation.
+    outputs: [sized_power, physical_sizing, verification_timeline, checks]
+  solar_array_architecture:
+    role: Solar-array architecture trade Agent
+    goal: Rank feasible deployment topologies while deterministic area, stowage, mechanism, and structural gates remain binding.
+    outputs: [selected_topology, candidates, model_selection, checks]
+  solar_array_deployment:
+    role: Solar-array deployment physics Agent
+    goal: Verify deployment sweep clearance, drive torque, latch shock, cable bend radius, branch synchronization, and deployed flexible mode using explicit PDR assumptions.
+    outputs: [maturity, required_drive_torque_nm, drive_torque_margin_nm, predicted_latch_torque_nm, sweep_clearance_mm, deployed_first_mode_hz, checks]
+  propulsion_architecture:
+    role: Propulsion architecture synthesis Agent
+    goal: Convert timed maneuver requirements into redundant discrete chemical, electric, and hybrid propulsion candidates before flowpath sizing.
+    outputs: [selected_architecture, candidates, minimum_operational_thrust_n, required_single_failure_thrust_n, checks]
+  propulsion_geometry:
+    role: Pressure-fed monopropellant geometry Agent
+    goal: Close mass flow, characteristic velocity, throat area, thrust coefficient, expansion ratio, feed pressure, catalyst-bed envelope, and thermal screening before CAD generation.
+    outputs: [mass_flow_kg_s, nozzle_throat_diameter_mm, nozzle_exit_diameter_mm, chamber_geometry, checks]
+  telecom_antenna:
+    role: Telecom antenna geometry Agent
+    goal: Derive high-gain antenna aperture, focal geometry, beamwidth, pointing allowance, mass, and stowed protrusion before CAD release.
+    outputs: [architecture, selected_diameter_mm, focal_length_mm, half_power_beamwidth_deg, estimated_mass_kg, checks]
+  ground_segment_evidence:
+    role: Ground-segment evidence contract Agent
+    goal: Require physically consistent gateway aperture or G/T, candidate sites, availability assumptions, rain modeling, maturity, and source traceability without promoting provisional PDR assumptions to CDR evidence.
+    outputs: [release_gate_status, cdr_release_status, physical_terminal_gain_dbi, candidate_site_ids, cdr_blockers, checks]
+  telecom_antenna_deployment:
+    role: Telecom antenna deployment physics Agent
+    goal: Verify reflector sweep, drive torque, hold-down and release loads, latch shock, cable routing, synchronization, flexible mode, and structural pointing stability.
+    outputs: [release_gate_status, required_drive_torque_nm, required_hold_down_moment_nm, deployed_first_mode_hz, line_of_sight_jitter_deg, checks]
+  engineering_simulation:
+    role: Engineering simulation Agent
+    goal: Cross-check orbital conservation and enforce multi-axis modal, yield, ultimate, shear, local/global buckling, displacement, mesh-convergence, and analytical-FEM correlation gates before physical release.
+    outputs: [backend_registry, orbit_numerical, structure_screening, structure_joint_screening, structure_fem]
+  mass:
+    role: Mass budget Agent
+    goal: Aggregate subsystem mass and calculate system margin.
+    tool: calculate_mass_budget
+  operations:
+    role: Operations timeline Agent
+    goal: Close modes, energy, data storage, and downlink resources in time domain.
+    tool: mission_timeline_simulator
+  long_horizon:
+    role: Long-horizon planning Agent
+    goal: Schedule multi-orbit opportunities while closing energy, storage, and downlink resources.
+    tool: long_horizon_planner
+  power:
+    role: Electrical power Agent
+    goal: Calculate load, generation margin, eclipse energy, and battery margin.
+    tool: calculate_power_budget
+  telecom:
+    role: Telecom link Agent
+    goal: Derive and verify rate-driven C/N0, Eb/N0, receiver G/T, propagation loss, pointing loss, maximum supported rate, and required link margin.
+    tool: calculate_link_budget
+  orbit_propulsion:
+    role: Orbit and propulsion Agent
+    goal: Evaluate delta-v capability and mission reachability risk.
+    tool: estimate_delta_v
+  thermal:
+    role: Thermal control Agent
+    goal: Integrate a multi-node transient model and synchronize thermostatic heater load with the electrical timeline.
+    tool: multi_node_transient_thermal
+  attitude_payload_dynamics:
+    role: Attitude and payload dynamics Agent
+    goal: Close mode-transition slew dynamics, wheel capacity, settling time, stable imaging duration, and dynamic jitter.
+    tool: rigid_body_attitude_payload_timeline
+  attitude_solar_power:
+    role: Attitude-coupled solar power Agent
+    goal: Convert orbit illumination, body pointing, array tracking, and transition motion into a time-resolved generation profile.
+    tool: attitude_solar_incidence_timeline
+  adcs:
+    role: Attitude determination and control Agent
+    goal: Evaluate payload pointing, antenna pointing, and slew-rate margins.
+    tool: evaluate_adcs_pointing
+  structure_cad:
+    role: Structure and CAD Agent
+    goal: Generate a STEP envelope model with bus, payload, antennas, arrays, and hinges.
+    tool: generate_3d_layout_model
+  verification:
+    role: Cross-domain verification Agent
+    goal: Detect inconsistencies across mass, power, telecom, propulsion, thermal, ADCS, and structure.
+  document:
+    role: User report Agent
+    goal: Render structured design state into a user-facing Markdown report.

@@ -1,0 +1,49 @@
+# Model and external interface overview.
+# Runtime settings come from .env; this file supports review and model migration.
+
+chat_model:
+  provider: openai_compatible
+  client: langchain_openai.ChatOpenAI
+  api_key_env_priority:
+    - MONI_API_KEY
+    - OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  default_base_url: https://ws-akif11h92szegba8.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+  model_env: OPENAI_MODEL
+  default_model: deepseek-v4-pro
+  used_by:
+    - main.py
+    - proposal_engine.py
+
+embedding_model:
+  provider: openai_compatible
+  client: openai.OpenAI
+  api_key_env_priority:
+    - MONI_API_KEY
+    - OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  default_base_url: https://ws-akif11h92szegba8.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+  model_env: OPENAI_EMBEDDING_MODEL
+  default_model: text-embedding-v4
+  used_by:
+    - rag/embed_index.py
+    - rag/vector_query.py
+
+web_search:
+  provider: aliyun_bailian_websearch_mcp
+  protocol: streamable_http_mcp
+  api_key_env_priority:
+    - DASHSCOPE_API_KEY
+    - MONI_API_KEY
+    - SEARCH_API_KEY
+  provider_env: SEARCH_PROVIDER
+  default_provider: dashscope_websearch
+  endpoint_env: SEARCH_ENDPOINT
+  default_endpoint: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/mcp
+  mcp_tool_name: bailian_web_search
+  mcp_arguments:
+    query: string
+    count: integer
+  used_by:
+    - rag/web_search.py
+    - rag/hybrid_retriever.py

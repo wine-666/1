@@ -1,0 +1,50 @@
+{
+  "maturity": "web_evidence_screened_concept_selection",
+  "policy": "Web results are P4 context. They support architecture sizing but do not constitute procurement or qualification approval.",
+  "selected_evidence": [
+    {
+      "domain": "platform_scale",
+      "candidate": "HiSea-1 mass-class reference",
+      "value": "185 kg Earth-observation spacecraft",
+      "url": "https://en.xmu.edu.cn/info/1086/20212.htm",
+      "use": "mass-class context only; SAR design is not copied"
+    },
+    {
+      "domain": "reaction_wheel",
+      "candidate": "LeoStar-class reaction wheel",
+      "value": "0.14 N m torque; 5.4 N m s momentum",
+      "url": "http://digitalcommons.usu.edu/smallsat/1998/all1998/4",
+      "use": "ADCS capacity sizing reference"
+    },
+    {
+      "domain": "star_tracker",
+      "candidate": "Advanced Stellar Compass class",
+      "value": "0.9 kg; 5.5 W; <1.4 arcsec relative error",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0094576597000519",
+      "use": "dual-head tracker architecture reference"
+    },
+    {
+      "domain": "solar_array",
+      "candidate": "Airbus Sparkwing/constellation array class",
+      "value": "up to 200 W/m2; constellation arrays up to 7 kW",
+      "url": "https://www.airbus.com/en/products-services/space/equipment/power/solar-array-products",
+      "use": "array area sizing reference"
+    },
+    {
+      "domain": "primary_structure",
+      "candidate": "7075-T6 plus CFRP/aluminum honeycomb bus",
+      "value": "7075 E=71.7 GPa, density=2810 kg/m3",
+      "url": "https://www.hexcel.com/Products/Honeycomb/HexWeb-Honeycomb",
+      "use": "mixed-material equivalent; panel layup remains open"
+    }
+  ],
+  "open_candidates": [
+    "High-resolution optical payload product and optical bench layup",
+    "GR740-class integrated onboard computer assembly",
+    "5 N-class green monopropellant propulsion product",
+    "Qualified battery module and deployment mechanism"
+  ],
+  "fixture_classification": "synthetic_fixture",
+  "engineering_use": "evaluation_only",
+  "knowledge_indexing_allowed": false
+}

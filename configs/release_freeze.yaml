@@ -1,0 +1,83 @@
+release:
+  freeze_contract_version: "1.1"
+  workflow_version: "0.47.0"
+  capability_promotion_policy_version: "1.1"
+  required_python: "3.11"
+  release_matrix: doc/framework/cross_family_release_matrix.json
+  required_missions:
+    - large_earth_observation
+    - lunar_12u_observation
+    - leo_communications
+  frozen_interfaces:
+    - id: workflow_contract
+      path: configs/workflow.yaml
+    - id: agent_contract
+      path: configs/agents.yaml
+    - id: subsystem_interface_contract
+      path: configs/interfaces.yaml
+    - id: physical_constraint_contract
+      path: configs/constraints.yaml
+    - id: verification_rule_contract
+      path: configs/verification_rules.yaml
+    - id: mission_family_contract
+      path: configs/mission_families.yaml
+    - id: capability_promotion_contract
+      path: configs/capability_promotion.yaml
+    - id: simulation_backend_contract
+      path: configs/simulation.yaml
+    - id: material_property_contract
+      path: configs/materials.yaml
+    - id: mission_profile_interface
+      path: spacecraft_design/missions/mission_profiles.py
+      legacy_paths: [mission_profiles.py]
+    - id: mission_routing_interface
+      path: spacecraft_design/missions/mission_routing.py
+      legacy_paths: [mission_routing.py]
+    - id: multi_agent_workflow_interface
+      path: spacecraft_design/agents/multi_agent.py
+      legacy_paths: [multi_agent.py]
+    - id: requirements_compiler_interface
+      path: spacecraft_design/workflow/requirements_engine.py
+      legacy_paths: [requirements_engine.py]
+    - id: physics_gate_interface
+      path: spacecraft_design/gates/physics_constraints.py
+      legacy_paths: [physics_constraints.py]
+    - id: engineering_simulation_interface
+      path: spacecraft_design/engineering/engineering_simulation.py
+      legacy_paths: [engineering_simulation.py]
+    - id: spacecraft_cad_interface
+      path: spacecraft_design/engineering/spacecraft_cad.py
+      legacy_paths: [spacecraft_cad.py]
+    - id: cross_family_release_command
+      path: scripts/release/run_cross_family_release_matrix.py
+      legacy_paths: [scripts/run_cross_family_release_matrix.py]
+    - id: convergence_release_command
+      path: scripts/release/generate_convergence_release.py
+      legacy_paths: [scripts/generate_convergence_release.py]
+    - id: post_freeze_audit_command
+      path: scripts/release/audit_post_freeze_changes.py
+      legacy_paths: [scripts/audit_post_freeze_changes.py]
+    - id: task_closure_plan_command
+      path: scripts/release/generate_task_capability_closure_plan.py
+      legacy_paths: [scripts/generate_task_capability_closure_plan.py]
+    - id: project_acceptance_command
+      path: scripts/validation/run_project_final_acceptance.py
+      legacy_paths: [scripts/run_project_final_acceptance.py]
+    - id: regression_runner_command
+      path: scripts/validation/run_tests.py
+      legacy_paths: [scripts/run_tests.py]
+  required_state_keys:
+    - capability_route
+    - mission_design_contract
+    - design_loop
+    - negotiation
+    - cross_domain_coupling
+    - platform_resizing
+    - solar_array_architecture
+    - propulsion_architecture
+    - structure
+    - engineering_simulation
+    - physics
+    - system_robustness
+    - verification
+    - convergence_assessment

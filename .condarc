@@ -1,0 +1,6 @@
+channels:
+  - conda-forge
+show_channel_urls: true
+repodata_fns:
+  - repodata.json
+repodata_use_zst: false

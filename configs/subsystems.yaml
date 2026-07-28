@@ -1,0 +1,54 @@
+subsystems:
+  payload:
+    name: Payload
+    owner_agent: mission
+    mass_budget_key: payload
+    power_budget_key: payload_power_w
+    description: Imaging payload and optical-mechanical envelope.
+    main_interfaces: [payload_to_orbit_geometry, payload_to_adcs_image_quality, payload_to_cdh_data, payload_to_power_electrical, payload_to_structure_mounting]
+  structure:
+    name: Structure and mechanisms
+    owner_agent: structure_cad
+    mass_budget_key: structure
+    description: Primary structure, rails, internal mounting, hinges, and deployed envelopes.
+    main_interfaces: [payload_to_structure_mounting, propulsion_to_structure_mounting, solar_array_to_structure_deployable]
+  power:
+    name: Electrical power system
+    owner_agent: power
+    mass_budget_key: power
+    description: Solar arrays, power control, batteries, and distribution.
+    main_interfaces: [solar_array_to_power_generation, payload_to_power_electrical, telecom_to_power_electrical, adcs_to_power_electrical]
+  adcs:
+    name: Attitude determination and control
+    owner_agent: adcs
+    mass_budget_key: adcs
+    power_budget_key: adcs_power_w
+    description: Sensors, estimation, reaction wheels, and momentum-management interfaces.
+    main_interfaces: [payload_to_adcs_image_quality, adcs_to_payload_pointing, adcs_to_telecom_pointing, adcs_to_power_electrical]
+  telecom:
+    name: Telemetry command and downlink
+    owner_agent: telecom
+    mass_budget_key: telecom
+    power_budget_key: telecom_power_w
+    description: Radios, antennas, RF chain, and ground interfaces.
+    main_interfaces: [telecom_to_cdh_data, telecom_to_power_electrical, adcs_to_telecom_pointing]
+  propulsion:
+    name: Orbit and propulsion
+    owner_agent: orbit_propulsion
+    mass_budget_key: propulsion
+    description: Propellant, tank, and thruster envelope for correction and disposal.
+    main_interfaces: [propulsion_to_structure_mounting, propulsion_to_adcs_disturbance]
+  cdh:
+    name: Command and data handling
+    owner_agent: cdh
+    mass_budget_key: cdh
+    power_budget_key: bus_power_w
+    description: Flight computer, mission processing, storage, timing, command, and telemetry.
+    main_interfaces: [payload_to_cdh_data, telecom_to_cdh_data]
+  thermal:
+    name: Thermal control
+    owner_agent: thermal
+    mass_budget_key: thermal
+    power_budget_key: thermal_power_w
+    description: Coatings, insulation, heaters, and thermal-balance design.
+    main_interfaces: [thermal_to_all_environment]

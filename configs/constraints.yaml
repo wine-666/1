@@ -1,0 +1,107 @@
+constraints:
+  system:
+    mass_policy: explicit_user_limit_only
+    default_objective: minimize_wet_mass_after_physical_closure
+    design_growth_margin_percent: 20
+    mission_lifetime_days_min: 180
+  power:
+    minimum_generation_margin_w: 0.0
+    minimum_battery_margin_wh: 0.0
+    require_payload_telecom_time_sharing: true
+  telecom:
+    minimum_link_margin_db: 3.0
+    default_lunar_distance_km: 384400.0
+  propulsion:
+    mvp_assumption: Upper stage performs primary injection; spacecraft propulsion supports correction, maintenance, and disposal reserve.
+    warn_if_claim_independent_lunar_capture: true
+  thermal:
+    min_operating_temp_c: -20.0
+    max_operating_temp_c: 50.0
+    require_cold_case_heater_margin: true
+  adcs:
+    require_payload_pointing_margin: true
+    require_antenna_pointing_margin: true
+    require_slew_rate_margin: true
+  robustness:
+    enabled: true
+    maturity: pdr_deterministic_robustness_screening
+    evidence_class: engineering_uncertainty_assumptions_pending_supplier_and_test_data
+    source_ids: []
+    uncertainty:
+      mass_growth_fraction: 0.10
+      average_load_growth_fraction: 0.10
+      solar_generation_loss_fraction: 0.10
+      battery_capacity_loss_fraction: 0.20
+      eclipse_energy_growth_fraction: 0.15
+      telecom_link_degradation_db: 1.0
+      available_delta_v_loss_fraction: 0.05
+      required_delta_v_growth_fraction: 0.05
+      thermal_model_error_c: 3.0
+      pointing_error_growth_fraction: 0.25
+      slew_capability_loss_fraction: 0.10
+      slew_requirement_growth_fraction: 0.10
+      battery_soc_margin_loss_percent: 5.0
+      storage_capacity_loss_fraction: 0.10
+      generated_data_growth_fraction: 0.15
+    recovery:
+      enabled: true
+      maturity: pdr_bounded_automatic_recovery
+      evidence_class: engineering_recovery_policy_pending_supplier_and_test_validation
+      target_robust_margin:
+        telecom_link_margin: 1.0
+      allowed_automatic_actions: [antenna_aperture_reserve, solar_array_power_reserve, battery_capacity_reserve]
+      action_preference: [antenna_aperture_reserve, solar_array_power_reserve, battery_capacity_reserve, transmit_power_growth]
+      maximum_transmit_power_growth_fraction: 0.50
+      maximum_solar_array_power_growth_fraction: 0.50
+      maximum_battery_capacity_growth_fraction: 0.50
+  convergence:
+    target_scope: software_workflow_and_pdr_support
+    required_state_keys:
+      - mission_design_contract
+      - design_loop
+      - negotiation
+      - physics
+      - system_robustness
+      - robustness_recovery
+      - solar_array_deployment
+      - ground_segment_evidence
+      - telecom_antenna_deployment
+      - task_open_item_closure
+      - engineering_simulation
+      - structure
+      - verification
+    pdr_allowed_evidence_gate_status: [pass, pass_with_gaps, not_applicable]
+    cdr_required_evidence_gate_status: [pass, not_applicable]
+    cdr_structure_maturity:
+      - cdr_detailed_design
+      - manufacturing_release
+      - qualification_correlated
+  cad:
+    required_step_components:
+      - outer_shell
+      - battery_pack
+      - avionics_stack
+      - propulsion_tank
+      - propulsion_control_module
+      - x_band_patch_antenna
+      - s_band_patch_antenna
+      - left_deployed_solar_panel
+      - right_deployed_solar_panel
+      - left_solar_array_hinge
+      - right_solar_array_hinge
+      - primary_rail_neg_x_neg_y
+      - primary_rail_neg_x_pos_y
+      - primary_rail_pos_x_neg_y
+      - primary_rail_pos_x_pos_y
+      - internal_deck_1
+      - internal_deck_2
+      - internal_deck_3
+      - reaction_wheel_cluster
+      - main_thruster_nozzle
+      - star_tracker
+      - harness_service_tray
+      - left_solar_cell_blanket
+      - right_solar_cell_blanket
+      - left_solar_array_drive
+      - right_solar_array_drive
+    solar_array_status: STEP includes panel substrate, cell blanket, hinge, and drive envelopes with deployed symmetry and bus-clearance checks.

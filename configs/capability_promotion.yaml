@@ -1,0 +1,164 @@
+promotion_policy:
+  version: "1.1"
+  minimum_reference_missions: 2
+  forbidden_task_literals:
+    - large_earth_observation_stage_test
+    - lunar_12u_stage_test
+    - leo_communications_demo
+
+capabilities:
+  propulsion_architecture:
+    module: spacecraft_design/engineering/propulsion_architecture.py
+    agent: propulsion_architecture
+    parameterized_inputs:
+      - budgets.propulsion.specific_impulse_s
+      - budgets.propulsion.scheduled_event_delta_v_m_s
+      - budgets.propulsion.maneuver_window_s
+      - budgets.propulsion.thrust_design_factor
+      - budgets.propulsion.electric_propulsion_power_w
+    physical_gates:
+      - nominal_event_window
+      - single_thruster_failure_event_window
+      - final_mass_single_thruster_failure_burn_window
+    non_applicable_behavior: Returns not_applicable when timed maneuver inputs are absent.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  solar_array_architecture:
+    module: spacecraft_design/engineering/solar_array_architecture.py
+    agent: solar_array_architecture
+    parameterized_inputs:
+      - physical_sizing.solar_array.required_active_area_m2
+      - physical_sizing.bus_dimensions_mm
+      - platform.physical_assumptions.solar_array_topology
+    physical_gates:
+      - active_area_closure
+      - stowed_segment_length_fit
+      - positive_panel_dimensions
+    non_applicable_behavior: Returns a not-applicable geometry fallback when active area is not sized.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  telecom_antenna:
+    module: spacecraft_design/engineering/telecom_antenna.py
+    agent: telecom_antenna
+    parameterized_inputs:
+      - budgets.telecom.frequency_ghz
+      - budgets.telecom.antenna_architecture
+      - budgets.telecom.antenna_aperture_efficiency
+      - budgets.telecom.maximum_antenna_pointing_error_deg
+      - budgets.telecom.antenna_deployment_mode
+    physical_gates:
+      - antenna_gain
+      - antenna_pointing_beamwidth
+      - antenna_mass_allocation
+      - antenna_stowed_protrusion
+    non_applicable_behavior: Returns not_applicable when no physical high-gain antenna architecture is declared.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  ground_segment_evidence:
+    module: spacecraft_design/engineering/telecom_antenna_deployment.py
+    agent: ground_segment_evidence
+    parameterized_inputs:
+      - budgets.telecom.ground_station_architecture
+      - budgets.telecom.ground_station_count
+      - budgets.telecom.ground_terminal_aperture_m
+      - budgets.telecom.ground_link_availability_target
+      - budgets.telecom.ground_segment_evidence_maturity
+    physical_gates:
+      - ground_station_count
+      - candidate_site_coverage
+      - ground_link_availability_target
+      - terminal_aperture_gain_consistency
+    non_applicable_behavior: Returns not_applicable when no physical ground-link antenna contract is declared.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  telecom_antenna_deployment:
+    module: spacecraft_design/engineering/telecom_antenna_deployment.py
+    agent: telecom_antenna_deployment
+    parameterized_inputs:
+      - telecom_antenna.selected_diameter_mm
+      - telecom_antenna.estimated_mass_kg
+      - budgets.telecom.antenna_deployment_verification
+      - structure.telecom_antenna_geometry.cad_checks
+    physical_gates:
+      - reflector_sweep_clearance
+      - drive_torque_margin
+      - hold_down_release_load
+      - latch_shock_torque
+      - deployed_reflector_first_mode
+      - antenna_line_of_sight_jitter
+    non_applicable_behavior: Returns not_applicable when the selected antenna is fixed or absent.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  engineering_simulation:
+    module: spacecraft_design/engineering/engineering_simulation.py
+    agent: engineering_simulation
+    parameterized_inputs:
+      - simulation_overrides
+      - platform.materials
+      - platform.structural_joint_model
+      - budgets.mass.subsystems_kg
+    physical_gates:
+      - orbit_numerical_conservation
+      - structure_strength
+      - structure_buckling
+      - structure_modal_correlation
+      - mesh_convergence
+    non_applicable_behavior: Uses configured analytical backends when an external structural or orbit backend is unavailable.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml
+
+  system_robustness:
+    module: spacecraft_design/gates/physics_constraints.py
+    agent: system_robustness
+    parameterized_inputs:
+      - system_robustness.uncertainty
+      - constraints.robustness
+      - subsystem_nominal_margins
+    physical_gates:
+      - deterministic_worst_case_envelope
+      - immutable_requirement_limits
+      - evidence_maturity_gate
+      - governing_robust_margin
+    non_applicable_behavior: Individual domain checks return not_applicable when their governing requirement is absent.
+    reference_missions:
+      - mission_family: earth_observation
+        profile: tasks/large_earth_observation_stage_test/inputs/large_earth_observation_stage_profile.yaml
+      - mission_family: leo_communications
+        profile: tasks/leo_communications_demo/inputs/mission_profile.yaml
+      - mission_family: planetary_observation
+        profile: tasks/lunar_12u_stage_test/inputs/lunar_12u_stage_profile.yaml

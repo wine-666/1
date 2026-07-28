@@ -1,0 +1,117 @@
+{
+  "freeze_contract_version": "1.0",
+  "workflow_version": "0.46.0",
+  "initialized_at": "2026-07-28T06:45:29.408954+00:00",
+  "frozen_interface_files": [
+    {
+      "path": "configs/workflow.yaml",
+      "sha256": "2d38b93e54a3113e4824dff98503b5436a1995ca59d5f71542123273c11267eb",
+      "size_bytes": 13521
+    },
+    {
+      "path": "configs/agents.yaml",
+      "sha256": "7be77350215090398e55bbb6fc8f67d43c214bca34f89521444ed15e1105986e",
+      "size_bytes": 13388
+    },
+    {
+      "path": "configs/interfaces.yaml",
+      "sha256": "040e75319a3067cdd0ff2b2de351709f7d0238def014281c4b097a3a85eede5b",
+      "size_bytes": 5070
+    },
+    {
+      "path": "configs/constraints.yaml",
+      "sha256": "a67d0ac9696ea1893bccc63e596480a13907589fc224e08f29823a00a71911b6",
+      "size_bytes": 3943
+    },
+    {
+      "path": "configs/verification_rules.yaml",
+      "sha256": "5ce16c3a0bf0e0ba36c36e01474cdeac1a55357d679078e921f77c7c4246d1e2",
+      "size_bytes": 16923
+    },
+    {
+      "path": "configs/mission_families.yaml",
+      "sha256": "1c7817dc8819ab33a443265ece050b4a20a41b6ff707c1d19d63baff274c5324",
+      "size_bytes": 4484
+    },
+    {
+      "path": "configs/capability_promotion.yaml",
+      "sha256": "4e3b5136294198b82ffaa3136224c4c96950b83a45f2312e86469cbe46c43cd7",
+      "size_bytes": 7226
+    },
+    {
+      "path": "configs/simulation.yaml",
+      "sha256": "dc23c0c2b701bb5f0ef643dc693aaf561147f32ef51c365c845c2b76d08abad5",
+      "size_bytes": 5703
+    },
+    {
+      "path": "configs/materials.yaml",
+      "sha256": "b5944d663b1cd8b8f19301dcdb416569c4f7ab491a507a2977ae4ea5e4738d0a",
+      "size_bytes": 2664
+    },
+    {
+      "path": "mission_profiles.py",
+      "sha256": "041e6fadd5380bb7920f6870ed0636c48f439e9ee62555bea2384970c6f5bdc7",
+      "size_bytes": 997
+    },
+    {
+      "path": "mission_routing.py",
+      "sha256": "13eac799b7f63249765f3422b176679e0e48a94e836b4945f2dba9f0e83f111b",
+      "size_bytes": 4874
+    },
+    {
+      "path": "multi_agent.py",
+      "sha256": "71bdccb390114e89c10075d1003dca72b762f11d36800fda6134a93a64f7b612",
+      "size_bytes": 89360
+    },
+    {
+      "path": "requirements_engine.py",
+      "sha256": "7fcc0cee59deb461dea5d8cd28760102b5796ada2de9cb85111a6aa824acaf29",
+      "size_bytes": 21436
+    },
+    {
+      "path": "physics_constraints.py",
+      "sha256": "e9f42ec655a345efa97af753ffee4ba0ab512e3c4db5ca4617c1884e536aaf5f",
+      "size_bytes": 44292
+    },
+    {
+      "path": "engineering_simulation.py",
+      "sha256": "c6a0781b70dee5d0a5a43f5f00d8710a6447339838e281d3c51182fc78ac3d28",
+      "size_bytes": 105474
+    },
+    {
+      "path": "spacecraft_cad.py",
+      "sha256": "ac7a8a78214b570c696f5b3bb1c6e1def245b9479b0e1511171decae78acb971",
+      "size_bytes": 105807
+    },
+    {
+      "path": "scripts/run_cross_family_release_matrix.py",
+      "sha256": "a1e1a8c71f0b89dfc1169606d0eb43bbc94e48dc94a22602687b12e6a5ee3c62",
+      "size_bytes": 14016
+    },
+    {
+      "path": "scripts/generate_convergence_release.py",
+      "sha256": "ad5d9ef5111b5168f711d8ff2b9b585fb8fbd5dca253c6ed0a8fbdb3d1748ca9",
+      "size_bytes": 9653
+    },
+    {
+      "path": "scripts/audit_post_freeze_changes.py",
+      "sha256": "ec4dec18200e740158d5cbda27e4d2343c3b5b27738ce2e979f2c44f41329c60",
+      "size_bytes": 5237
+    },
+    {
+      "path": "scripts/generate_task_capability_closure_plan.py",
+      "sha256": "a0d7651f505f444d3b34fefbb38ba2e8c3d7760be5ea16b86a81837cfa06d8b6",
+      "size_bytes": 7624
+    },
+    {
+      "path": "scripts/run_project_final_acceptance.py",
+      "sha256": "5d5ba850e3a89a7e1394b0870199472363f56454b4a454eed0b29ff5f83f8e35",
+      "size_bytes": 7255
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "sha256": "151496b7596eea40d2710f248ed8dd27d05a733beb2dfb225dfc967e5526b119",
+      "size_bytes": 4215
+    }
+  ]
+}

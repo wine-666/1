@@ -1,0 +1,16 @@
+change_request:
+  change_id: PF-2026-001
+  status: approved
+  path: scripts/run_tests.py
+  baseline_sha256: 3dc4ee9907e6e7dc2efdbf287a81ffe9ed73ecaa0795316489009fd888b2ad13
+  proposed_sha256: 151496b7596eea40d2710f248ed8dd27d05a733beb2dfb225dfc967e5526b119
+  rationale: Add the final task-capability closure-plan and project-acceptance regressions before project convergence.
+  affected_missions:
+    - large_earth_observation
+    - lunar_12u_observation
+    - leo_communications
+  validation_evidence:
+    cross_family_matrix: Existing three-family matrix is pass with core closure 1.0 for every mission.
+    quick_regression: Previous frozen 53-test suite passed; both proposed new regressions pass independently before rebaseline.
+    encoding_gate: UTF-8 gate passed immediately before the final task-deepening increment.
+    release_checksums: Convergence release checksums passed before the approved hash transition.

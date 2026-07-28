@@ -1,0 +1,120 @@
+scenario:
+  id: earth_observation_leo
+  family: earth_observation
+  central_body: earth
+  maturity: concept_assumption
+  output_root: tasks/earth_observation_leo
+  mission_goal: Perform multispectral imaging in sun-synchronous LEO and close access, energy, storage, and downlink resources.
+  communication_context: LEO ground-station link
+  propulsion_scope: correction_and_maintenance
+  required_delta_v_m_s: 80.0
+  propulsion_assumption: Launch vehicle performs insertion; spacecraft propulsion supports correction, maintenance, and disposal reserve.
+  operations_scope_note: Analytical concept orbit; windows are not flight-certified access products.
+  key_constraints:
+    - Imaging requires target access and feasible attitude maneuvering.
+    - Downlink requires ground-station visibility and feasible antenna pointing.
+  knowledge_queries:
+    - Earth observation CubeSat sun synchronous orbit imaging requirements
+    - LEO ground station visibility eclipse power operations
+    - multispectral image compression onboard storage downlink
+
+mission:
+  mission_name: 6U LEO multispectral Earth-observation satellite
+  unit_size: 6
+  mission_lifetime_days: 365
+  target_orbit: 550 km sun-synchronous near-circular orbit
+  payload: Compact multispectral push-broom imager
+  model_file_name: tasks/earth_observation_leo/outputs/cad/earth_observation_6u.step
+
+budgets:
+  payload: {target_ground_resolution_m: 5.0, focal_length_mm: 605.0, aperture_mm: 120.0, pixel_pitch_um: 5.5, cross_track_pixels: 1024, spectral_bands: 4, bits_per_pixel: 16, compression_ratio: 16.0, exposure_time_ms: 0.30, tdi_stages: 32, jitter_estimate_urad: 3.0, reference_wavelength_nm: 650.0, spectral_bandwidth_um: 0.05, reference_radiance_w_m2_sr_um: 40.0, optical_throughput: 0.45, quantum_efficiency: 0.65, read_noise_e: 12.0, dark_current_e_s: 100.0, full_well_e: 80000.0, minimum_snr: 100.0, maximum_well_fill_fraction: 0.85, minimum_mtf_nyquist: 0.15, base_payload_mass_kg: 1.104, optical_areal_density_kg_m2: 35.0, base_payload_power_w: 10.1, processing_power_w_per_raw_mbps: 0.03, platform_hot_case_internal_power_w: 36.0}
+  mass:
+    system_limit_kg: 12.0
+    subsystems_kg: {payload: 1.50, structure: 1.80, power: 1.70, adcs: 1.30, telecom: 0.70, propulsion: 1.00, cdh: 0.70, thermal: 0.40}
+  power:
+    payload_power_w: 16.0
+    bus_power_w: 9.0
+    telecom_power_w: 14.0
+    adcs_power_w: 8.0
+    thermal_power_w: 5.0
+    solar_array_power_w: 82.0
+    eclipse_duration_min: 35.0
+    battery_capacity_wh: 90.0
+  telecom: {transmit_power_w: 5.0, power_amplifier_efficiency: 0.45, electronics_power_w: 3.0, tx_antenna_gain_dbi: 6.0, rx_antenna_gain_dbi: 20.0, frequency_ghz: 8.2, distance_km: 2000.0, required_margin_db: 3.0}
+  propulsion: {dry_mass_kg: 9.0, propellant_mass_kg: 0.6, tank_thruster_hardware_mass_kg: 0.9, specific_impulse_s: 220.0}
+  thermal: {absorptivity: 0.65, emissivity: 0.80, sun_flux_w_m2: 1361.0, projected_sun_area_m2: 0.08, radiating_area_m2: 0.26, hot_case_internal_power_w: 52.0, cold_case_internal_power_w: 12.0, heater_peak_power_w: 40.0, min_operating_temp_c: -20.0, max_operating_temp_c: 50.0}
+  adcs:
+    payload_pointing_requirement_deg: 0.30
+    payload_pointing_estimate_deg: 0.18
+    antenna_pointing_requirement_deg: 8.00
+    antenna_pointing_estimate_deg: 3.00
+    required_slew_rate_deg_s: 0.40
+    max_slew_rate_deg_s: 1.20
+    mutually_exclusive_modes: [payload_imaging, high_gain_downlink]
+
+operations:
+  environment:
+    model: analytical_circular
+    orbit:
+      altitude_km: 550.0
+      inclination_deg: 97.6
+      raan_deg: 0.0
+      argument_latitude_deg: -94.0
+    sun_direction_eci: [1.0, 0.0, 0.0]
+    surface_targets:
+      - {id: imaging_target, latitude_deg: 0.0, longitude_deg: 0.0, minimum_elevation_deg: 0.0}
+      - {id: imaging_target_east, latitude_deg: 15.0, longitude_deg: 60.0, minimum_elevation_deg: 0.0}
+      - {id: imaging_target_west, latitude_deg: -20.0, longitude_deg: -75.0, minimum_elevation_deg: 0.0}
+      - {id: ground_station, latitude_deg: 0.0, longitude_deg: 170.0, minimum_elevation_deg: 5.0}
+  assumptions:
+    maturity: concept_assumption
+    simulation_duration_hours: 24
+    time_step_min: 1
+    orbit_period_min: 95
+    eclipse_start_min: 0
+    eclipse_duration_min: 35
+    initial_battery_soc_percent: 80.0
+    minimum_battery_soc_percent: 20.0
+    battery_charge_efficiency: 0.92
+    battery_discharge_efficiency: 0.95
+    solar_generation_efficiency: 0.78
+    storage_capacity_gb: 64.0
+    initial_storage_gb: 0.0
+    payload_compressed_data_rate_mbps: 1.2
+    downlink_effective_rate_mbps: 8.0
+    protocol_efficiency: 0.85
+  schedule:
+    strategy: environment_windows
+    default_mode: sun_acquisition
+    mode_definitions:
+      safe: {active_loads: [bus, thermal]}
+      sun_acquisition: {active_loads: [bus, thermal, adcs]}
+      payload_imaging: {active_loads: [bus, thermal, adcs, payload]}
+      high_gain_downlink: {active_loads: [bus, thermal, adcs, telecom]}
+      orbit_correction: {active_loads: [bus, thermal, adcs]}
+    fixed_segments:
+      - {mode: safe, start_min: 0, duration_min: 5}
+      - {mode: orbit_correction, start_min: 90, duration_min: 5}
+    opportunity_sources:
+      - {mode: payload_imaging, duration_min: 6, priority: 100, source_id: imaging_target}
+      - {mode: high_gain_downlink, duration_min: 6, priority: 90, source_id: ground_station, after_mode: payload_imaging}
+  mode_timeline:
+    - {mode: safe, start_min: 0, duration_min: 5, active_loads: [bus, thermal]}
+    - {mode: sun_acquisition, start_min: 5, duration_min: 20, active_loads: [bus, thermal, adcs]}
+    - {mode: payload_imaging, start_min: 25, duration_min: 10, active_loads: [bus, thermal, adcs, payload]}
+    - {mode: sun_acquisition, start_min: 35, duration_min: 35, active_loads: [bus, thermal, adcs]}
+    - {mode: high_gain_downlink, start_min: 70, duration_min: 20, active_loads: [bus, thermal, adcs, telecom]}
+    - {mode: orbit_correction, start_min: 90, duration_min: 5, active_loads: [bus, thermal, adcs]}
+
+long_horizon:
+  duration_days: 7
+  ephemeris_source:
+    web_discovery_enabled: false
+    discovery_query: official Earth ephemeris Earth orientation data NASA JPL Horizons IERS
+  downlink:
+    source_id: ground_station
+    max_duration_min: 8
+  mission_requests:
+    - {id: eo_equator_mandatory, mode: payload_imaging, source_id: imaging_target, duration_min: 6, priority: 100, value: 100, mandatory: true, earliest_hour: 0, deadline_hour: 72}
+    - {id: eo_east_priority, mode: payload_imaging, source_id: imaging_target_east, duration_min: 6, priority: 80, value: 70, mandatory: false, earliest_hour: 12, deadline_hour: 120}
+    - {id: eo_west_priority, mode: payload_imaging, source_id: imaging_target_west, duration_min: 6, priority: 70, value: 60, mandatory: false, earliest_hour: 24, deadline_hour: 156}

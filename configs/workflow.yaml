@@ -1,0 +1,486 @@
+workflow:
+  name: configurable_spacecraft_design_workflow
+  version: 0.47.0
+  description: Configurable multi-Agent spacecraft systems engineering workflow.
+  save_state_path: outputs/state/design_state.json
+  save_report_path: docs/latest_multi_agent_report.md
+  save_trace_path: outputs/state/workflow_trace.json
+  save_design_iterations_path: outputs/state/design_iterations.json
+  save_knowledge_gap_path: outputs/state/knowledge_gaps.json
+  save_operations_timeline_path: outputs/state/operations_timeline.json
+  save_long_horizon_path: outputs/state/long_horizon_plan.json
+  save_requirements_traceability_path: outputs/state/requirements_traceability.json
+  save_mission_design_contract_path: outputs/state/mission_design_contract.json
+  save_task_open_item_closure_path: outputs/state/task_open_item_closure.json
+  save_product_evidence_path: outputs/state/product_evidence.json
+  save_evidence_parameter_promotion_path: outputs/state/evidence_parameter_promotion.json
+  save_product_interface_budget_path: outputs/state/product_interface_budget.json
+  save_product_assembly_integration_path: outputs/state/product_assembly_integration.json
+  save_product_geometry_allocation_path: outputs/state/product_geometry_allocation.json
+  save_product_installed_interface_path: outputs/state/product_installed_interface.json
+  save_cross_domain_routing_path: outputs/state/cross_domain_routing.json
+  save_electrical_interface_integrity_path: outputs/state/electrical_interface_integrity.json
+  save_negotiation_path: outputs/state/specialist_negotiation.json
+  save_coupling_path: outputs/state/cross_domain_coupling.json
+  save_observation_path: outputs/state/observation_performance.json
+  save_payload_interfaces_path: outputs/state/payload_interfaces.json
+  save_payload_modes_path: outputs/state/payload_modes.json
+  save_platform_resizing_path: outputs/state/platform_resizing.json
+  save_solar_array_architecture_path: outputs/state/solar_array_architecture.json
+  save_solar_array_deployment_path: outputs/state/solar_array_deployment.json
+  save_propulsion_architecture_path: outputs/state/propulsion_architecture.json
+  save_propulsion_geometry_path: outputs/state/propulsion_geometry.json
+  save_telecom_antenna_path: outputs/state/telecom_antenna.json
+  save_ground_segment_evidence_path: outputs/state/ground_segment_evidence.json
+  save_telecom_antenna_deployment_path: outputs/state/telecom_antenna_deployment.json
+  save_engineering_simulation_path: outputs/state/engineering_simulation.json
+  save_transient_thermal_path: outputs/state/transient_thermal.json
+  save_attitude_payload_dynamics_path: outputs/state/attitude_payload_dynamics.json
+  save_attitude_solar_power_path: outputs/state/attitude_solar_power.json
+  save_physics_path: outputs/state/physics_constraints.json
+  save_system_robustness_path: outputs/state/system_robustness.json
+  save_robustness_recovery_path: outputs/state/robustness_recovery.json
+  save_convergence_assessment_path: outputs/state/convergence_assessment.json
+  save_execution_cache_path: outputs/state/execution_cache.json
+  save_operations_event_state_path: outputs/state/operations_event_state.json
+  save_operations_event_ledger_path: outputs/state/operations_event_ledger.json
+  save_runtime_snapshot_path: outputs/state/runtime_snapshot.json
+
+steps:
+  - id: capability_route
+    agent: capability_router
+    enabled: true
+    output_key: capability_route
+
+  - id: capability_arbitration
+    agent: resource_arbitration
+    enabled: true
+    depends_on:
+      - capability_route
+    output_key: capability_arbitration
+
+  - id: knowledge
+    agent: knowledge
+    enabled: true
+    depends_on:
+      - capability_route
+    output_key: knowledge
+
+  - id: mission_design_contract
+    agent: mission_design_contract
+    enabled: true
+    depends_on:
+      - capability_route
+      - capability_arbitration
+    output_key: mission_design_contract
+
+  - id: product_evidence
+    agent: product_evidence
+    enabled: true
+    depends_on:
+      - knowledge
+      - mission_design_contract
+    output_key: product_evidence
+
+  - id: evidence_parameter_promotion
+    agent: evidence_parameter_promotion
+    enabled: true
+    depends_on:
+      - product_evidence
+    output_key: evidence_parameter_promotion
+
+  - id: mission
+    agent: mission
+    enabled: true
+    depends_on:
+      - capability_route
+      - capability_arbitration
+      - mission_design_contract
+    output_key: mission
+
+  - id: design_loop
+    agent: design_loop
+    enabled: true
+    depends_on:
+      - mission
+      - capability_route
+      - capability_arbitration
+    output_key: design_loop
+
+  - id: negotiation
+    agent: negotiation
+    enabled: true
+    depends_on:
+      - design_loop
+      - knowledge
+    output_key: negotiation
+
+  - id: cross_domain_coupling
+    agent: cross_domain_coupling
+    enabled: true
+    depends_on:
+      - negotiation
+    output_key: cross_domain_coupling
+
+  - id: observation_performance
+    agent: observation_performance
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+    output_key: observation_performance
+
+  - id: payload_interfaces
+    agent: payload_interfaces
+    enabled: true
+    depends_on:
+      - observation_performance
+    output_key: payload_interfaces
+
+  - id: payload_modes
+    agent: payload_modes
+    enabled: true
+    depends_on:
+      - observation_performance
+      - payload_interfaces
+    output_key: payload_modes
+
+  - id: propulsion_architecture
+    agent: propulsion_architecture
+    enabled: true
+    depends_on:
+      - payload_modes
+    output_key: propulsion_architecture
+
+  - id: propulsion_geometry
+    agent: propulsion_geometry
+    enabled: true
+    depends_on:
+      - propulsion_architecture
+    output_key: propulsion_geometry
+
+  - id: platform_resizing
+    agent: platform_resizing
+    enabled: true
+    depends_on:
+      - payload_modes
+      - propulsion_geometry
+    output_key: platform_resizing
+
+  - id: solar_array_architecture
+    agent: solar_array_architecture
+    enabled: true
+    depends_on:
+      - platform_resizing
+    output_key: solar_array_architecture
+
+  - id: solar_array_deployment
+    agent: solar_array_deployment
+    enabled: true
+    depends_on:
+      - solar_array_architecture
+      - platform_resizing
+    output_key: solar_array_deployment
+
+  - id: product_assembly_integration
+    agent: product_assembly_integration
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - propulsion_architecture
+      - solar_array_architecture
+      - solar_array_deployment
+    output_key: product_assembly_integration
+
+  - id: product_interface_budget
+    agent: product_interface_budget
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - product_assembly_integration
+    output_key: product_interface_budget
+
+  - id: product_geometry_allocation
+    agent: product_geometry_allocation
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - product_assembly_integration
+      - product_interface_budget
+    output_key: product_geometry_allocation
+
+  - id: product_installed_interface
+    agent: product_installed_interface
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - product_geometry_allocation
+    output_key: product_installed_interface
+
+  - id: cross_domain_routing
+    agent: cross_domain_routing
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - product_installed_interface
+    output_key: cross_domain_routing
+
+  - id: electrical_interface_integrity
+    agent: electrical_interface_integrity
+    enabled: true
+    depends_on:
+      - evidence_parameter_promotion
+      - cross_domain_routing
+    output_key: electrical_interface_integrity
+
+  - id: telecom_antenna
+    agent: telecom_antenna
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+      - platform_resizing
+    output_key: telecom_antenna
+
+  - id: ground_segment_evidence
+    agent: ground_segment_evidence
+    enabled: true
+    depends_on:
+      - telecom_antenna
+    output_key: ground_segment_evidence
+
+  - id: structure_cad
+    agent: structure_cad
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+      - payload_interfaces
+      - payload_modes
+      - propulsion_architecture
+      - platform_resizing
+      - solar_array_architecture
+      - solar_array_deployment
+      - product_assembly_integration
+      - product_interface_budget
+      - product_geometry_allocation
+      - product_installed_interface
+      - cross_domain_routing
+      - electrical_interface_integrity
+      - propulsion_geometry
+      - telecom_antenna
+    output_key: structure
+
+  - id: engineering_simulation
+    agent: engineering_simulation
+    enabled: true
+    depends_on:
+      - observation_performance
+      - payload_interfaces
+      - payload_modes
+      - platform_resizing
+      - structure
+    output_key: engineering_simulation
+
+  - id: thermal
+    agent: thermal
+    enabled: true
+    depends_on:
+      - engineering_simulation
+    output_key: thermal
+
+  - id: mass
+    agent: mass
+    enabled: true
+    depends_on:
+      - observation_performance
+    output_key: mass
+
+  - id: attitude_payload_dynamics
+    agent: attitude_payload_dynamics
+    enabled: true
+    depends_on:
+      - observation_performance
+      - payload_modes
+      - cross_domain_coupling
+    output_key: attitude_payload_dynamics
+
+  - id: telecom_antenna_deployment
+    agent: telecom_antenna_deployment
+    enabled: true
+    depends_on:
+      - telecom_antenna
+      - ground_segment_evidence
+      - structure
+      - attitude_payload_dynamics
+    output_key: telecom_antenna_deployment
+
+  - id: attitude_solar_power
+    agent: attitude_solar_power
+    enabled: true
+    depends_on:
+      - attitude_payload_dynamics
+    output_key: attitude_solar_power
+
+  - id: operations
+    agent: operations
+    enabled: true
+    depends_on:
+      - thermal
+      - attitude_payload_dynamics
+      - attitude_solar_power
+    output_key: operations
+
+  - id: physics
+    agent: physics
+    enabled: true
+    depends_on:
+      - thermal
+      - operations
+      - attitude_payload_dynamics
+      - attitude_solar_power
+    output_key: physics
+
+  - id: power
+    agent: power
+    enabled: true
+    depends_on:
+      - thermal
+      - attitude_solar_power
+      - operations
+    output_key: power
+
+  - id: long_horizon
+    agent: long_horizon
+    enabled: true
+    depends_on:
+      - observation_performance
+    output_key: long_horizon
+
+  - id: telecom
+    agent: telecom
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+      - telecom_antenna
+      - ground_segment_evidence
+    output_key: telecom
+
+  - id: orbit_propulsion
+    agent: orbit_propulsion
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+    output_key: propulsion
+
+  - id: adcs
+    agent: adcs
+    enabled: true
+    depends_on:
+      - cross_domain_coupling
+    output_key: adcs
+
+  - id: system_robustness
+    agent: system_robustness
+    enabled: true
+    depends_on:
+      - mass
+      - power
+      - telecom
+      - propulsion
+      - thermal
+      - adcs
+      - operations
+      - physics
+    output_key: system_robustness
+
+  - id: robustness_recovery
+    agent: robustness_recovery
+    enabled: true
+    depends_on:
+      - system_robustness
+      - telecom_antenna
+      - ground_segment_evidence
+      - telecom_antenna_deployment
+      - structure
+      - engineering_simulation
+    output_key: robustness_recovery
+
+  - id: task_open_item_closure
+    agent: task_open_item_closure
+    enabled: true
+    depends_on:
+      - mission_design_contract
+      - product_evidence
+      - evidence_parameter_promotion
+      - propulsion_architecture
+      - solar_array_architecture
+      - solar_array_deployment
+      - ground_segment_evidence
+      - telecom_antenna_deployment
+      - structure
+      - robustness_recovery
+    output_key: task_open_item_closure
+
+  - id: verification
+    agent: verification
+    enabled: true
+    depends_on:
+      - mission
+      - mission_design_contract
+      - product_evidence
+      - evidence_parameter_promotion
+      - product_assembly_integration
+      - product_interface_budget
+      - product_geometry_allocation
+      - product_installed_interface
+      - cross_domain_routing
+      - electrical_interface_integrity
+      - capability_arbitration
+      - negotiation
+      - cross_domain_coupling
+      - observation_performance
+      - payload_interfaces
+      - payload_modes
+      - platform_resizing
+      - solar_array_architecture
+      - solar_array_deployment
+      - propulsion_architecture
+      - propulsion_geometry
+      - telecom_antenna
+      - ground_segment_evidence
+      - telecom_antenna_deployment
+      - engineering_simulation
+      - physics
+      - operations
+      - long_horizon
+      - mass
+      - power
+      - telecom
+      - propulsion
+      - thermal
+      - adcs
+      - system_robustness
+      - robustness_recovery
+      - task_open_item_closure
+      - attitude_payload_dynamics
+      - attitude_solar_power
+      - structure
+    output_key: verification
+
+  - id: convergence_assessment
+    agent: convergence_assessment
+    enabled: true
+    depends_on:
+      - verification
+      - system_robustness
+      - robustness_recovery
+      - engineering_simulation
+      - structure
+      - task_open_item_closure
+    output_key: convergence_assessment
+
+  - id: document
+    agent: document
+    enabled: true
+    depends_on:
+      - convergence_assessment
+    cache_dependency_mode: all_previous
+    output_key: report

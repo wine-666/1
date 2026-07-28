@@ -1,0 +1,249 @@
+variables:
+  - path: budgets.payload.focal_length_mm
+    unit: mm
+    minimum: 20.0
+    maximum: 1200.0
+    source: observation_geometry
+    confidence: 0.55
+    applicability: Payload focal length used for ground-sampling distance.
+    relative_uncertainty: 0.10
+    evidence_ids: []
+  - path: budgets.payload.aperture_mm
+    unit: mm
+    minimum: 20.0
+    maximum: 250.0
+    source: diffraction_model
+    confidence: 0.55
+    applicability: Clear aperture used for diffraction-limited ground resolution.
+    relative_uncertainty: 0.10
+    evidence_ids: []
+  - path: budgets.payload.exposure_time_ms
+    unit: ms
+    minimum: 0.02
+    maximum: 20.0
+    source: motion_smear_model
+    confidence: 0.50
+    applicability: Effective exposure time used for along-track motion smear.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: budgets.payload.jitter_estimate_urad
+    unit: urad
+    minimum: 0.5
+    maximum: 500.0
+    source: payload_adcs_interface
+    confidence: 0.45
+    applicability: Line-of-sight jitter estimate used for image-quality closure.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.payload.tdi_stages
+    unit: count
+    minimum: 1
+    maximum: 128
+    source: radiometric_integration_model
+    confidence: 0.50
+    applicability: TDI integration stages used to close push-broom radiometric SNR.
+    relative_uncertainty: 0.10
+    evidence_ids: []
+  - path: budgets.telecom.transmit_power_w
+    unit: W
+    minimum: 0.5
+    maximum: 30.0
+    source: concept_link_budget
+    confidence: 0.45
+    applicability: Conceptual transmitter power used by the scenario link budget.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.telecom.tx_antenna_gain_dbi
+    unit: dBi
+    minimum: 0.0
+    maximum: 30.0
+    source: concept_link_budget
+    confidence: 0.40
+    applicability: Conceptual transmit antenna gain used by the link budget.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: budgets.propulsion.propellant_mass_kg
+    unit: kg
+    minimum: 0.05
+    maximum: 4.0
+    source: concept_rocket_equation
+    confidence: 0.45
+    applicability: Conceptual propellant allocation for correction, maintenance, and disposal.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: operations.assumptions.storage_capacity_gb
+    unit: GB
+    minimum: 1.0
+    maximum: 256.0
+    source: concept_assumption
+    confidence: 0.40
+    applicability: Onboard mission-data storage capacity at concept stage.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: operations.assumptions.payload_compressed_data_rate_mbps
+    unit: Mbps
+    minimum: 0.1
+    maximum: 20.0
+    source: concept_assumption
+    confidence: 0.35
+    applicability: Compressed payload data rate at concept stage.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: operations.assumptions.downlink_effective_rate_mbps
+    unit: Mbps
+    minimum: 0.1
+    maximum: 250.0
+    source: concept_assumption
+    confidence: 0.35
+    applicability: Effective downlink data rate before protocol efficiency correction.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: operations.assumptions.solar_generation_efficiency
+    unit: ratio
+    minimum: 0.40
+    maximum: 1.00
+    source: concept_assumption
+    confidence: 0.40
+    applicability: Combined attitude, temperature, and wiring generation efficiency.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.payload
+    unit: kg
+    minimum: 0.10
+    maximum: null
+    source: mission_initial_estimate
+    confidence: 0.55
+    applicability: Payload mass is physically derived from mission performance and hardware density; no global upper cap.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.structure
+    unit: kg
+    minimum: 0.50
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.55
+    applicability: Structure mass is derived from geometry, materials, loads, and interfaces; no global upper cap.
+    relative_uncertainty: 0.20
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.power
+    unit: kg
+    minimum: 0.50
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.55
+    applicability: Electrical-power mass is derived from generation, storage, distribution, and thermal requirements; no global upper cap.
+    relative_uncertainty: 0.25
+    evidence_ids:
+      - 19950018008::0042::sent::003
+  - path: budgets.mass.subsystems_kg.adcs
+    unit: kg
+    minimum: 0.30
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.50
+    applicability: Conceptual ADCS allocation for three-axis stabilized imaging.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.telecom
+    unit: kg
+    minimum: 0.20
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.50
+    applicability: Conceptual telecom allocation for Earth-Moon distance.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.propulsion
+    unit: kg
+    minimum: 0.30
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.45
+    applicability: Propulsion system limited to correction, maintenance, and disposal.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.cdh
+    unit: kg
+    minimum: 0.10
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.55
+    applicability: Centralized flight-computer and payload-buffer architecture.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.mass.subsystems_kg.thermal
+    unit: kg
+    minimum: 0.10
+    maximum: null
+    source: concept_mass_allocation
+    confidence: 0.45
+    applicability: Conceptual passive thermal-control allocation with heaters.
+    relative_uncertainty: 0.35
+    evidence_ids:
+      - 19950018008::0179::sent::000
+  - path: budgets.power.solar_array_power_w
+    unit: W
+    minimum: 20.0
+    maximum: null
+    source: concept_power_sizing
+    confidence: 0.60
+    applicability: Conceptual generation capability before detailed illumination and attitude scheduling.
+    relative_uncertainty: 0.25
+    evidence_ids: []
+  - path: budgets.power.battery_capacity_wh
+    unit: Wh
+    minimum: 20.0
+    maximum: null
+    source: concept_power_sizing
+    confidence: 0.60
+    applicability: Conceptual storage capability under a 50-minute eclipse assumption.
+    relative_uncertainty: 0.25
+    evidence_ids:
+      - 19950018008::0042::sent::003
+  - path: budgets.thermal.radiating_area_m2
+    unit: m2
+    minimum: 0.08
+    maximum: null
+    source: one_node_thermal_model
+    confidence: 0.40
+    applicability: Conceptual one-node steady-state thermal balance.
+    relative_uncertainty: 0.35
+    evidence_ids:
+      - 19950018008::0179::sent::000
+  - path: budgets.thermal.heater_peak_power_w
+    unit: W
+    minimum: 0.0
+    maximum: null
+    source: one_node_thermal_model
+    confidence: 0.45
+    applicability: Conceptual one-node cold-case heater capability.
+    relative_uncertainty: 0.35
+    evidence_ids:
+      - 19950018008::0182::sent::004
+  - path: budgets.adcs.payload_pointing_estimate_deg
+    unit: deg
+    minimum: 0.02
+    maximum: 2.00
+    source: concept_adcs_estimate
+    confidence: 0.40
+    applicability: Conceptual payload-pointing estimate before error-budget decomposition.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: budgets.adcs.antenna_pointing_estimate_deg
+    unit: deg
+    minimum: 0.10
+    maximum: 10.0
+    source: concept_adcs_estimate
+    confidence: 0.40
+    applicability: Conceptual high-gain antenna pointing estimate before error-budget decomposition.
+    relative_uncertainty: 0.30
+    evidence_ids: []
+  - path: budgets.adcs.max_slew_rate_deg_s
+    unit: deg/s
+    minimum: 0.10
+    maximum: 3.00
+    source: concept_adcs_estimate
+    confidence: 0.45
+    applicability: Conceptual mode-transition slew estimate before dynamics simulation.
+    relative_uncertainty: 0.30
+    evidence_ids: []

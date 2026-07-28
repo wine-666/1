@@ -1,0 +1,12 @@
+source_priority:
+  P0: {label: user_and_project_config, description: Explicit user input and active project configuration.}
+  P1: {label: local_knowledge_base, description: Local standards, handbooks, reports, and engineering notes.}
+  P2: {label: official_and_academic_sources, description: Official agencies, standards bodies, and peer-reviewed research.}
+  P3: {label: vendor_datasheets, description: Vendor component data and selection documents.}
+  P4: {label: web_articles, description: General web pages, blogs, and forums.}
+  P5: {label: model_prior, description: Model prior usable for organization only, not engineering evidence.}
+rules:
+  - Local indexed evidence is the project fact source; web search supplies current external evidence.
+  - Conflicting evidence must remain explicit and require review.
+  - Critical engineering conclusions must bind to evidence, equations, or tool outputs.
+  - Missing evidence must be reported as a knowledge gap rather than guessed.

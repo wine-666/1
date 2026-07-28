@@ -1,0 +1,181 @@
+interfaces:
+  - id: payload_to_orbit_geometry
+    from: environment
+    to: payload
+    type: observation_geometry
+    variables: [altitude_km, ground_speed_m_s, sampling_gsd_m, swath_width_km]
+    unit: mixed
+    notes: Orbit altitude and velocity determine sampling and motion-smear performance.
+  - id: payload_to_adcs_image_quality
+    from: adcs
+    to: payload
+    type: image_quality
+    variables: [jitter_estimate_urad, jitter_smear_m, exposure_time_ms]
+    unit: mixed
+    notes: ADCS line-of-sight stability constrains achievable image resolution.
+  - id: power_to_thermal
+    from: power
+    to: thermal
+    type: energy
+    variables: [electrical_input_power_w, useful_output_power_w, waste_heat_w]
+    unit: W
+    notes: Electrical conversion losses are injected into the thermal balance as waste heat.
+
+  - id: all_subsystems_to_structure
+    from: all
+    to: structure
+    type: mass_properties
+    variables: [subsystem_mass_kg, component_location_mm, center_of_mass_mm]
+    unit: mixed
+    notes: Subsystem mass and envelope locations determine spacecraft mass properties.
+
+  - id: structure_to_adcs_dynamics
+    from: structure
+    to: adcs
+    type: dynamics
+    variables: [center_of_mass_mm, principal_inertia_kg_m2, thrust_axis_offset_mm]
+    unit: mixed
+    notes: CAD-derived mass properties constrain attitude control and propulsion alignment.
+
+  - id: payload_to_cdh_data
+    from: payload
+    to: cdh
+    type: data
+    variables:
+      - image_data_rate_mbps
+      - storage_volume_gb
+      - trigger_mode
+    unit: mixed
+    notes: Payload data is buffered, compressed, and scheduled for downlink by CDH.
+
+  - id: payload_to_power_electrical
+    from: power
+    to: payload
+    type: electrical
+    variables:
+      - voltage_v
+      - peak_power_w
+      - duty_cycle
+    unit: mixed
+    notes: Imaging peak power and time sharing with downlink require verification.
+
+  - id: payload_to_structure_mounting
+    from: structure
+    to: payload
+    type: mechanical
+    variables:
+      - mount_plane
+      - keepout_mm
+      - optical_axis
+    unit: mixed
+    notes: Camera axis, baffle, and mount must not conflict with bus or deployed-array envelopes.
+
+  - id: solar_array_to_power_generation
+    from: solar_array
+    to: power
+    type: energy
+    variables:
+      - illuminated_area_m2
+      - generation_power_w
+      - sun_angle_deg
+    unit: mixed
+    notes: Generation depends on attitude mode, eclipse, array deployment, and battery state.
+
+  - id: solar_array_to_structure_deployable
+    from: structure
+    to: solar_array
+    type: mechanical
+    variables:
+      - hinge_axis
+      - deployed_envelope_mm
+      - release_mechanism
+    unit: mixed
+    notes: STEP includes array and hinge envelopes; release hardware requires later detail.
+
+  - id: adcs_to_payload_pointing
+    from: adcs
+    to: payload
+    type: pointing
+    variables:
+      - pointing_accuracy_deg
+      - jitter_deg
+      - slew_rate_deg_s
+    unit: mixed
+    notes: Imaging quality depends on attitude stability, exposure time, and ground speed.
+
+  - id: adcs_to_telecom_pointing
+    from: adcs
+    to: telecom
+    type: pointing
+    variables:
+      - earth_pointing_error_deg
+      - antenna_beamwidth_deg
+      - contact_duration_min
+    unit: mixed
+    notes: Directional antenna operation must coordinate with imaging and sun-pointing modes.
+
+  - id: telecom_to_cdh_data
+    from: cdh
+    to: telecom
+    type: data
+    variables:
+      - downlink_rate_mbps
+      - packet_protocol
+      - daily_downlink_volume_gb
+    unit: mixed
+    notes: Downlink must close payload volume while preserving telemetry and command capacity.
+
+  - id: telecom_to_power_electrical
+    from: power
+    to: telecom
+    type: electrical
+    variables:
+      - transmit_power_w
+      - rf_duty_cycle
+      - peak_current_a
+    unit: mixed
+    notes: Peak downlink power is modeled separately in the time-domain power simulation.
+
+  - id: adcs_to_power_electrical
+    from: power
+    to: adcs
+    type: electrical
+    variables:
+      - wheel_power_w
+      - sensor_power_w
+      - desaturation_mode
+    unit: mixed
+    notes: ADCS power depends on slew, sun-pointing, Earth-pointing, and imaging modes.
+
+  - id: propulsion_to_structure_mounting
+    from: structure
+    to: propulsion
+    type: mechanical
+    variables:
+      - tank_location
+      - thrust_axis
+      - center_of_mass_offset_mm
+    unit: mixed
+    notes: Tank and thruster placement constrain center of mass, thermal isolation, and plume clearance.
+
+  - id: propulsion_to_adcs_disturbance
+    from: propulsion
+    to: adcs
+    type: dynamics
+    variables:
+      - thrust_n
+      - impulse_bit_ns
+      - torque_disturbance_nm
+    unit: mixed
+    notes: Propulsion disturbance requires ADCS recovery and momentum-management assessment.
+
+  - id: thermal_to_all_environment
+    from: thermal
+    to: all
+    type: thermal
+    variables:
+      - hot_case_c
+      - cold_case_c
+      - heater_power_w
+    unit: mixed
+    notes: Thermal cases cover illumination, eclipse, payload operation, and peak downlink.

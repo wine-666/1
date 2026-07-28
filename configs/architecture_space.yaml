@@ -1,0 +1,91 @@
+required_subsystems:
+  - payload
+  - structure
+  - power
+  - adcs
+  - telecom
+  - propulsion
+  - cdh
+  - thermal
+
+capabilities:
+  payload:
+    allowed:
+      - multispectral_imager
+      - near_infrared_imager
+      - combined_multispectral_nir_imager
+      - broadband_sdr_telemetry_relay
+  structure:
+    allowed:
+      - monocoque_frame
+      - modular_frame
+  power:
+    allowed:
+      - body_mounted_array
+      - deployed_fixed_array
+      - deployed_sun_tracking_array
+  adcs:
+    allowed:
+      - three_axis_reaction_wheel
+      - three_axis_reaction_wheel_with_microthruster_unloading
+  telecom:
+    allowed:
+      - s_band_tt_and_c_x_band_downlink
+      - x_band_combined_tt_and_c_downlink
+      - ka_band_user_link_with_s_band_tt_and_c
+  propulsion:
+    allowed:
+      - chemical_correction_and_maintenance
+      - electric_correction_and_maintenance
+  cdh:
+    allowed:
+      - centralized_flight_computer
+      - distributed_payload_processing
+  thermal:
+    allowed:
+      - passive_with_heaters
+      - passive_with_heaters_and_dedicated_radiator
+
+required_interfaces:
+  - payload_to_orbit_geometry
+  - payload_to_adcs_image_quality
+  - payload_to_cdh_data
+  - payload_to_power_electrical
+  - payload_to_structure_mounting
+  - solar_array_to_power_generation
+  - solar_array_to_structure_deployable
+  - adcs_to_payload_pointing
+  - adcs_to_telecom_pointing
+  - telecom_to_cdh_data
+  - telecom_to_power_electrical
+  - adcs_to_power_electrical
+  - propulsion_to_structure_mounting
+  - propulsion_to_adcs_disturbance
+  - thermal_to_all_environment
+
+required_modes:
+  - safe
+  - sun_acquisition
+  - payload_imaging
+  - high_gain_downlink
+  - orbit_correction
+
+allowed_mode_transitions:
+  - [safe, sun_acquisition]
+  - [sun_acquisition, safe]
+  - [sun_acquisition, payload_imaging]
+  - [payload_imaging, sun_acquisition]
+  - [sun_acquisition, high_gain_downlink]
+  - [high_gain_downlink, sun_acquisition]
+  - [sun_acquisition, orbit_correction]
+  - [orbit_correction, sun_acquisition]
+
+forbidden_terms:
+  - model
+  - part_number
+  - vendor
+  - manufacturer
+  - product
+  - "\u578b\u53f7"
+  - "\u5382\u5546"
+  - "\u4ea7\u54c1"
