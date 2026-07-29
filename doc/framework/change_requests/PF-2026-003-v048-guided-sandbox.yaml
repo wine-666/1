@@ -1,0 +1,75 @@
+change_request_batch:
+  defaults:
+    change_id: PF-2026-003-v048-guided-sandbox
+    status: approved
+    rationale: Freeze the configurable guided sandbox, generic mission routing, layout-aware physical closure, blocked-state retention, advisory review validation, and version-independent release tooling as workflow 0.48.0 without weakening deterministic engineering authority.
+    affected_missions:
+      - large_earth_observation
+      - lunar_12u_observation
+      - leo_communications
+    validation_evidence:
+      cross_family_matrix: pass for workflow 0.48.0 across all three accepted mission families
+      quick_regression: 62 of 62 behavioral checks passed in explicit pending-rebaseline mode in 154.9 s
+      encoding_gate: pass under the required Python 3.11 runtime
+      release_checksums: v0.48.0 generated 46 passing release checks; CHECKSUMS.sha256 was independently verified after explicit rebaseline
+  changes:
+    - interface_id: workflow_contract
+      path: configs/workflow.yaml
+      baseline_path: configs/workflow.yaml
+      current_path: configs/workflow.yaml
+      baseline_sha256: d17c49d7dab1e51b7b10cb0555dfcdd1917fee52f701468e6ee11b12f72e6849
+      proposed_sha256: d8f5bc1a3ce85838807ddd579ca2e4d27fb73bf2285bf09780958559c17e8f4c
+    - interface_id: mission_profile_interface
+      path: spacecraft_design/missions/mission_profiles.py
+      baseline_path: spacecraft_design/missions/mission_profiles.py
+      current_path: spacecraft_design/missions/mission_profiles.py
+      baseline_sha256: 7be47257a3dc45106d8c35cd77cd4aacfee1dd5be3a8e5fd666d36d281e81488
+      proposed_sha256: afdae094e9d1e4e49d959be089c78e6dc259300cd61aea3ee5aaaa35ef211b46
+    - interface_id: mission_routing_interface
+      path: spacecraft_design/missions/mission_routing.py
+      baseline_path: spacecraft_design/missions/mission_routing.py
+      current_path: spacecraft_design/missions/mission_routing.py
+      baseline_sha256: 51fe5ce2ee3d2b21a1f20d5766969c0ccb31703c449bdf72fe9992e81105bb4f
+      proposed_sha256: 68c2be14600378d2e280ed970a86fe88eb628cc3f61b6598cf6b310df179d4b9
+    - interface_id: multi_agent_workflow_interface
+      path: spacecraft_design/agents/multi_agent.py
+      baseline_path: spacecraft_design/agents/multi_agent.py
+      current_path: spacecraft_design/agents/multi_agent.py
+      baseline_sha256: 3bff1d079d8f635b3ab546ff42302fb4fec89a01f4417723847e39348edf664d
+      proposed_sha256: 29a02d227e6851d553a63ee1e43a0abfca74dc722862f7cfc3e0d27259de6625
+    - interface_id: requirements_compiler_interface
+      path: spacecraft_design/workflow/requirements_engine.py
+      baseline_path: spacecraft_design/workflow/requirements_engine.py
+      current_path: spacecraft_design/workflow/requirements_engine.py
+      baseline_sha256: 7576bb527cc5a8304b745170788ce1c77252c454d63c2ac9fc45f731b3b0fbe2
+      proposed_sha256: 27b1271b7d7a65cf02e121351a28be9c64c88d1f76862a7a62c2d99edf992811
+    - interface_id: engineering_simulation_interface
+      path: spacecraft_design/engineering/engineering_simulation.py
+      baseline_path: spacecraft_design/engineering/engineering_simulation.py
+      current_path: spacecraft_design/engineering/engineering_simulation.py
+      baseline_sha256: 829e07ee66a299c388ddf13bc10bc8886bc078c015c6ec9a8d9a45c78ec42cec
+      proposed_sha256: 83b7e29d046d147b40d0a3e1e1660a12f307a50b4757dd30df9adb55f25dfe29
+    - interface_id: spacecraft_cad_interface
+      path: spacecraft_design/engineering/spacecraft_cad.py
+      baseline_path: spacecraft_design/engineering/spacecraft_cad.py
+      current_path: spacecraft_design/engineering/spacecraft_cad.py
+      baseline_sha256: f33916ba2ba8bae85365d610e3f0169313bc81dedebe787f72c674b12741ec36
+      proposed_sha256: 48086f35583963d9205fecab7700f5b345bf4d83537ea3238ddc6f7678ce435d
+    - interface_id: convergence_release_command
+      path: scripts/release/generate_convergence_release.py
+      baseline_path: scripts/release/generate_convergence_release.py
+      current_path: scripts/release/generate_convergence_release.py
+      baseline_sha256: 165efad9b79e9e5fb3cbc4f188cfb3548efd11228d917738919d748e6f2170de
+      proposed_sha256: c0cde88b77794838345a4549f1617f0a833be32136a21180081801d7860f5c73
+    - interface_id: project_acceptance_command
+      path: scripts/validation/run_project_final_acceptance.py
+      baseline_path: scripts/validation/run_project_final_acceptance.py
+      current_path: scripts/validation/run_project_final_acceptance.py
+      baseline_sha256: f653e471f6810081e108a5f74a438cbe495cbc369658dffc6540c095452fe153
+      proposed_sha256: 8811dd0b61af7631adb7a10be15d5be2111c26d926acd3808375e60cb8b97864
+    - interface_id: regression_runner_command
+      path: scripts/validation/run_tests.py
+      baseline_path: scripts/validation/run_tests.py
+      current_path: scripts/validation/run_tests.py
+      baseline_sha256: 5011ea6d4c6c3dc0eb78b39085ce0d5581059386522f33bf94e07bc9cb0113d2
+      proposed_sha256: 27c6b1a3cf6d8ad197431e7b9a6e1d531aa2f21e6759716aa81c10ef9206dee2

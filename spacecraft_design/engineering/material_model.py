@@ -5,9 +5,10 @@ from typing import Any
 import yaml
 
 from spacecraft_design.integration.settings import PROJECT_ROOT
+from spacecraft_design.integration.config_registry import config_by_id
 
 
-MATERIAL_LIBRARY_PATH = PROJECT_ROOT / "configs" / "materials.yaml"
+MATERIAL_LIBRARY_PATH = config_by_id("integration.materials")
 
 
 class MaterialModelEvaluator:

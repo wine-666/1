@@ -1,6 +1,6 @@
 workflow:
   name: configurable_spacecraft_design_workflow
-  version: 0.47.0
+  version: 0.49.0
   description: Configurable multi-Agent spacecraft systems engineering workflow.
   save_state_path: outputs/state/design_state.json
   save_report_path: docs/latest_multi_agent_report.md

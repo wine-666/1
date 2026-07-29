@@ -31,9 +31,11 @@ def first_available_env(*names: str) -> str | None:
 
 @dataclass(frozen=True)
 class ModelSettings:
+    chat_provider: str
     chat_model: str
     chat_base_url: str
     chat_api_key: str | None = field(repr=False)
+    embedding_provider: str
     embedding_model: str
     embedding_base_url: str
     embedding_api_key: str | None = field(repr=False)
@@ -55,9 +57,13 @@ def get_model_settings() -> ModelSettings:
     chat_api_key = first_available_env("MONI_API_KEY", "OPENAI_API_KEY")
     embedding_api_key = first_available_env("MONI_API_KEY", "OPENAI_API_KEY")
     return ModelSettings(
+        chat_provider=_clean_env("CHAT_PROVIDER", "openai_compatible")
+        or "openai_compatible",
         chat_model=_clean_env("OPENAI_MODEL", "deepseek-v4-pro") or "deepseek-v4-pro",
         chat_base_url=base_url or "",
         chat_api_key=chat_api_key,
+        embedding_provider=_clean_env("EMBEDDING_PROVIDER", "openai_compatible")
+        or "openai_compatible",
         embedding_model=_clean_env("OPENAI_EMBEDDING_MODEL", "text-embedding-v4")
         or "text-embedding-v4",
         embedding_base_url=base_url or "",

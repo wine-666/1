@@ -2,7 +2,7 @@ import copy
 from typing import Any
 
 from spacecraft_design.engineering.communications_capacity import CommunicationsCapacityEvaluator
-from spacecraft_design.missions.mission_routing import MissionCapabilityRouter
+from spacecraft_design.workflow.capability_routing import MissionCapabilityRouter
 from spacecraft_design.engineering.observation_performance import ObservationPerformanceEvaluator
 from spacecraft_design.integration.payload_interfaces import PayloadInterfaceEvaluator
 from spacecraft_design.engineering.payload_modes import PayloadModeMatrixEvaluator

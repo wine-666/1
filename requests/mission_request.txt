@@ -1,0 +1,1 @@
+Design an Earth-observation spacecraft in a 550 km sun-synchronous orbit. The mission shall provide multispectral imaging with 5 m ground resolution for a two-year mission lifetime.

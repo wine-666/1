@@ -1,0 +1,187 @@
+{
+  "freeze_contract_version": "1.1",
+  "workflow_version": "0.48.0",
+  "initialized_at": "2026-07-29T05:04:05.718321+00:00",
+  "frozen_interface_files": [
+    {
+      "interface_id": "workflow_contract",
+      "path": "configs/workflow.yaml",
+      "legacy_paths": [],
+      "sha256": "d8f5bc1a3ce85838807ddd579ca2e4d27fb73bf2285bf09780958559c17e8f4c",
+      "size_bytes": 13521
+    },
+    {
+      "interface_id": "agent_contract",
+      "path": "configs/agents.yaml",
+      "legacy_paths": [],
+      "sha256": "7be77350215090398e55bbb6fc8f67d43c214bca34f89521444ed15e1105986e",
+      "size_bytes": 13388
+    },
+    {
+      "interface_id": "subsystem_interface_contract",
+      "path": "configs/interfaces.yaml",
+      "legacy_paths": [],
+      "sha256": "040e75319a3067cdd0ff2b2de351709f7d0238def014281c4b097a3a85eede5b",
+      "size_bytes": 5070
+    },
+    {
+      "interface_id": "physical_constraint_contract",
+      "path": "configs/constraints.yaml",
+      "legacy_paths": [],
+      "sha256": "a67d0ac9696ea1893bccc63e596480a13907589fc224e08f29823a00a71911b6",
+      "size_bytes": 3943
+    },
+    {
+      "interface_id": "verification_rule_contract",
+      "path": "configs/verification_rules.yaml",
+      "legacy_paths": [],
+      "sha256": "5ce16c3a0bf0e0ba36c36e01474cdeac1a55357d679078e921f77c7c4246d1e2",
+      "size_bytes": 16923
+    },
+    {
+      "interface_id": "mission_family_contract",
+      "path": "configs/mission_families.yaml",
+      "legacy_paths": [],
+      "sha256": "1c7817dc8819ab33a443265ece050b4a20a41b6ff707c1d19d63baff274c5324",
+      "size_bytes": 4484
+    },
+    {
+      "interface_id": "capability_promotion_contract",
+      "path": "configs/capability_promotion.yaml",
+      "legacy_paths": [],
+      "sha256": "9aa0070bad6cd52c95654a95f86c6bf360b49cca794984d2fbaca6ec39374d00",
+      "size_bytes": 7430
+    },
+    {
+      "interface_id": "simulation_backend_contract",
+      "path": "configs/simulation.yaml",
+      "legacy_paths": [],
+      "sha256": "dc23c0c2b701bb5f0ef643dc693aaf561147f32ef51c365c845c2b76d08abad5",
+      "size_bytes": 5703
+    },
+    {
+      "interface_id": "material_property_contract",
+      "path": "configs/materials.yaml",
+      "legacy_paths": [],
+      "sha256": "b5944d663b1cd8b8f19301dcdb416569c4f7ab491a507a2977ae4ea5e4738d0a",
+      "size_bytes": 2664
+    },
+    {
+      "interface_id": "mission_profile_interface",
+      "path": "spacecraft_design/missions/mission_profiles.py",
+      "legacy_paths": [
+        "mission_profiles.py"
+      ],
+      "sha256": "afdae094e9d1e4e49d959be089c78e6dc259300cd61aea3ee5aaaa35ef211b46",
+      "size_bytes": 1135
+    },
+    {
+      "interface_id": "mission_routing_interface",
+      "path": "spacecraft_design/missions/mission_routing.py",
+      "legacy_paths": [
+        "mission_routing.py"
+      ],
+      "sha256": "68c2be14600378d2e280ed970a86fe88eb628cc3f61b6598cf6b310df179d4b9",
+      "size_bytes": 185
+    },
+    {
+      "interface_id": "multi_agent_workflow_interface",
+      "path": "spacecraft_design/agents/multi_agent.py",
+      "legacy_paths": [
+        "multi_agent.py"
+      ],
+      "sha256": "29a02d227e6851d553a63ee1e43a0abfca74dc722862f7cfc3e0d27259de6625",
+      "size_bytes": 34978
+    },
+    {
+      "interface_id": "requirements_compiler_interface",
+      "path": "spacecraft_design/workflow/requirements_engine.py",
+      "legacy_paths": [
+        "requirements_engine.py"
+      ],
+      "sha256": "27b1271b7d7a65cf02e121351a28be9c64c88d1f76862a7a62c2d99edf992811",
+      "size_bytes": 21638
+    },
+    {
+      "interface_id": "physics_gate_interface",
+      "path": "spacecraft_design/gates/physics_constraints.py",
+      "legacy_paths": [
+        "physics_constraints.py"
+      ],
+      "sha256": "3f98e0297e0d66d4727f5577538f248a0df0a5c043925ea31a6576b440d9fc71",
+      "size_bytes": 45509
+    },
+    {
+      "interface_id": "engineering_simulation_interface",
+      "path": "spacecraft_design/engineering/engineering_simulation.py",
+      "legacy_paths": [
+        "engineering_simulation.py"
+      ],
+      "sha256": "83b7e29d046d147b40d0a3e1e1660a12f307a50b4757dd30df9adb55f25dfe29",
+      "size_bytes": 2119
+    },
+    {
+      "interface_id": "spacecraft_cad_interface",
+      "path": "spacecraft_design/engineering/spacecraft_cad.py",
+      "legacy_paths": [
+        "spacecraft_cad.py"
+      ],
+      "sha256": "48086f35583963d9205fecab7700f5b345bf4d83537ea3238ddc6f7678ce435d",
+      "size_bytes": 325
+    },
+    {
+      "interface_id": "cross_family_release_command",
+      "path": "scripts/release/run_cross_family_release_matrix.py",
+      "legacy_paths": [
+        "scripts/run_cross_family_release_matrix.py"
+      ],
+      "sha256": "39bf7299e2c5adb8386639c57c663b95f77493e2268a0cc43e9e728573a6a8f0",
+      "size_bytes": 14480
+    },
+    {
+      "interface_id": "convergence_release_command",
+      "path": "scripts/release/generate_convergence_release.py",
+      "legacy_paths": [
+        "scripts/generate_convergence_release.py"
+      ],
+      "sha256": "c0cde88b77794838345a4549f1617f0a833be32136a21180081801d7860f5c73",
+      "size_bytes": 11673
+    },
+    {
+      "interface_id": "post_freeze_audit_command",
+      "path": "scripts/release/audit_post_freeze_changes.py",
+      "legacy_paths": [
+        "scripts/audit_post_freeze_changes.py"
+      ],
+      "sha256": "efe673bb72c509bb1178c88b16f36be90f9f08502860552e3720c65184136ca0",
+      "size_bytes": 8346
+    },
+    {
+      "interface_id": "task_closure_plan_command",
+      "path": "scripts/release/generate_task_capability_closure_plan.py",
+      "legacy_paths": [
+        "scripts/generate_task_capability_closure_plan.py"
+      ],
+      "sha256": "71c1b6e6d6fc52d75ff6ee7ccd71d334b43990588405ae1787a05d1b53ca2a75",
+      "size_bytes": 7812
+    },
+    {
+      "interface_id": "project_acceptance_command",
+      "path": "scripts/validation/run_project_final_acceptance.py",
+      "legacy_paths": [
+        "scripts/run_project_final_acceptance.py"
+      ],
+      "sha256": "8811dd0b61af7631adb7a10be15d5be2111c26d926acd3808375e60cb8b97864",
+      "size_bytes": 7663
+    },
+    {
+      "interface_id": "regression_runner_command",
+      "path": "scripts/validation/run_tests.py",
+      "legacy_paths": [
+        "scripts/run_tests.py"
+      ],
+      "sha256": "27c6b1a3cf6d8ad197431e7b9a6e1d531aa2f21e6759716aa81c10ef9206dee2",
+      "size_bytes": 6153
+    }
+  ]
+}

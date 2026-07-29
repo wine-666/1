@@ -2,6 +2,8 @@ import copy
 import math
 from typing import Any
 
+from spacecraft_design.workflow.trade_decisions import resolve_feasible_candidate
+
 
 STANDARD_GRAVITY_M_S2 = 9.80665
 
@@ -61,6 +63,12 @@ class PropulsionArchitectureEvaluator:
             }
 
         selected = min(feasible, key=lambda candidate: float(candidate["score"]))
+        selected, trade_decision = resolve_feasible_candidate(
+            mission_config=synchronized,
+            decision_id="propulsion_architecture",
+            candidates=candidates,
+            default_candidate=selected,
+        )
         propulsion["input_thrust_n"] = propulsion.get("thrust_n")
         propulsion["thrust_sizing_mode"] = "mission_timed_architecture_trade"
         propulsion["architecture_id"] = selected["candidate_id"]
@@ -91,9 +99,14 @@ class PropulsionArchitectureEvaluator:
             "minimum_operational_thrust_n": round(minimum_operational_thrust_n, 9),
             "thrust_design_factor": thrust_design_factor,
             "required_single_failure_thrust_n": round(required_single_failure_thrust_n, 9),
-            "selection_authority": "deterministic_physics_and_redundancy_gates",
+            "selection_authority": (
+                "user_with_deterministic_physics_and_redundancy_gates"
+                if trade_decision["selection_authority"] == "user"
+                else "deterministic_physics_and_redundancy_gates"
+            ),
             "selected_architecture": copy.deepcopy(selected),
             "candidates": candidates,
+            "trade_decision": trade_decision,
             "checks": [
                 self._check(
                     "nominal_event_window",

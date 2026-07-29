@@ -7,11 +7,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[2]
 FRAMEWORK = ROOT / "doc/framework"
 JSON_OUTPUT = FRAMEWORK / "project_final_acceptance.json"
 MARKDOWN_OUTPUT = FRAMEWORK / "project_final_acceptance.md"
+
+
+def release_root() -> Path:
+    policy = yaml.safe_load(
+        (ROOT / "configs/post_freeze_change_control.yaml").read_text(encoding="utf-8")
+    )["change_control"]
+    return (ROOT / policy["baseline_path"]).parent
 
 
 def check(check_id: str, passed: bool, actual: Any, expected: Any) -> dict[str, Any]:
@@ -29,7 +38,7 @@ def run(command: list[str]) -> dict[str, Any]:
 
 
 def verify_checksums() -> bool:
-    manifest = FRAMEWORK / "convergence_release_v0.47.0/CHECKSUMS.sha256"
+    manifest = release_root() / "CHECKSUMS.sha256"
     for line in manifest.read_text(encoding="ascii").splitlines():
         expected, relative = line.split("  ", 1)
         actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
@@ -85,7 +94,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--full-validation",
         action="store_true",
-        help="Run the cross-family matrix, 53-test quick suite, and encoding gate.",
+        help="Run the cross-family matrix, quick regression suite, and encoding gate.",
     )
     return parser.parse_args()
 
@@ -93,6 +102,12 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     validation_runs = []
+    validation_runs.append(
+        run([sys.executable, "scripts/validation/audit_self_evaluation_coverage.py"])
+    )
+    validation_runs.append(
+        run([sys.executable, "scripts/validation/validate_sandbox_delivery.py"])
+    )
     validation_runs.append(
         run([sys.executable, "scripts/release/generate_task_capability_closure_plan.py"])
     )
@@ -115,10 +130,16 @@ def main() -> int:
 
     matrix = json.loads((FRAMEWORK / "cross_family_release_matrix.json").read_text(encoding="utf-8"))
     release = json.loads(
-        (FRAMEWORK / "convergence_release_v0.47.0/reproducibility_audit.json").read_text(encoding="utf-8")
+        (release_root() / "reproducibility_audit.json").read_text(encoding="utf-8")
     )
     drift = json.loads((FRAMEWORK / "post_freeze_change_audit.json").read_text(encoding="utf-8"))
     closure = json.loads((FRAMEWORK / "task_capability_closure_plan.json").read_text(encoding="utf-8"))
+    self_reviews = json.loads(
+        (FRAMEWORK / "llm_self_evaluation_coverage.json").read_text(encoding="utf-8")
+    )
+    sandbox_delivery = json.loads(
+        (FRAMEWORK / "sandbox_delivery_acceptance.json").read_text(encoding="utf-8")
+    )
     capability = json.loads(
         (
             ROOT
@@ -132,6 +153,27 @@ def main() -> int:
         check("post_freeze_drift", drift["drift_count"] == 0, drift["drift_count"], 0),
         check("capability_promotion", capability["status"] == "pass", capability["status"], "pass"),
         check("task_closure_plan", closure["status"] == "pass", closure["status"], "pass"),
+        check(
+            "formal_llm_self_evaluation_coverage",
+            self_reviews["status"] == "pass"
+            and self_reviews["completed_count"] == self_reviews["mission_count"],
+            {
+                "status": self_reviews["status"],
+                "completed_count": self_reviews["completed_count"],
+                "mission_count": self_reviews["mission_count"],
+            },
+            "pass with all formal missions complete",
+        ),
+        check(
+            "offline_sandbox_delivery",
+            sandbox_delivery["status"] == "pass"
+            and sandbox_delivery["failed_check_count"] == 0,
+            {
+                "status": sandbox_delivery["status"],
+                "failed_check_count": sandbox_delivery["failed_check_count"],
+            },
+            "pass with zero failed checks",
+        ),
         check("release_checksums", verify_checksums(), "verified" if verify_checksums() else "mismatch", "verified"),
         check(
             "mission_core_closure",

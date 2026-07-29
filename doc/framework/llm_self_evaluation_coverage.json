@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-29T07:42:59.586637+00:00",
+  "status": "pass",
+  "freeze_gate": "formal_release_mission_llm_self_evaluation_coverage",
+  "mission_count": 3,
+  "completed_count": 3,
+  "missing_count": 0,
+  "missions": [
+    {
+      "mission_id": "large_earth_observation",
+      "scenario_id": "large_earth_observation_stage_test",
+      "deterministic_status": "pass",
+      "llm_self_evaluation_complete": true,
+      "llm_review_status": "completed_with_unsupported_findings",
+      "artifacts": {
+        "json": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\outputs\\state\\llm_self_evaluation.json",
+          "exists": true,
+          "size_bytes": 10409,
+          "sha256": "fc26fa2bbcdbc67bbfc3c0ffb1e092acf17820db734ae6ad44d2a5590edbe2ca"
+        },
+        "markdown": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\docs\\llm_self_evaluation.md",
+          "exists": true,
+          "size_bytes": 4804,
+          "sha256": "e4537d984ca9854125c404294c7c57db7069287cd5cd870939bd7f5039064569"
+        },
+        "pdf": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\large_earth_observation_stage_test\\docs\\llm_self_evaluation.pdf",
+          "exists": true,
+          "size_bytes": 203533,
+          "sha256": "4f2721fbfce1bf0621a5d2a50ede5da2369becb3787828b9a2fde10f70ef3b5a"
+        }
+      }
+    },
+    {
+      "mission_id": "lunar_12u_observation",
+      "scenario_id": "lunar_12u_stage_test",
+      "deterministic_status": "pass",
+      "llm_self_evaluation_complete": true,
+      "llm_review_status": "completed_with_unsupported_findings",
+      "artifacts": {
+        "json": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\outputs\\state\\llm_self_evaluation.json",
+          "exists": true,
+          "size_bytes": 7655,
+          "sha256": "a4c50aec60c925d040195a204f4545cc1152adf5d9dd15c2813e97afac13e7ff"
+        },
+        "markdown": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\docs\\llm_self_evaluation.md",
+          "exists": true,
+          "size_bytes": 4050,
+          "sha256": "1e96106405b799702c03fbc8eedf8a7ba40770da042b14da029ee3b71538961b"
+        },
+        "pdf": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\lunar_12u_stage_test\\docs\\llm_self_evaluation.pdf",
+          "exists": true,
+          "size_bytes": 203204,
+          "sha256": "6fdd674e174a10850f9bbc5d271742c4081d41d095d3191de50a6060db6af9a0"
+        }
+      }
+    },
+    {
+      "mission_id": "leo_communications",
+      "scenario_id": "leo_communications_demo",
+      "deterministic_status": "pass",
+      "llm_self_evaluation_complete": true,
+      "llm_review_status": "completed_with_unsupported_findings",
+      "artifacts": {
+        "json": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\outputs\\state\\llm_self_evaluation.json",
+          "exists": true,
+          "size_bytes": 9055,
+          "sha256": "be2b9a6d9bac323f4526e8a40f0993ee224f6c414124d03de2cae1b8b1f27dad"
+        },
+        "markdown": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\docs\\llm_self_evaluation.md",
+          "exists": true,
+          "size_bytes": 3848,
+          "sha256": "5472ad04d08f2d6fab54d13d7b3af5f521e6c9ce5a7ec73f543d8a6cca0644fa"
+        },
+        "pdf": {
+          "path": "F:\\cubeset\\cubesat_mvp\\tasks\\leo_communications_demo\\docs\\llm_self_evaluation.pdf",
+          "exists": true,
+          "size_bytes": 189160,
+          "sha256": "e14a8f650cfc45ce1d3c9466ec57ebcda228d17910e693261c9a2a76c64137c0"
+        }
+      }
+    }
+  ],
+  "deterministic_engineering_authority_unchanged": true
+}

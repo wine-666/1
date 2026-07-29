@@ -2,6 +2,8 @@ schema_version: 1
 always_run_steps: []
 
 invalidation_rules:
+  - path_prefix: scenario.design_decisions
+    steps: [design_loop]
   - path_prefix: scenario
     steps: [capability_route, capability_arbitration, knowledge, mission]
   - path_prefix: mission

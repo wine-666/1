@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "workflow_version": "0.49.0",
+  "profiles": {
+    "core": {
+      "file_count": 340,
+      "approximate_archive_size_mb": 0.8,
+      "secret_free": true,
+      "zip_crc_verified": true,
+      "isolated_extract_init_acceptance": "pass"
+    },
+    "knowledge": {
+      "file_count": 72,
+      "archive_size_bytes": 597361355,
+      "uncompressed_size_bytes": 839642790,
+      "secret_free": true,
+      "zip_crc_verified": true,
+      "quarantine_included": false
+    }
+  },
+  "active_release_checksum_verified": true,
+  "clean_environment_provider_status": "configuration_required",
+  "runtime_state_included": false,
+  "secrets_included": false
+}

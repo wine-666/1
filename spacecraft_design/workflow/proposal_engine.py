@@ -1,11 +1,8 @@
-import json
 from typing import Any, Protocol
-
-from openai import OpenAI
 
 from spacecraft_design.workflow.architecture_space import ArchitectureSpace
 from spacecraft_design.workflow.design_space import DesignSpace, get_path
-from spacecraft_design.integration.settings import get_model_settings
+from spacecraft_design.integration.providers import build_json_chat_provider
 
 
 class ProposalProvider(Protocol):
@@ -94,14 +91,7 @@ class OpenAIProposalProvider:
     name = "openai_compatible"
 
     def __init__(self) -> None:
-        settings = get_model_settings()
-        if not settings.chat_api_key:
-            raise RuntimeError("Missing MONI_API_KEY or OPENAI_API_KEY for AI proposals.")
-        kwargs: dict[str, Any] = {"api_key": settings.chat_api_key}
-        if settings.chat_base_url:
-            kwargs["base_url"] = settings.chat_base_url
-        self.client = OpenAI(**kwargs)
-        self.model = settings.chat_model
+        self.provider = build_json_chat_provider()
 
     def propose_candidates(
         self,
@@ -140,22 +130,14 @@ class OpenAIProposalProvider:
         return payload.get("patches", [])
 
     def _request(self, instruction: str, payload: dict[str, Any]) -> dict[str, Any]:
-        response = self.client.chat.completions.create(
-            model=self.model,
-            temperature=0,
-            response_format={"type": "json_object"},
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are a spacecraft concept design proposal agent. You do not approve designs. "
-                        "You only propose bounded design-variable changes; deterministic tools and rules decide acceptance."
-                    ),
-                },
-                {"role": "user", "content": instruction + "\n" + json.dumps(payload, ensure_ascii=False)},
-            ],
+        return self.provider.complete_json(
+            system_prompt=(
+                "You are a spacecraft concept design proposal agent. You do not approve designs. "
+                "You only propose bounded design-variable changes; deterministic tools and rules decide acceptance."
+            ),
+            instruction=instruction,
+            user_payload=payload,
         )
-        return json.loads(response.choices[0].message.content or "{}")
 
 
 def build_proposal_provider(mode: str) -> ProposalProvider:

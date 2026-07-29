@@ -222,14 +222,20 @@ class ZonedInternalLayoutOptimizer:
                     layer_bottom += shelf_height + clearance_mm
                 packing_axis = "adaptive_shelf_layers"
 
+        missing_components = sorted(set(component_sizes_mm) - set(centers))
         packed_bay_top = max(
-            centers[name][2] + component_sizes_mm[name][2] / 2.0
-            for name in component_sizes_mm
+            (
+                centers[name][2] + component_sizes_mm[name][2] / 2.0
+                for name in centers
+            ),
+            default=bay_bottom,
         )
         vertical_clearance = payload_bottom - packed_bay_top
         status = (
             "pass"
-            if packing_axis != "unresolved" and vertical_clearance >= clearance_mm
+            if not missing_components
+            and packing_axis != "unresolved"
+            and vertical_clearance >= clearance_mm
             else "fail"
         )
         deck_z_mm = [
@@ -242,6 +248,7 @@ class ZonedInternalLayoutOptimizer:
             "method": "adaptive_zoned_clearance_packing",
             "clearance_mm": clearance_mm,
             "packing_axis": packing_axis,
+            "missing_component_centers": missing_components,
             "vertical_clearance_to_payload_mm": round(vertical_clearance, 6),
             "component_centers_mm": {
                 name: [round(value, 6) for value in center]

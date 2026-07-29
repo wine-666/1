@@ -3,6 +3,8 @@ __pycache__/
 .env
 tasks/generated/
 outputs/
+dist/
+requests/guided_session_state.json
 tasks/**/outputs/
 tasks/**/deliverables/
 tasks/**/docs/

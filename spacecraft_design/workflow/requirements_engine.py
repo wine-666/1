@@ -7,8 +7,21 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from spacecraft_design.missions.mission_profiles import load_mission_profile
-from spacecraft_design.missions.mission_routing import MissionCapabilityRouter
+from spacecraft_design.workflow.capability_routing import MissionCapabilityRouter
 from spacecraft_design.engineering.celestial_environment import get_celestial_body
+from spacecraft_design.workflow.request_localization import (
+    MASS_LIMIT_PATTERN,
+    RESOLUTION_PATTERN,
+    REVISIT_PATTERN,
+    UNIT_SIZE_PATTERN,
+    central_body_label,
+    detect_mission_family,
+    detect_requested_capabilities,
+    duration_days,
+    is_sun_synchronous,
+    mission_name,
+    payload_name,
+)
 
 
 @dataclass
@@ -30,6 +43,7 @@ class MissionRequirementCompiler:
         if not normalized:
             raise ValueError("Mission requirement text cannot be empty")
         family = self._mission_family(normalized)
+        requested_unit_size = self._number(normalized, UNIT_SIZE_PATTERN)
         requested_capabilities = self._requested_capabilities(
             normalized,
             family,
@@ -183,6 +197,8 @@ class MissionRequirementCompiler:
             ]
         else:
             profile = copy.deepcopy(load_mission_profile(base_profile))
+            if family == "earth_observation" and requested_unit_size is None:
+                self._apply_unconstrained_earth_platform(profile)
         request_id = hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:12]
         profile["scenario"]["id"] = f"generated_{request_id}"
         profile["scenario"]["family"] = family
@@ -259,7 +275,7 @@ class MissionRequirementCompiler:
         gaps = []
         conflicts = []
 
-        unit_size = self._number(normalized, r"(\d+(?:\.\d+)?)\s*[uU](?:立方星)?")
+        unit_size = requested_unit_size
         if unit_size is not None:
             unit_size = int(unit_size)
             baseline_unit_size = int(profile["mission"]["unit_size"])
@@ -276,10 +292,19 @@ class MissionRequirementCompiler:
             elif unit_size != baseline_unit_size:
                 gaps.append("平台规格已修改，但分系统质量、功率和CAD内部布局尚未按U数自动缩放")
         else:
-            if family == "leo_communications":
-                gaps.append(
-                    "未设置固定U数；平台尺度由通信容量、功率、热控和物理包络反推"
-                )
+            if profile.get("platform", {}).get("sizing_mode") == (
+                "mass_optimized_unconstrained_volume"
+            ):
+                if family == "leo_communications":
+                    gaps.append(
+                        "未设置固定U数；平台尺度由通信容量、功率、热控和物理包络反推"
+                    )
+                else:
+                    gaps.append(
+                        "No fixed CubeSat envelope was requested; platform dimensions "
+                        "are derived from payload, power, thermal, propulsion, material, "
+                        "packing, and deployment physics."
+                    )
             else:
                 gaps.append("平台规格未给出；当前任务保留基线平台并等待性能驱动尺寸模型")
 
@@ -319,7 +344,7 @@ class MissionRequirementCompiler:
                     f"concept-design minimum {minimum_altitude_km:g} km for "
                     f"{profile['scenario']['central_body']}."
                 )
-            orbit_label = "月球" if family == "lunar_observation" else "地球"
+            orbit_label = central_body_label(family)
             profile["mission"]["target_orbit"] = f"{altitude_km:g} km {orbit_label}近圆轨道"
             requirements.append(
                 Requirement(
@@ -332,7 +357,7 @@ class MissionRequirementCompiler:
         else:
             gaps.append("轨道高度未给出，沿用场景基线")
 
-        if re.search(r"太阳同步|sun[- ]?synchronous|\bSSO\b", normalized, re.I):
+        if is_sun_synchronous(normalized):
             profile["mission"]["target_orbit"] = profile["mission"]["target_orbit"].replace("近圆轨道", "太阳同步近圆轨道")
             requirements.append(
                 Requirement(
@@ -354,7 +379,7 @@ class MissionRequirementCompiler:
 
         resolution_m = self._number(
             normalized,
-            r"(?:(?:分辨率|resolution)(?:不低于|优于|达到|为|[:：])?\s*(\d+(?:\.\d+)?)\s*(?:m|米)|(\d+(?:\.\d+)?)\s*(?:m|米)\s*(?:分辨率|resolution))",
+            RESOLUTION_PATTERN,
         )
         if resolution_m is not None:
             profile["budgets"]["payload"]["target_ground_resolution_m"] = resolution_m
@@ -369,7 +394,7 @@ class MissionRequirementCompiler:
 
         revisit_days = self._number(
             normalized,
-            r"(?:(?:重访|revisit)(?:周期|time)?(?:不超过|优于|为|[:：])?\s*(\d+(?:\.\d+)?)\s*(?:天|day)|(\d+(?:\.\d+)?)\s*(?:天|day)\s*(?:重访|revisit))",
+            REVISIT_PATTERN,
         )
         if revisit_days is not None:
             requirements.append(
@@ -381,7 +406,7 @@ class MissionRequirementCompiler:
             gaps.append("重访指标尚未进入多轨覆盖优化和星座规模设计")
 
         mass_limit = self._number(
-            normalized, r"(?:质量|mass)(?:不超过|小于|limit|[:：])?\s*(\d+(?:\.\d+)?)\s*kg"
+            normalized, MASS_LIMIT_PATTERN
         )
         if mass_limit is not None:
             profile["budgets"]["mass"]["system_limit_kg"] = mass_limit
@@ -409,42 +434,11 @@ class MissionRequirementCompiler:
 
     @staticmethod
     def _mission_family(text: str) -> str:
-        lunar = re.search(r"月球|绕月|月表|lunar|moon", text, re.I)
-        earth = re.search(r"地球观测|遥感|灾害监测|Earth observation|remote sensing", text, re.I)
-        communications = re.search(
-            r"星链|宽带通信|通信卫星|通信星座|broadband communications?|"
-            r"communications? satellite|Starlink|telemetry relay",
-            text,
-            re.I,
-        )
-        if lunar and earth:
-            raise ValueError("Mission text contains conflicting Earth and lunar mission families")
-        if lunar:
-            return "lunar_observation"
-        if earth:
-            return "earth_observation"
-        if communications:
-            return "leo_communications"
-        return "earth_observation"
+        return detect_mission_family(text)
 
     @staticmethod
     def _requested_capabilities(text: str, family: str) -> list[str]:
-        requested = []
-        if re.search(
-            r"communications? relay|telemetry relay|relay service|"
-            r"通信中继|遥测中继|数据中继",
-            text,
-            re.I,
-        ):
-            requested.append("communications_relay")
-        if family == "earth_observation" and re.search(
-            r"broadband communications?|multibeam communications?|"
-            r"宽带通信|多波束通信",
-            text,
-            re.I,
-        ):
-            requested.append("multibeam_communications")
-        return requested
+        return detect_requested_capabilities(text, family)
 
     @staticmethod
     def _number(text: str, pattern: str) -> float | None:
@@ -455,51 +449,56 @@ class MissionRequirementCompiler:
 
     @staticmethod
     def _duration_days(text: str) -> int | None:
-        match = re.search(
-            r"(?:\u4efb\u52a1\u5bff\u547d|\u8bbe\u8ba1\u5bff\u547d|\u5bff\u547d|mission\s+lifetime|lifetime)"
-            r"\s*(?:(?:\u4e0d\u5c11\u4e8e|\u4e0d\u4f4e\u4e8e|\u4e3a|of|[:\uff1a])\s*)?"
-            r"(\d+(?:\.\d+)?)\s*(\u5929|\u65e5|days?|years?|\u5e74)",
-            text,
-            re.I,
-        )
-        if not match:
-            return None
-        value = float(match.group(1))
-        return int(
-            round(
-                value * 365
-                if match.group(2).lower() in {"\u5e74", "year", "years"}
-                else value
-            )
-        )
+        return duration_days(text)
 
     @staticmethod
     def _payload(text: str) -> str:
-        if re.search(
-            r"星链|宽带通信|通信卫星|broadband communications?|"
-            r"communications? satellite|Starlink",
-            text,
-            re.I,
-        ):
-            return "多波束宽带通信与遥测中继载荷"
-        if re.search(r"高光谱|hyperspectral", text, re.I):
-            return "小型高光谱成像载荷"
-        if re.search(r"红外|infrared", text, re.I):
-            return "小型红外成像载荷"
-        if re.search(r"多光谱|multispectral", text, re.I):
-            return "小型多光谱成像载荷"
-        if re.search(r"雷达|SAR|synthetic aperture", text, re.I):
-            return "合成孔径雷达载荷（当前详细模型缺失）"
-        return "任务载荷类型待进一步确认"
+        return payload_name(text)
 
     @staticmethod
     def _mission_name(text: str, family: str) -> str:
-        prefix = {
-            "lunar_observation": "月球观测",
-            "earth_observation": "地球观测",
-            "leo_communications": "近地轨道宽带通信",
-        }[family]
-        return f"用户需求驱动的{prefix}卫星"
+        return mission_name(family)
+
+    @staticmethod
+    def _apply_unconstrained_earth_platform(profile: dict[str, Any]) -> None:
+        scalable = load_mission_profile("leo_communications_demo")
+        profile["platform"] = copy.deepcopy(scalable["platform"])
+        profile["platform"]["class"] = "physics_sized_earth_observation_platform"
+        physical_assumptions = profile["platform"]["physical_assumptions"]
+        physical_assumptions["structure_areal_mass_kg_m2"] = 5.62
+        physical_assumptions["internal_deck_count_for_mass"] = 4
+        mass = profile["budgets"]["mass"]
+        mass.pop("system_limit_kg", None)
+        mass["objective"] = "minimize_wet_mass"
+        mass["reference_mass_kg"] = sum(
+            float(value) for value in mass.get("subsystems_kg", {}).values()
+        )
+        scalable_power = scalable["budgets"]["power"]
+        for key in (
+            "solar_array_tracking_limit_deg",
+            "solar_array_tracking_rate_deg_s",
+            "maximum_tracking_saturation_fraction",
+        ):
+            profile["budgets"]["power"][key] = scalable_power[key]
+        scalable_propulsion = scalable["budgets"]["propulsion"]
+        for key in (
+            "auto_size_propellant",
+            "propellant_design_factor",
+            "align_thrust_axis_to_center_of_mass",
+            "thrust_n",
+            "scheduled_event_delta_v_m_s",
+            "maneuver_window_s",
+            "minimum_propellant_reserve_kg",
+            "operation_power_w",
+        ):
+            profile["budgets"]["propulsion"][key] = scalable_propulsion[key]
+        profile["scenario"]["knowledge_queries"] = [
+            query.replace("CubeSat", "spacecraft")
+            for query in profile["scenario"].get("knowledge_queries", [])
+        ]
+        profile["scenario"].setdefault("key_constraints", []).append(
+            "No fixed mass or deployer-volume ceiling applies unless explicitly requested."
+        )
 
 
 def serialize_compilation(compilation: dict[str, Any]) -> str:

@@ -3,6 +3,8 @@ from typing import Any
 
 import yaml
 
+from spacecraft_design.integration.config_registry import ConfigurationRegistry
+
 
 class CapabilityPromotionEvaluator:
     def __init__(self, project_root: Path, policy_path: Path) -> None:
@@ -13,9 +15,11 @@ class CapabilityPromotionEvaluator:
         policy = self.policy["promotion_policy"]
         minimum_references = int(policy["minimum_reference_missions"])
         forbidden_literals = list(policy["forbidden_task_literals"])
-        workflow_source = (
-            self.project_root / "configs" / "workflow.yaml"
-        ).read_text(encoding="utf-8")
+        registry = ConfigurationRegistry(
+            self.project_root / "configs" / "configuration_registry.yaml",
+            self.project_root,
+        )
+        workflow_source = registry.resolve("workflow.main").read_text(encoding="utf-8")
         agent_registry_source = (
             self.project_root / "spacecraft_design/agents/multi_agent.py"
         ).read_text(encoding="utf-8")

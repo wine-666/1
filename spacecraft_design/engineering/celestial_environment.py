@@ -4,9 +4,10 @@ from typing import Any
 import yaml
 
 from spacecraft_design.integration.settings import PROJECT_ROOT
+from spacecraft_design.integration.config_registry import config_by_id
 
 
-DEFAULT_BODY_CONFIG = PROJECT_ROOT / "configs" / "celestial_bodies.yaml"
+DEFAULT_BODY_CONFIG = config_by_id("integration.celestial_bodies")
 
 
 class CelestialBodyRegistry:

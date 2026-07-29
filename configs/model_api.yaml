@@ -3,6 +3,7 @@
 
 chat_model:
   provider: openai_compatible
+  provider_env: CHAT_PROVIDER
   client: langchain_openai.ChatOpenAI
   api_key_env_priority:
     - MONI_API_KEY
@@ -13,10 +14,13 @@ chat_model:
   default_model: deepseek-v4-pro
   used_by:
     - main.py
-    - proposal_engine.py
+    - spacecraft_design/integration/providers.py
+    - spacecraft_design/workflow/proposal_engine.py
+    - spacecraft_design/engineering/solar_array_architecture.py
 
 embedding_model:
   provider: openai_compatible
+  provider_env: EMBEDDING_PROVIDER
   client: openai.OpenAI
   api_key_env_priority:
     - MONI_API_KEY
@@ -26,6 +30,7 @@ embedding_model:
   model_env: OPENAI_EMBEDDING_MODEL
   default_model: text-embedding-v4
   used_by:
+    - spacecraft_design/integration/providers.py
     - rag/embed_index.py
     - rag/vector_query.py
 

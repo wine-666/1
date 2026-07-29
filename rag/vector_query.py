@@ -3,12 +3,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from spacecraft_design.integration.settings import get_model_settings
+from spacecraft_design.integration.providers import (
+    EmbeddingProvider,
+    build_embedding_provider,
+)
 
 try:
     from .common import (
@@ -28,21 +29,14 @@ except ImportError:
     )
 
 
-def build_client() -> tuple[OpenAI, str]:
-    settings = get_model_settings()
-    if not settings.embedding_api_key:
-        raise RuntimeError("Missing MONI_API_KEY or OPENAI_API_KEY for embedding API.")
-
-    kwargs: dict[str, Any] = {"api_key": settings.embedding_api_key}
-    if settings.embedding_base_url:
-        kwargs["base_url"] = settings.embedding_base_url
-    return OpenAI(**kwargs), settings.embedding_model
+def build_client() -> tuple[EmbeddingProvider, str]:
+    provider = build_embedding_provider()
+    return provider, provider.model
 
 
 def embed_query(text: str) -> list[float]:
     client, model = build_client()
-    response = client.embeddings.create(model=model, input=text)
-    return response.data[0].embedding
+    return client.embed(text)[0]
 
 
 def vector_query(text: str, top_k: int = 6) -> list[dict[str, Any]]:

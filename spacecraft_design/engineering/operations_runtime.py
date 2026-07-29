@@ -6,22 +6,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-import yaml
-
 from spacecraft_design.engineering.operations_event_bus import OperationsEvent, OperationsEventBus
+from spacecraft_design.integration.config_registry import load_config
 from spacecraft_design.integration.ccsds_packets import CcsdsSpacePacketAdapter
 from spacecraft_design.integration.message_transports import MessageTransport, ReliableMessageTransport
-from spacecraft_design.integration.settings import PROJECT_ROOT
 from spacecraft_design.integration.delivery_failure import DeadLetterStore, DeliveryFailurePolicy
 
 
 class TelemetryMessageAdapter:
     def __init__(self, config: dict[str, Any] | None = None) -> None:
-        self.config = config or yaml.safe_load(
-            (PROJECT_ROOT / "configs" / "operations_runtime.yaml").read_text(
-                encoding="utf-8"
-            )
-        )
+        self.config = config or load_config("integration.operations_runtime")
 
     def adapt(self, message: dict[str, Any]) -> OperationsEvent:
         if message.get("message_type") != "telemetry":
@@ -240,11 +234,7 @@ class FdirStateMachine:
 class OperationsRuntimeController:
     def __init__(self, output_root: str | Path) -> None:
         self.output_root = Path(output_root)
-        self.config = yaml.safe_load(
-            (PROJECT_ROOT / "configs" / "operations_runtime.yaml").read_text(
-                encoding="utf-8"
-            )
-        )
+        self.config = load_config("integration.operations_runtime")
         self.telemetry_adapter = TelemetryMessageAdapter(self.config)
         self.operations_adapter = OperationsMessageAdapter()
         self.ccsds_adapter = CcsdsSpacePacketAdapter(self.config)

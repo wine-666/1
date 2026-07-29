@@ -1,0 +1,142 @@
+registry:
+  schema_version: "1.0"
+  records:
+    - id: workflow.main
+      aliases: [workflow]
+      category: workflow
+      path: configs/workflow.yaml
+      required_root_keys: [workflow, steps]
+      frozen_interface_id: workflow_contract
+    - id: workflow.design_loop
+      aliases: [design_loop]
+      category: workflow
+      path: configs/design_loop.yaml
+      required_root_keys: [design_loop, bounds, adjustments, proposal, selection]
+    - id: workflow.design_space
+      aliases: [design_space]
+      category: workflow
+      path: configs/design_space.yaml
+      required_root_keys: [variables]
+    - id: workflow.architecture_space
+      aliases: [architecture_space]
+      category: workflow
+      path: configs/architecture_space.yaml
+      required_root_keys: [required_subsystems, capabilities, required_interfaces, required_modes, allowed_mode_transitions, forbidden_terms]
+    - id: workflow.incremental_execution
+      aliases: [incremental_execution]
+      category: workflow
+      path: configs/incremental_execution.yaml
+      required_root_keys: [schema_version, always_run_steps, invalidation_rules]
+    - id: agents.catalog
+      aliases: [agents]
+      category: agents
+      path: configs/agents.yaml
+      required_root_keys: [agents]
+      frozen_interface_id: agent_contract
+    - id: gates.constraints
+      aliases: [constraints]
+      category: gates
+      path: configs/constraints.yaml
+      required_root_keys: [constraints]
+      frozen_interface_id: physical_constraint_contract
+    - id: gates.knowledge_reasoning
+      aliases: [knowledge_reasoning]
+      category: gates
+      path: configs/knowledge_reasoning.yaml
+      required_root_keys: [scoring, evidence, robustness_feedback, robustness]
+    - id: gates.capability_promotion
+      aliases: [capability_promotion]
+      category: gates
+      path: configs/capability_promotion.yaml
+      required_root_keys: [promotion_policy, capabilities]
+      frozen_interface_id: capability_promotion_contract
+    - id: gates.source_policy
+      aliases: [source_policy]
+      category: gates
+      path: configs/source_policy.yaml
+      required_root_keys: [source_priority, rules]
+    - id: integration.interfaces
+      aliases: [interfaces]
+      category: integration
+      path: configs/interfaces.yaml
+      required_root_keys: [interfaces]
+      frozen_interface_id: subsystem_interface_contract
+    - id: integration.model_api
+      aliases: [model_api]
+      category: integration
+      path: configs/model_api.yaml
+      required_root_keys: [chat_model, embedding_model, web_search]
+    - id: integration.units
+      aliases: [units]
+      category: integration
+      path: configs/units.yaml
+      required_root_keys: [units]
+    - id: integration.subsystems
+      aliases: [subsystems]
+      category: integration
+      path: configs/subsystems.yaml
+      required_root_keys: [subsystems]
+    - id: integration.simulation
+      aliases: [simulation]
+      category: integration
+      path: configs/simulation.yaml
+      required_root_keys: [simulation, orbit_numerical, structure_screening, structure_joint_screening, backends]
+      frozen_interface_id: simulation_backend_contract
+    - id: integration.materials
+      aliases: [materials]
+      category: integration
+      path: configs/materials.yaml
+      required_root_keys: [materials]
+      frozen_interface_id: material_property_contract
+    - id: integration.celestial_bodies
+      aliases: [celestial_bodies]
+      category: integration
+      path: configs/celestial_bodies.yaml
+      required_root_keys: [celestial_bodies]
+    - id: integration.operations_runtime
+      aliases: [operations_runtime]
+      category: integration
+      path: configs/operations_runtime.yaml
+      required_root_keys: [schema_version, event_bus, telemetry, ccsds, reliable_delivery, fdir, transport_plugins]
+    - id: validation.verification_rules
+      aliases: [verification_rules]
+      category: validation
+      path: configs/verification_rules.yaml
+      required_root_keys: [rules]
+      frozen_interface_id: verification_rule_contract
+    - id: validation.release_freeze
+      aliases: [release_freeze]
+      category: validation
+      path: configs/release_freeze.yaml
+      required_root_keys: [release]
+    - id: validation.post_freeze_change_control
+      aliases: [post_freeze_change_control]
+      category: validation
+      path: configs/post_freeze_change_control.yaml
+      required_root_keys: [change_control]
+    - id: missions.families
+      aliases: [mission_families]
+      category: missions
+      path: configs/mission_families.yaml
+      required_root_keys: [mission_families, capability_definitions, common_agents]
+      frozen_interface_id: mission_family_contract
+    - id: missions.earth_observation_leo
+      aliases: [earth_observation_leo]
+      category: missions
+      path: configs/missions/earth_observation_leo.yaml
+      required_root_keys: [scenario, mission, budgets, operations, long_horizon]
+    - id: missions.leo_communications_demo
+      aliases: [leo_communications_demo]
+      category: missions
+      path: configs/missions/leo_communications_demo.yaml
+      required_root_keys: [scenario, mission, budgets, operations, long_horizon, platform, requirements]
+    - id: missions.lunar_orbiter
+      aliases: [lunar_orbiter]
+      category: missions
+      path: configs/missions/lunar_orbiter.yaml
+      required_root_keys: [scenario, mission, budgets, operations, long_horizon, design_contract]
+    - id: knowledge.rag
+      aliases: [rag]
+      category: knowledge
+      path: configs/rag.yaml
+      required_root_keys: [paths, embedding, retrieval, web_search]

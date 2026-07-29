@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "generated_at": "2026-07-29T08:08:44.060634+00:00",
+  "accepted_scope": "offline_new_user_sandbox_handover",
+  "check_count": 10,
+  "failed_check_count": 0,
+  "checks": [
+    {
+      "check_id": "python_contract",
+      "status": "pass",
+      "actual": "3.11",
+      "expected": "3.11"
+    },
+    {
+      "check_id": "provider_substitution_contract",
+      "status": "pass",
+      "actual": {
+        "missing_keys": []
+      },
+      "expected": "chat, embedding, and search configuration surfaces"
+    },
+    {
+      "check_id": "template_secret_safety",
+      "status": "pass",
+      "actual": {
+        "violating_keys": []
+      },
+      "expected": "placeholder or empty credential values only"
+    },
+    {
+      "check_id": "local_environment_exclusion",
+      "status": "pass",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check_id": "operator_entry_files",
+      "status": "pass",
+      "actual": {
+        "missing_files": []
+      },
+      "expected": "all required operator and workflow files"
+    },
+    {
+      "check_id": "editable_request_contract",
+      "status": "pass",
+      "actual": {
+        "request_nonempty": true,
+        "decision_object": true
+      },
+      "expected": {
+        "request_nonempty": true,
+        "decision_object": true
+      }
+    },
+    {
+      "check_id": "cold_start_creation",
+      "status": "pass",
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "check_id": "cold_start_idempotency",
+      "status": "pass",
+      "actual": {
+        "created_count": 3,
+        "preserved_count": 3,
+        "idempotent": true
+      },
+      "expected": "second initialization preserves all user files"
+    },
+    {
+      "check_id": "release_checksum_integrity",
+      "status": "pass",
+      "actual": {
+        "release_root": "doc\\framework\\convergence_release_v0.49.0",
+        "checksum_failures": []
+      },
+      "expected": "all active release checksums match"
+    },
+    {
+      "check_id": "offline_acceptance",
+      "status": "pass",
+      "actual": {
+        "network_probe_performed": false,
+        "env_file_read": false
+      },
+      "expected": {
+        "network_probe_performed": false,
+        "env_file_read": false
+      }
+    }
+  ],
+  "failed_checks": [],
+  "secrets_included": false
+}

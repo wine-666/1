@@ -4,9 +4,10 @@ from typing import Any
 import yaml
 
 from spacecraft_design.integration.settings import PROJECT_ROOT
+from spacecraft_design.integration.config_registry import config_by_id
 
 
-MISSION_PROFILE_DIR = PROJECT_ROOT / "configs" / "missions"
+MISSION_PROFILE_DIR = config_by_id("missions.lunar_orbiter").parent
 DEFAULT_PROFILE = "lunar_orbiter"
 
 

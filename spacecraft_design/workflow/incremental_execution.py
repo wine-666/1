@@ -5,8 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-import yaml
-
+from spacecraft_design.integration.config_registry import ConfigurationRegistry
 from spacecraft_design.integration.external_tool_fingerprints import ExternalToolFingerprinter
 
 ARTIFACT_KEYS = {
@@ -60,6 +59,7 @@ class IncrementalExecutionSession:
         self.mission_config = mission_config
         self.output_root = output_root
         self.project_root = project_root
+        self.configuration_registry = self._configuration_registry()
         workflow = workflow_config["workflow"]
         self.state_path = output_root / workflow["save_state_path"]
         self.cache_path = output_root / workflow["save_execution_cache_path"]
@@ -234,9 +234,16 @@ class IncrementalExecutionSession:
     def _runtime_fingerprint(self) -> str:
         paths = list(self.project_root.glob("*.py"))
         paths.extend((self.project_root / "rag").glob("*.py"))
-        paths.extend((self.project_root / "configs").glob("*.yaml"))
+        if self.configuration_registry is None:
+            paths.extend((self.project_root / "configs").rglob("*.yaml"))
+            paths.extend((self.project_root / "configs").rglob("*.yml"))
+        else:
+            paths.extend(
+                record.path for record in self.configuration_registry.records()
+            )
+            paths.append(self.configuration_registry.registry_path)
         digest = hashlib.sha256()
-        for path in sorted(paths, key=lambda item: item.as_posix().lower()):
+        for path in sorted(set(paths), key=lambda item: item.as_posix().lower()):
             if not path.is_file():
                 continue
             digest.update(path.relative_to(self.project_root).as_posix().encode("utf-8"))
@@ -244,15 +251,25 @@ class IncrementalExecutionSession:
         return digest.hexdigest()
 
     def _external_tool_fingerprints(self) -> dict[str, Any]:
-        path = self.project_root / "configs" / "simulation.yaml"
-        if not path.is_file():
+        if self.configuration_registry is None:
             return ExternalToolFingerprinter().inspect({})
-        config = yaml.safe_load(path.read_text(encoding="utf-8"))
+        config = self.configuration_registry.load("integration.simulation")
         self._merge_nested(
             config,
             self.mission_config.get("simulation_overrides", {}),
         )
         return ExternalToolFingerprinter().inspect(config)
+
+    def _configuration_registry(self) -> ConfigurationRegistry | None:
+        config_root = self.project_root / "configs"
+        registry_path = config_root / "configuration_registry.yaml"
+        if not config_root.exists():
+            return None
+        if not registry_path.is_file():
+            raise ValueError(
+                f"Configuration registry is required for project execution: {registry_path}"
+            )
+        return ConfigurationRegistry(registry_path, self.project_root)
 
     @staticmethod
     def _merge_nested(target: dict[str, Any], override: dict[str, Any]) -> None:

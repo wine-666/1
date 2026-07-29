@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "operational_pass_semantic_gap",
+  "workflow_version": "0.49.0",
+  "test_type": "clean_distribution_unseen_mission_blind_test",
+  "request_id": "02a2fabccd36",
+  "mission_summary": "600 km polar-orbit AIS and ADS-B maritime and aviation traffic monitoring spacecraft with S-band TT&C, X-band mission downlink, deployable solar arrays, orbit maintenance, and disposal capability",
+  "llm_review_requested": false,
+  "external_design_evidence_transmitted": false,
+  "checks": [
+    {
+      "check_id": "clean_core_and_knowledge_extraction",
+      "status": "pass"
+    },
+    {
+      "check_id": "offline_sandbox_acceptance",
+      "status": "pass",
+      "actual": "10/10"
+    },
+    {
+      "check_id": "windows_utf8_bom_input",
+      "status": "pass_after_fix",
+      "actual": "mission_request.txt and design_decision.json accepted with UTF-8 BOM"
+    },
+    {
+      "check_id": "provider_configuration",
+      "status": "pass",
+      "actual": "chat, embedding, and search ready without exposing secrets"
+    },
+    {
+      "check_id": "guided_design_completion",
+      "status": "pass",
+      "actual": "accepted"
+    },
+    {
+      "check_id": "required_delivery_artifacts",
+      "status": "pass",
+      "actual": "report, state, traceability, STEP CAD, trade record, run manifest, and guided receipt present"
+    },
+    {
+      "check_id": "deterministic_engineering_gates",
+      "status": "pass",
+      "actual": {
+        "physics": "pass",
+        "engineering_simulation": "pass",
+        "verification": "pass",
+        "convergence": "convergence_ready"
+      }
+    },
+    {
+      "check_id": "mission_semantic_classification",
+      "status": "fail",
+      "actual": "earth_observation optical-imaging defaults",
+      "expected": "AIS and ADS-B radio-frequency traffic-monitoring payload architecture"
+    },
+    {
+      "check_id": "payload_specialization",
+      "status": "fail",
+      "actual": "payload type unresolved and replaced by multispectral optical defaults",
+      "expected": "AIS and ADS-B receiver channels, antenna coverage, sensitivity, processing, storage, and downlink demand"
+    },
+    {
+      "check_id": "unbounded_platform_contract",
+      "status": "warning",
+      "actual": "no active mass limit, but the compiled profile retained a legacy unit_size value of 6"
+    }
+  ],
+  "artifact_fingerprints": {
+    "design_state_sha256": "11a027751c6d36383f232cd07924169ccae365a2423c4a20745588edf5c6162d",
+    "report_sha256": "eb341c09019aaa1a53d737b4607b57839a3bdf8bc2f4fa42cd115909f01dec3a",
+    "cad_sha256": "3f60dac43a38b56b903b44aec58b3c67db2008b11376211541e3b6fdfc32e580",
+    "traceability_sha256": "ff96d8b05d764d8d872ca93c3520c7111d1632e25ef4c3a4174dab92ed701d63",
+    "guided_receipt_sha256": "0d3efc4756291e5e8543d9d6e594557799fcb5f5ade640b0a80821122e242fdb"
+  },
+  "engineering_conclusion": "The packaged sandbox is operable by a new user and produces the complete delivery chain, but v0.49.0 must not claim validated AIS/ADS-B mission design capability. The generated blind-test design is evidence of an unsupported mission-family routing gap, not an accepted engineering solution.",
+  "recommended_next_increment": "Add a versioned RF traffic-monitoring mission family and AIS/ADS-B payload, antenna, coverage, processing, storage, telecom, and operations models before repeating the blind test."
+}

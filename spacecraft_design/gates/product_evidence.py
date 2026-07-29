@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -56,7 +57,7 @@ class ProductEvidenceEvaluator:
         else:
             release_gate_status = "pass" if method_complete and maturity_complete else "blocked"
 
-        return {
+        result = {
             "agent": "ProductEvidenceAgent",
             "status": "pass" if release_gate_status == "pass" else "review",
             "release_gate_status": release_gate_status,
@@ -77,6 +78,57 @@ class ProductEvidenceEvaluator:
                 "require explicit qualification evidence."
             ),
         }
+        decisions = mission_config.get("scenario", {}).get("design_decisions", {})
+        trade_decisions = []
+        for item in result["items"]:
+            decision_id = f"product_candidate:{item['evidence_id']}"
+            requested = decisions.get(decision_id)
+            candidates = {
+                candidate["candidate_id"]: candidate
+                for candidate in item["relevant_candidates"]
+            }
+            if requested is not None:
+                requested = str(requested)
+                if requested not in candidates:
+                    raise ValueError(
+                        f"Unknown product evidence candidate for {decision_id}: {requested}"
+                    )
+                item["preferred_candidate"] = candidates[requested]
+                item["preferred_candidate_authority"] = "user_evidence_priority"
+            trade_decisions.append(
+                {
+                    "decision_id": decision_id,
+                    "status": (
+                        "user_prioritized"
+                        if requested is not None
+                        else "evidence_review_available"
+                        if candidates
+                        else "no_candidate_available"
+                    ),
+                    "selection_authority": (
+                        "user_evidence_priority" if requested is not None else "none"
+                    ),
+                    "selected_candidate": requested,
+                    "eligible_candidate_ids": sorted(candidates),
+                    "rejected_candidate_ids": [],
+                    "candidate_summaries": [
+                        {
+                            "candidate_id": candidate["candidate_id"],
+                            "status": "evidence_only",
+                            "score": None,
+                            "details": candidate,
+                        }
+                        for candidate in candidates.values()
+                    ],
+                    "selection_rule": (
+                        "This preference prioritizes evidence review only. Search "
+                        "results cannot promote engineering parameters without official "
+                        "source and required-attribute verification."
+                    ),
+                }
+            )
+        result["trade_decisions"] = trade_decisions
+        return result
 
     def _evaluate_item(
         self,
@@ -171,6 +223,10 @@ class ProductEvidenceEvaluator:
             for domain in item.get("official_domains", [])
         )
         return {
+            "candidate_id": "product_"
+            + hashlib.sha256(
+                (url + "\n" + str(result.get("title", ""))).encode("utf-8")
+            ).hexdigest()[:12],
             "title": result.get("title", ""),
             "url": url,
             "provider": result.get("provider", ""),

@@ -4,13 +4,15 @@
 
 This project is complete and accepted for the scope `reproducible_multi_mission_autonomous_pdr_support`.
 
-- Workflow version: `0.47.0`
+- Workflow version: `0.49.0`
 - Freeze contract: `1.1`
 - Capability-promotion policy: `1.1`
 - Required runtime: Python `3.11`
 - Final acceptance: `accepted_for_project_convergence`
 - Frozen logical interfaces: `22`, with zero drift at final acceptance
-- Unified quick regression: `55/55` passed
+- Unified quick regression: `66/66` passed in strict release mode
+- Formal LLM self-evaluation coverage: `3/3`
+- Offline sandbox handover acceptance: `10/10`
 
 The workflow has demonstrated reproducible closure for:
 
@@ -53,25 +55,73 @@ API and model credentials are stored locally in `.env`. Do not copy secrets into
 ## Main Commands
 
 ```powershell
+# First-time sandbox setup and offline configuration audit
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-init
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-validate
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-acceptance
+
+# Build secret-free core and knowledge handover archives
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py release-sandbox
+
+# List stable design, validation, release, and maintenance commands
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py --list
+
+# Generic design from a registered mission profile
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py design-profile lunar_orbiter
+
+# Generic design from user requirements
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py design-requirements "Design a lunar observation spacecraft"
+
+# Generic design from an editable request file or terminal prompt
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py design-interactive --request-file requests\mission_request.txt --llm-review
+
+# Recommended guided two-pass sandbox flow
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-design --llm-review
+
+# Non-interactive confirmation of deterministic recommendations
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-design --accept-defaults --llm-review
+
+# Resume an interrupted session without repeating a completed baseline
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py sandbox-design --resume --llm-review
+
+# Re-run after selecting an eligible candidate from docs\trade_decisions.md
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py design-interactive --request-file requests\mission_request.txt --decision-file requests\design_decision.json --incremental --llm-review
+
+# Run advisory LLM review against an existing design state
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py review-design --state tasks\generated\REQUEST_ID\outputs\state\design_state.json
+
 # Final project acceptance and full validation
-F:\conda\envs\cubesat_env\python.exe scripts\validation\run_project_final_acceptance.py --full-validation
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-acceptance --full-validation
+
+# Formal mission self-evaluation coverage gate
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-self-reviews
 
 # Unified regression profiles
-F:\conda\envs\cubesat_env\python.exe scripts\validation\run_tests.py quick
-F:\conda\envs\cubesat_env\python.exe scripts\validation\run_tests.py core
-F:\conda\envs\cubesat_env\python.exe scripts\validation\run_tests.py full
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-tests quick
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-tests core
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-tests full
 
 # Cross-family release matrix
-F:\conda\envs\cubesat_env\python.exe scripts\release\run_cross_family_release_matrix.py
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py release-matrix
 
 # Frozen-interface drift audit
-F:\conda\envs\cubesat_env\python.exe scripts\release\audit_post_freeze_changes.py
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py release-audit
 
 # UTF-8 gate
-F:\conda\envs\cubesat_env\python.exe scripts\validation\check_text_encoding.py
+F:\conda\envs\cubesat_env\python.exe scripts\cli.py validate-encoding
 ```
 
-Use `scripts\release\generate_convergence_release.py --rebaseline` only after an approved post-freeze change. Ordinary release generation must not overwrite the immutable baseline.
+Existing direct script paths remain supported. Use `scripts\cli.py release-package --rebaseline` only after an approved post-freeze change. Ordinary release generation must not overwrite the immutable baseline.
+
+`sandbox-init` never overwrites an existing `.env` or mission request. Provider selection, endpoint URLs, model names, and credentials remain local in `.env`; reusable code accesses them only through `spacecraft_design/integration/providers.py`.
+
+The first design writes `docs/trade_decisions.md`. Selectable decision IDs include `design_loop_candidate`, `solar_array_topology`, `propulsion_architecture`, and `product_candidate:<EVIDENCE_ID>`. Only candidates that pass deterministic domain rules are eligible. Product selections set evidence-review priority only and never promote supplier values into the engineering state. A user choice never overrides downstream physics, robustness, simulation, CAD, evidence, or final-verification gates.
+
+LLM self-evaluation is advisory. Every accepted finding must cite an existing design-state path; unsupported citations are retained in a rejected-findings section. The workflow preserves authoritative JSON and Markdown and optionally renders `docs/llm_self_evaluation.pdf` through LibreOffice. LibreOffice discovery uses `LIBREOFFICE_PATH`, `PATH`, or the configured F-drive installation; its temporary user profile stays under the task QA directory. Missing PDF tooling does not block deterministic design release. The LLM cannot change the design or grant PDR, CDR, manufacturing, qualification, or flight authority.
+
+`sandbox-design` is the recommended new-user entry. It runs an automatic deterministic baseline, displays only eligible trade candidates, persists confirmed choices, incrementally recalculates affected domains, and writes `guided_design_session.json` as a secret-free acceptance receipt. `requests/guided_session_state.json` permits interruption recovery only when both the request hash and LLM-review mode still match.
+
+`sandbox-acceptance` is the offline handover gate. It never reads `.env` or contacts external services. It verifies the replaceable provider template, secret exclusion, idempotent cold start, editable request files, operator entry points, and active release checksums. The step-by-step operator contract is `doc/framework/sandbox_handover_guide.md`.
 
 ## Architecture Map
 
@@ -115,7 +165,7 @@ Source files must not be deleted merely because extracted text or index records 
 The converged release package is:
 
 ```text
-doc/framework/convergence_release_v0.47.0
+doc/framework/convergence_release_v0.49.0
 ```
 
 Post-freeze changes are governed by:

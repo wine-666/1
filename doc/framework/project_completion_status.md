@@ -2,7 +2,7 @@
 
 ## Final Decision
 
-The project is complete and accepted for the scope `reproducible_multi_mission_autonomous_pdr_support`. The organized implementation baseline is workflow `0.47.0` under freeze contract `1.1`.
+The project is complete and accepted for the scope `reproducible_multi_mission_autonomous_pdr_support`. The organized implementation baseline is workflow `0.49.0` under freeze contract `1.1`.
 
 The system accepts mission requirements, routes mission-family capabilities, coordinates specialist Agents through shared state, enforces physics/energy/robustness constraints, generates traceable engineering state, produces detailed reports and CAD envelope models, runs analytical and external engineering simulations, and blocks publication when verification fails.
 
@@ -17,12 +17,14 @@ All three have core closure `1.0`, passing physics, engineering simulation, fina
 ## Final Validation
 
 - Cross-family release matrix: pass.
-- Project acceptance checks: `8/8` pass.
+- Project acceptance checks: `10/10` pass.
 - Promoted reusable capabilities: `7/7` pass.
 - Frozen logical interfaces: `22`, zero drift.
-- Unified quick regression: `55/55` pass in `109.7 s`.
+- Unified quick regression: `66/66` pass in `169.9 s`.
+- Formal LLM self-evaluation coverage: `3/3` pass.
+- Offline sandbox handover acceptance: `10/10` pass.
 - UTF-8 gate: pass.
-- Convergence release checksums: verified.
+- Convergence release: `55/55` checks pass; checksums verified.
 
 ## Honest Engineering Boundary
 
@@ -32,7 +34,7 @@ The project does not claim unattended CDR, manufacturing, qualification, procure
 
 - Final acceptance: `doc/framework/project_final_acceptance.md`
 - Task closure plan: `doc/framework/task_capability_closure_plan.md`
-- Release package: `doc/framework/convergence_release_v0.47.0`
+- Release package: `doc/framework/convergence_release_v0.49.0`
 - Change-control policy: `doc/framework/post_freeze_change_control.md`
 - Long-term implementation memory: `PROJECT_MEMORY.md`
 - Chronological changes: `CHANGELOG.md`

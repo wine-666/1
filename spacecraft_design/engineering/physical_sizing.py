@@ -3,6 +3,10 @@ import math
 from typing import Any
 
 from spacecraft_design.engineering.spacecraft_cad import form_factor_dimensions_mm
+from spacecraft_design.engineering.cad_layout import (
+    Envelope,
+    ZonedInternalLayoutOptimizer,
+)
 
 
 def bus_dimensions_mm(mission_config: dict[str, Any]) -> tuple[float, float, float]:
@@ -186,6 +190,18 @@ class MassVolumeSizingEvaluator:
                 dimensions[2],
                 math.ceil(zoned_height_minimum_mm / increment_mm) * increment_mm,
             )
+            dimensions, internal_layout_sizing = self._close_internal_layout(
+                dimensions=dimensions,
+                increment_mm=increment_mm,
+                aspect_ratio=(aspect_x, aspect_y, aspect_z),
+                volumes_l=volumes_l,
+                battery_volume_l=battery_volume_l,
+                tank_internal_volume_l=tank_internal_volume_l,
+                propulsion_hardware_volume_l=propulsion_hardware_volume_l,
+                propulsion=propulsion,
+                allocations=allocations,
+                clearance_mm=internal_clearance_mm,
+            )
             actual_bus_volume_l = math.prod(dimensions) / 1.0e6
             actual_packing_fraction = (
                 internal_equipment_volume_l / actual_bus_volume_l
@@ -195,8 +211,17 @@ class MassVolumeSizingEvaluator:
                 + dimensions[0] * dimensions[2]
                 + dimensions[1] * dimensions[2]
             ) / 1.0e6
+            internal_deck_count = int(
+                assumptions.get("internal_deck_count_for_mass", 0)
+            )
+            internal_deck_area_m2 = (
+                internal_deck_count * dimensions[0] * dimensions[1] / 1.0e6
+            )
+            load_bearing_structure_area_m2 = (
+                surface_area_m2 + internal_deck_area_m2
+            )
             required_structure_mass = (
-                surface_area_m2
+                load_bearing_structure_area_m2
                 * float(assumptions["structure_areal_mass_kg_m2"])
                 + float(assumptions["structure_fixed_mass_kg"])
             )
@@ -250,6 +275,13 @@ class MassVolumeSizingEvaluator:
                 packing_fraction,
                 "ratio",
             ),
+            self._check(
+                "internal_layout_sizing_closure",
+                internal_layout_sizing["status"] == "pass",
+                1.0 if internal_layout_sizing["status"] == "pass" else 0.0,
+                1.0,
+                "boolean",
+            ),
         ]
         failed = [item for item in checks if item["status"] == "fail"]
         report = {
@@ -267,6 +299,12 @@ class MassVolumeSizingEvaluator:
             "actual_internal_packing_fraction": round(
                 actual_packing_fraction, 6
             ),
+            "internal_layout_sizing": internal_layout_sizing,
+            "load_bearing_structure_area_m2": round(
+                load_bearing_structure_area_m2, 6
+            ),
+            "internal_deck_count_for_mass": internal_deck_count,
+            "internal_deck_area_m2": round(internal_deck_area_m2, 6),
             "optimized_total_mass_kg": round(total_mass_kg, 6),
             "mass_limit_active": budgets["mass"].get("system_limit_kg") is not None,
             "mass_limit_kg": budgets["mass"].get("system_limit_kg"),
@@ -320,6 +358,166 @@ class MassVolumeSizingEvaluator:
             "bus_dimensions_mm"
         ]
         return synchronized, report
+
+    @staticmethod
+    def _close_internal_layout(
+        *,
+        dimensions: list[float],
+        increment_mm: float,
+        aspect_ratio: tuple[float, float, float],
+        volumes_l: dict[str, float],
+        battery_volume_l: float,
+        tank_internal_volume_l: float,
+        propulsion_hardware_volume_l: float,
+        propulsion: dict[str, Any],
+        allocations: list[dict[str, Any]],
+        clearance_mm: float,
+    ) -> tuple[list[float], dict[str, Any]]:
+        allocation_by_component = {
+            item["target_component"]: item for item in allocations
+        }
+        attempts = 0
+        layout: dict[str, Any] = {"status": "fail"}
+        while attempts < 40:
+            attempts += 1
+            width, depth, height = dimensions
+
+            def box_for_volume(
+                volume_l: float,
+                width_fraction: float,
+                depth_fraction: float,
+                minimum_height_mm: float,
+            ) -> tuple[float, float, float]:
+                box_width = width_fraction * width
+                box_depth = depth_fraction * depth
+                return (
+                    box_width,
+                    box_depth,
+                    max(
+                        minimum_height_mm,
+                        volume_l * 1.0e6 / (box_width * box_depth),
+                    ),
+                )
+
+            payload_size = box_for_volume(
+                volumes_l["payload"],
+                0.55,
+                0.55,
+                min(70.0, 0.19 * height),
+            )
+            payload_allocation = allocation_by_component.get("payload_camera")
+            if payload_allocation:
+                payload_size = tuple(
+                    max(
+                        payload_size[axis],
+                        float(payload_allocation["packed_envelope_mm"][axis]),
+                    )
+                    for axis in range(3)
+                )
+            battery_size = box_for_volume(
+                battery_volume_l,
+                0.58,
+                0.62,
+                min(48.0, 0.14 * height),
+            )
+            battery_allocation = allocation_by_component.get("battery_pack")
+            if battery_allocation:
+                battery_size = tuple(
+                    max(
+                        battery_size[axis],
+                        float(battery_allocation["packed_envelope_mm"][axis]),
+                    )
+                    for axis in range(3)
+                )
+            avionics_size = box_for_volume(
+                volumes_l["cdh"],
+                0.62,
+                0.62,
+                min(42.0, 0.12 * height),
+            )
+            adcs_volume_mm3 = volumes_l["adcs"] * 1.0e6
+            wheel_target_height = max(
+                120.0,
+                min(0.28 * height, adcs_volume_mm3 ** (1.0 / 3.0) * 1.25),
+            )
+            wheel_size = min(
+                0.36 * min(width, depth),
+                max(140.0, math.sqrt(adcs_volume_mm3 / wheel_target_height)),
+            )
+            wheel_envelope = (
+                wheel_size,
+                wheel_size,
+                max(34.0, adcs_volume_mm3 / (wheel_size**2)),
+            )
+            tank_volume_mm3 = 1.10 * tank_internal_volume_l * 1.0e6
+            tank_radius = min(
+                0.22 * min(width, depth),
+                max(75.0, (tank_volume_mm3 / (2.2 * math.pi)) ** (1.0 / 3.0)),
+            )
+            tank_height = max(
+                min(70.0, 0.19 * height),
+                tank_volume_mm3 / (math.pi * tank_radius**2),
+            )
+            control_size = box_for_volume(
+                propulsion_hardware_volume_l,
+                0.28,
+                0.34,
+                42.0,
+            )
+            thrust_n = max(0.0, float(propulsion.get("thrust_n", 0.0)))
+            nozzle_exit_mm = max(24.0, min(95.0, 25.0 + 15.0 * math.sqrt(thrust_n)))
+            chamber_length_mm = max(28.0, 0.78 * nozzle_exit_mm)
+            payload_center = (
+                0.0,
+                0.0,
+                height / 2.0 - payload_size[2] / 2.0 - 12.0,
+            )
+            chamber_center = (
+                0.0,
+                0.0,
+                -height / 2.0 + 2.0 + chamber_length_mm / 2.0,
+            )
+            layout = ZonedInternalLayoutOptimizer().optimize(
+                (width, depth, height),
+                {
+                    "battery_pack": battery_size,
+                    "avionics_stack": avionics_size,
+                    "reaction_wheel_cluster": wheel_envelope,
+                    "propulsion_tank": (
+                        2.0 * tank_radius,
+                        2.0 * tank_radius,
+                        tank_height,
+                    ),
+                    "propulsion_control_module": control_size,
+                    "propulsion_valve_manifold": (72.0, 48.0, 34.0),
+                },
+                Envelope(payload_size, payload_center),
+                Envelope(
+                    (nozzle_exit_mm, nozzle_exit_mm, chamber_length_mm),
+                    chamber_center,
+                ),
+                clearance_mm=clearance_mm,
+            )
+            if layout["status"] == "pass":
+                break
+            dimensions = [
+                value
+                + increment_mm
+                * max(1, math.ceil(aspect_ratio[index]))
+                for index, value in enumerate(dimensions)
+            ]
+        return dimensions, {
+            "status": layout["status"],
+            "attempt_count": attempts,
+            "packing_axis": layout.get("packing_axis"),
+            "vertical_clearance_to_payload_mm": layout.get(
+                "vertical_clearance_to_payload_mm"
+            ),
+            "missing_component_centers": layout.get(
+                "missing_component_centers", []
+            ),
+            "bus_dimensions_mm": [round(value, 3) for value in dimensions],
+        }
 
     @staticmethod
     def _check(

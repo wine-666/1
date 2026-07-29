@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "no_interrupted_authoritative_llm_generation_detected",
+  "network_probe_performed": false,
+  "provider_configuration": {
+    "chat": "ready",
+    "embedding": "ready",
+    "search": "ready",
+    "secrets_exposed": false
+  },
+  "active_guided_session": {
+    "request_id": "529c6e30f98a",
+    "stage": "completed",
+    "receipt_status": "accepted",
+    "llm_review_status": "completed_with_unsupported_findings",
+    "review_artifacts_complete": true
+  },
+  "other_generated_directories": [
+    {
+      "request_id": "269040f58b53",
+      "classification": "completed_deterministic_regression_task",
+      "llm_review_requested": false,
+      "physics": "pass",
+      "verification": "pass",
+      "convergence": "convergence_ready"
+    },
+    {
+      "request_id": "7e2083035a0d",
+      "classification": "orphan_development_artifact",
+      "llm_review_requested": false,
+      "evidence_of_cloud_interruption": false
+    },
+    {
+      "request_id": "ee203b54f8d3",
+      "classification": "orphan_compilation_artifact",
+      "llm_review_requested": false,
+      "evidence_of_cloud_interruption": false
+    }
+  ],
+  "active_related_processes_detected": false,
+  "blocked_or_partial_runtime_files_detected": false,
+  "conclusion": "The accepted guided LLM review completed and all expected review artifacts exist. No active or recoverable LLM generation was left pending when the cloud platform paused. Live endpoint availability was not tested."
+}

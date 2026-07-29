@@ -1,5 +1,311 @@
 # 项目变更记录
 
+## 2026-07-29: Portable new-user onboarding correction
+
+### Changed
+
+- Updated the outer `F:\cubeset\README.md` from the stale v0.47 and no-Git description to the active v0.49.0 baseline and current version-control state.
+- Added a portable Python 3.11 environment setup path to the sandbox handover guide while retaining the original workstation interpreter example.
+- Documented generated delivery locations, minimum expected artifacts, optional external tools, and common startup failures.
+- Reset the distributed `requests/design_decision.json` template to `{}` so a new user begins with automatic deterministic recommendations rather than inherited demonstration choices.
+- Excluded `requests/guided_session_state.json` from Git so local recovery state cannot enter the source handover.
+- Accepted UTF-8 BOM in user-edited mission and decision files after the clean-package blind test reproduced a Windows editor compatibility failure.
+
+### Validation
+
+- Offline sandbox delivery acceptance passes `10/10`.
+- CLI entrypoint and UTF-8 checks pass.
+- All 22 frozen v0.49.0 interfaces retain zero drift.
+- A clean-package unseen-mission blind test completed the full report/state/traceability/STEP/trade/manifest delivery chain, but correctly remains classified as `operational_pass_semantic_gap` because AIS/ADS-B requirements were misrouted to optical Earth-observation defaults.
+
+## 2026-07-29: Final controlled v0.49.0 convergence
+
+### Changed
+
+- Advanced the final sandbox baseline to workflow `0.49.0` through approved change request `PF-2026-004-v049-final-convergence`.
+- Added formal `3/3` LLM self-evaluation coverage and offline `10/10` sandbox delivery acceptance to the authoritative project-acceptance gate.
+- Added the self-evaluation coverage test to the strict quick regression profile.
+- Extended convergence-release mission fingerprints to include self-evaluation JSON, Markdown, and PDF SHA-256 values.
+
+### Validation
+
+- The migration audit identified four exact approved frozen-interface changes and no unapproved drift.
+- Pending-rebaseline validation passed `63/63`; strict post-rebaseline validation passed `66/66` in `169.9 s`.
+- The three-family release matrix passes at workflow `0.49.0`; the release package passes `55/55` checks.
+- Project final acceptance passes `10/10`, the UTF-8 gate passes, and all 22 frozen interfaces report zero drift.
+
+### Result
+
+- `doc/framework/convergence_release_v0.49.0` is the final controlled reproducibility baseline.
+- Deterministic engineering gates remain authoritative; advisory LLM review does not grant CDR, manufacturing, qualification, regulatory, procurement, or flight-release authority.
+
+## 2026-07-29: Formal self-evaluation coverage closure
+
+### Generated
+
+- Generated standalone advisory LLM self-evaluation JSON, Markdown, and PDF artifacts for the latest large Earth-observation, lunar 12U observation, and LEO communications formal mission states.
+- Sent only the three authorized curated design-state evidence bundles to the configured OpenAI-compatible endpoint; credentials, `.env`, the knowledge base, and unrelated task files were not transmitted.
+
+### Validated
+
+- Coverage is now `3/3`, with artifact byte sizes and SHA-256 hashes recorded in `doc/framework/llm_self_evaluation_coverage.json`.
+- All ten rendered PDF pages passed visual inspection for readable text, clipping, overlap, and page layout.
+- Evidence-path validation retained supported findings and rejected unsupported findings; all model outputs remain advisory and cannot override deterministic engineering authority.
+- The 65-test quick regression, CLI entrypoint test, UTF-8 check, and post-freeze audit pass; all 22 frozen v0.48.0 interfaces retain zero drift.
+
+### Result
+
+- The formal LLM self-evaluation freeze gate is closed.
+- The active v0.48.0 deterministic release remains valid and is ready for final distribution refresh and controlled convergence work.
+
+## 2026-07-29: Formal self-evaluation coverage freeze gate
+
+### Checked
+
+- Audited the three formal v0.48.0 release-matrix missions for standalone LLM self-evaluation JSON, Markdown, and PDF artifacts.
+- Confirmed all three retain passing deterministic physics, engineering simulation, final verification, robustness, and convergence status.
+- Confirmed none of the three formal mission task roots currently contains a complete standalone LLM self-evaluation set.
+- Confirmed the guided demonstration `529c6e30f98a` remains the only task with complete JSON, Markdown, and PDF advisory review artifacts.
+
+### Changed
+
+- Added `validate-self-reviews` and machine-readable/Markdown coverage audits.
+- Defined complete formal-mission LLM self-evaluation coverage as an explicit final-freeze gate without transferring engineering authority to the model.
+
+### Result
+
+- Coverage status is `blocked`: `0/3` formal missions complete, `3/3` missing.
+- Frozen-interface drift remains zero and the deterministic v0.48.0 release remains valid.
+- Final distribution rebuild and next version freeze must wait until the three advisory reports are generated and coverage reaches `3/3`.
+
+## 2026-07-29: LLM continuity audit and sandbox distribution
+
+### Checked
+
+- Confirmed the accepted guided request `529c6e30f98a` reached `completed` and `accepted`; its advisory LLM review JSON, Markdown, PDF, and run-manifest hashes are present.
+- Classified three other generated directories as deterministic regression or orphan development artifacts with no pending LLM review contract.
+- Found no active related process, blocked runtime marker, or recoverable guided session waiting for a cloud response.
+- Kept the cloud check offline: provider configuration is ready, but live endpoint availability was not claimed or probed.
+
+### Changed
+
+- Added a whitelist-based secret-free distribution builder with separate `core` and `knowledge` profiles.
+- Excluded `.env`, Git metadata, caches, generated tasks, guided recovery state, historical deliveries, and quarantined knowledge sources.
+- Added per-file SHA-256 manifests, archive SHA-256 sidecars, ZIP CRC verification, and an isolated extraction/init/acceptance test.
+- Added LLM continuity, distribution instructions, and distribution acceptance records under `doc/framework`.
+
+### Validation
+
+- The final core archive passes clean extraction, offline acceptance, initialization, credential-required behavior, and runtime-state exclusion.
+- The knowledge archive contains 72 files, compresses `839642790` bytes to `597361355` bytes, and passes full ZIP CRC verification.
+- Distribution selection, CLI, delivery acceptance, and existing strict validation remain compatible; frozen-interface drift remains zero.
+
+## 2026-07-29: Offline sandbox handover acceptance
+
+### Changed
+
+- Moved idempotent sandbox initialization and local-readiness logic from the executable adapter into reusable `integration/sandbox_setup.py` while preserving existing script imports and commands.
+- Added `sandbox-acceptance`, an offline delivery gate that never reads `.env` and never contacts chat, embedding, or search services.
+- Added ten checks for Python 3.11, provider substitution surfaces, placeholder-only credentials, `.env` exclusion, operator entries, editable requests, cold-start creation, idempotent preservation, active release checksums, and offline execution.
+- Added machine-readable and Markdown acceptance artifacts plus a concise new-user handover guide.
+- Kept all 22 frozen v0.48.0 interfaces unchanged.
+
+### Validation
+
+- Offline sandbox delivery acceptance passes all 10 checks with zero secrets included and zero network probes.
+- Provider configuration, sandbox delivery, CLI entry, and architecture-boundary targeted regressions pass.
+- All 65 strict release regressions pass in `157.8 s`; final project acceptance remains accepted and the UTF-8 gate passes.
+- Post-freeze audit remains at zero drift, and active v0.48.0 release checksums remain valid.
+
+## 2026-07-29: Controlled v0.48.0 sandbox rebaseline
+
+### Changed
+
+- Advanced the reusable workflow contract from `0.47.0` to `0.48.0` after guided sandbox, generic mission sizing, blocked-state retention, structural closure, and advisory-review improvements were validated.
+- Removed hardcoded convergence-release paths from the release generator, final acceptance command, convergence regression, and dual-track documentation generator.
+- Made `--rebaseline` mandatory when a versioned schema baseline does not yet exist; ordinary release generation can no longer initialize a new immutable baseline implicitly.
+- Added change request `PF-2026-003-v048-guided-sandbox` with exact old and proposed hashes for all ten changed frozen interfaces.
+- Published `doc/framework/convergence_release_v0.48.0` and moved post-freeze auditing to its schema baseline.
+
+### Validation
+
+- The three-family release matrix passes at workflow `0.48.0` with unique Earth-observation, lunar 12U, and LEO communications identities and output roots.
+- All ten frozen drifts reached `approved_drift_pending_rebaseline` before the explicit baseline transition.
+- The final release contains 46 passing reproducibility checks; all 22 frozen interfaces report zero drift afterward.
+- All 62 migration-mode behavioral checks passed before rebaseline, and all 65 strict release regressions passed afterward in `157.7 s`.
+- Project final acceptance passes all eight checks, the UTF-8 gate passes, and knowledge-base content remains unchanged.
+
+## 2026-07-29: Guided end-to-end sandbox acceptance
+
+### Changed
+
+- Added a recoverable two-pass `sandbox-design` flow that runs a deterministic baseline, exposes only eligible trade candidates, persists confirmed decisions, and incrementally re-evaluates affected domains.
+- Added request-hash and LLM-review-mode recovery guards plus a secret-free `guided_design_session.json` acceptance receipt hashed into the run manifest.
+- Removed the legacy implicit 6U and 12 kg limits from generic Earth-observation requests that do not explicitly specify a CubeSat form factor.
+- Added layout-aware physical sizing, safe unresolved-layout failure reporting, connected shell-and-deck structure mass closure, and retained blocked workflow snapshots.
+- Normalized advisory-review list fields and severity aliases, validated exact numeric evidence indexes, and repaired the accepted demonstration PDF locally without another model call.
+
+### Demonstration
+
+- Request `529c6e30f98a` completed with a `320 x 320 x 460 mm` bus, passing physics, final verification, engineering simulation, and convergence gates.
+- Confirmed eligible choices were `baseline`, `branched_2x2`, and `chemical_monopropellant_4x0.5N`; product-evidence candidates remained unselected by default.
+- The advisory review remained non-authoritative and retained unsupported findings in the rejected section.
+- The repaired self-evaluation renders as a visually inspected three-page A4 PDF, and its JSON, Markdown, and PDF hashes were refreshed in `run_manifest.json`.
+
+### Validation
+
+- All nine guided-flow, localization, requirements, sizing, CAD, review, CLI, and smoke targeted regressions pass under Python 3.11.
+- All 63 migration-mode quick regressions pass in `155.7 s`.
+- The UTF-8 text-encoding gate passes.
+- Historical `v0.47.0` release artifacts and knowledge-base content remain unchanged.
+
+## 2026-07-29: Domain trade decisions and rendered advisory review
+
+### Changed
+
+- Extended the auditable decision protocol to solar-array topology, propulsion architecture, and stable product-evidence candidate priorities.
+- Restricted solar and propulsion selections to candidates that pass their deterministic domain checks; physically failed candidates remain unselectable.
+- Kept product choices as review priorities only, without promoting unverified supplier mass, power, geometry, qualification, or interface values.
+- Added optional LibreOffice rendering of the advisory LLM self-evaluation while preserving JSON and Markdown as authoritative sources.
+- Added the self-evaluation PDF to task return paths and the secret-free run manifest; LibreOffice caches remain under task-local QA output.
+
+### Validation
+
+- All 62 migration-mode quick regressions pass in `147.7 s` under Python 3.11.
+- Design-review, document-rendering, run-manifest, trade-decision, solar-array, propulsion, and product-evidence targeted regressions pass.
+- A two-page A4 sample PDF was rendered and visually inspected with no clipping, overlap, or unreadable content.
+- Missing PDF tooling remains non-blocking and cannot alter deterministic design or release authority.
+
+## 2026-07-29: User-configurable sandbox and advisory LLM review
+
+### Changed
+
+- Added centralized OpenAI-compatible JSON chat, LangChain chat, and embedding Provider adapters with secret-free readiness reporting.
+- Added idempotent sandbox initialization, offline environment validation, editable mission-request and decision files, and request-file CLI execution.
+- Isolated bilingual mission detection and performance parsing in the explicit request-localization boundary.
+- Added auditable design-loop candidate summaries and user selection restricted to deterministically converged candidates.
+- Added independent advisory LLM design review with exact state-path citation validation and explicit rejection of unsupported findings.
+- Added per-run artifact manifests with provider identity, file existence, size, and SHA-256 without credentials.
+
+### Validation
+
+- The current sandbox preserves the existing `.env`, creates only missing request templates, and passes Python, chat, embedding, and optional search readiness checks without a network call.
+- Natural-language end-to-end design produces report, state, STEP CAD, trade-decision, and run-manifest artifacts.
+- All 61 migration-mode quick regressions pass in `127.8 s`; the user-mission end-to-end test, architecture gate, and UTF-8 gate pass under Python 3.11.
+- No deterministic physics, robustness, simulation, CAD, evidence, or final-verification authority was transferred to the LLM.
+- Product-specific decision checkpoints and PDF rendering are completed in the following sandbox increment.
+
+## 2026-07-29: Package documentation and unified CLI
+
+### Changed
+
+- Added responsibility and dependency-boundary README files to all seven `spacecraft_design` subpackages and the operator `scripts` directory.
+- Replaced the root entry's implicit hardcoded LLM demonstration with explicit `profile`, `requirements`, and `agent` design subcommands.
+- Added `scripts/cli.py` with 24 stable command names covering design, reference missions, validation, release, and maintenance while retaining every direct script path.
+- Added a CLI regression that verifies help, command listing, target resolution, and architecture-boundary compatibility without running expensive design jobs.
+
+### Validation
+
+- All 56 migration-mode quick regressions pass in `126.7 s`.
+- CLI, architecture dependency, package README completeness, and UTF-8 gates pass under Python 3.11.
+- No workflow order, engineering equation, gate threshold, mission profile, knowledge artifact, or historical release file changed.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-29: Logical configuration registry
+
+### Changed
+
+- Added `configs/configuration_registry.yaml` as the bootstrap registry for all 26 existing YAML configuration contracts.
+- Added stable logical IDs, aliases, responsibility categories, required root-key contracts, and frozen-interface links without moving physical configuration files.
+- Added a project-root-aware registry resolver and migrated critical workflow, Agent, mission, engineering, operations, capability-promotion, and incremental-execution consumers away from hardcoded business filenames.
+- Included nested mission configurations and the registry bootstrap file in deterministic incremental runtime fingerprints.
+
+### Validation
+
+- Registry validation rejects duplicate IDs, aliases, and paths; path traversal; missing files and root keys; incomplete YAML coverage; unknown IDs; and frozen-interface mismatches.
+- Configuration-registry, operations-runtime, incremental-execution, and dual-track baseline tests pass under Python 3.11.
+- All 55 migration-mode quick regressions pass in `150.6 s`.
+- No configuration values, physics equations, gate thresholds, mission applicability rules, or knowledge-base artifacts changed.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-29: Categorized validation suite
+
+### Changed
+
+- Moved all 69 deterministic test programs into eight responsibility directories.
+- Updated every moved test to resolve the project root at its new depth.
+- Updated the stable quick/core/full runner with explicit categorized paths and preserved deterministic ordering.
+- Added `tests/README.md` with category ownership and command guidance.
+
+### Preserved
+
+- Engineering assertions, thresholds, validation depth, and pending-rebaseline exclusions retain their existing meaning.
+- Extracted the hybrid-payload fixture into `tests/support` and corrected two stale inputs: a no-op architecture proposal and a user mission that was physically blocked by the unchanged stowed-array gate.
+- All 68 migration-mode full-profile entries pass in `684.3 s`, including end-to-end smoke and text encoding.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-29: Spacecraft CAD split
+
+### Changed
+
+- Split the 2,467-line CAD monolith into geometry/routing state, validation gates, subsystem assembly, and a 12-line compatibility facade.
+- Preserved the original detailed builder and form-factor API while removing nested routing and validation implementations from the assembly method.
+- Preserved geometry, material, clearance, propulsion, antenna, array, routing, deployed/stowed, and STEP publication semantics.
+
+### Validation
+
+- Architecture, detailed CAD, physical sizing, platform resizing, propulsion nozzle, and material-model tests pass under Python 3.11.
+- All 54 migration-mode quick regressions pass in `110.1 s`; encoding and end-to-end smoke validation also pass.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-29: Engineering simulation split
+
+### Changed
+
+- Split the 2,520-line simulation monolith into backend/orbit integration, analytical structure and joint screening, structural FEM, and a compatibility orchestrator.
+- Reduced `engineering_simulation.py` to 52 lines while retaining all seven baseline public evaluator classes.
+- Preserved structural equations, material assignments, load cases, modal and strength gates, mesh convergence, analytical/FEM correlation, and external-tool behavior.
+
+### Validation
+
+- Architecture, celestial environment, engineering simulation, material model, and dual-track tests pass under Python 3.11.
+- All 54 migration-mode quick regressions pass in `116.3 s`; encoding and end-to-end smoke validation also pass.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-29: Multi-Agent orchestration split
+
+### Changed
+
+- Split the 2,046-line multi-Agent monolith into context contracts, specialist workflow adapters, release/report Agents, and a compatibility orchestration facade.
+- Retained the workflow registry, recovery coordinator, runner, operations interfaces, and mission-run entry points without changing execution order or state contracts.
+- Preserved all 57 public symbols from the v0.47 baseline.
+
+### Validation
+
+- Architecture dependency, ephemeris, robustness recovery transaction, capability composition, and operations event tests pass under Python 3.11.
+- All 54 migration-mode quick regressions pass in `153.2 s`.
+- The end-to-end smoke workflow passes across registry dispatch, Agent execution, CAD, persisted state, traceability, and report output.
+- The encoding gate follows the new module boundary: reusable Agent internals remain ASCII-only while `DocumentAgent` remains the permitted user-output localization boundary.
+- Engineering equations, physics gates, evidence gates, robustness gates, and release semantics remain unchanged.
+- Strict freeze acceptance remains pending the consolidated v0.48 controlled rebaseline.
+
+## 2026-07-28: Architecture dependency gate
+
+### Changed
+
+- Added an importable AST dependency validator under `spacecraft_design/validation` and registered its regression in the unified quick profile.
+- Blocked implementation reverse dependencies on scripts, tasks, and tests; engineering-to-mission coupling; task-instance imports; and legacy flat-root imports.
+- Moved capability-routing implementation into the workflow package and retained the mission-routing module as a compatibility export.
+- Removed the remaining direct `engineering -> missions` imports without changing routing semantics or engineering equations.
+
+### Validation
+
+- The architecture regression passes synthetic failure injection for every protected dependency class.
+- The current 72-file production tree reports zero architecture violations.
+- Mission capability routing and observation performance regressions pass with Python 3.11.
+- All 54 migration-mode quick regressions pass in `111.0 s`, and the UTF-8 gate passes.
+- Cross-family, strict freeze-audit, final acceptance, and release rebaseline remain deferred until the batched v0.48 organization transition is complete.
+
 ## 2026-07-28: Final two-round task capability deepening
 
 ### Round 1

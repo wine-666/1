@@ -1,11 +1,9 @@
 import copy
-import json
 import math
 from typing import Any
 
-from openai import OpenAI
-
-from spacecraft_design.integration.settings import get_model_settings
+from spacecraft_design.integration.providers import build_json_chat_provider
+from spacecraft_design.workflow.trade_decisions import resolve_feasible_candidate
 
 
 class SolarArrayArchitectureEvaluator:
@@ -135,6 +133,12 @@ class SolarArrayArchitectureEvaluator:
                 for candidate in feasible
                 if candidate["candidate_id"] == model_selection["candidate_id"]
             )
+        selected, trade_decision = resolve_feasible_candidate(
+            mission_config=synchronized,
+            decision_id="solar_array_topology",
+            candidates=candidates,
+            default_candidate=selected,
+        )
 
         topology["resolved_topology"] = copy.deepcopy(selected)
         return {
@@ -144,7 +148,9 @@ class SolarArrayArchitectureEvaluator:
             "selection_mode": selection_mode,
             "topology_policy": "no_preferred_layout_select_best_feasible_trade",
             "selection_authority": (
-                "model_ranked_with_deterministic_physics_gates"
+                "user_with_deterministic_physics_gates"
+                if trade_decision["selection_authority"] == "user"
+                else "model_ranked_with_deterministic_physics_gates"
                 if model_selection["status"] == "pass"
                 else "deterministic_fallback"
             ),
@@ -152,6 +158,7 @@ class SolarArrayArchitectureEvaluator:
             "deterministic_recommendation": deterministic["candidate_id"],
             "model_selection": model_selection,
             "candidates": candidates,
+            "trade_decision": trade_decision,
             "selected_config": synchronized,
             "failed_checks": [],
         }
@@ -247,46 +254,25 @@ class SolarArrayArchitectureEvaluator:
     ) -> dict[str, Any]:
         if selection_mode != "ai":
             return {"status": "not_requested", "reason": "selection_mode_not_ai"}
-        settings = get_model_settings()
-        if not settings.chat_api_key:
-            return {"status": "unavailable", "reason": "missing_model_api_key"}
         try:
-            client_args: dict[str, Any] = {"api_key": settings.chat_api_key}
-            if settings.chat_base_url:
-                client_args["base_url"] = settings.chat_base_url
-            client = OpenAI(**client_args)
-            response = client.chat.completions.create(
-                model=settings.chat_model,
-                temperature=0,
-                response_format={"type": "json_object"},
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a spacecraft solar-array architecture trade agent. "
-                            "Select exactly one feasible candidate. Deterministic physics gates are binding. "
-                            "Balance deployed stiffness, root bending, deployment reliability, stowed geometry, "
-                            "electrical segmentation, shading, and mechanism complexity. Return JSON with "
-                            "candidate_id and rationale only. The engineering_score is a minimization objective: "
-                            "lower is better, but it is an advisory aggregate rather than a mandatory selector. "
-                            "Choose any physically feasible topology when mission-specific reliability, dynamics, "
-                            "thermal, electrical, or deployment considerations justify the trade."
-                        ),
-                    },
-                    {
-                        "role": "user",
-                        "content": json.dumps(
-                            {
-                                "mission": mission_config.get("mission", {}),
-                                "scenario": mission_config.get("scenario", {}),
-                                "candidates": feasible,
-                            },
-                            ensure_ascii=False,
-                        ),
-                    },
-                ],
+            provider = build_json_chat_provider()
+            payload = provider.complete_json(
+                system_prompt=(
+                    "You are a spacecraft solar-array architecture trade agent. "
+                    "Select exactly one feasible candidate. Deterministic physics gates are binding. "
+                    "Balance deployed stiffness, root bending, deployment reliability, stowed geometry, "
+                    "electrical segmentation, shading, and mechanism complexity. Return JSON with "
+                    "candidate_id and rationale only. The engineering_score is a minimization objective: "
+                    "lower is better, but it is an advisory aggregate rather than a mandatory selector. "
+                    "Choose any physically feasible topology when mission-specific reliability, dynamics, "
+                    "thermal, electrical, or deployment considerations justify the trade."
+                ),
+                user_payload={
+                    "mission": mission_config.get("mission", {}),
+                    "scenario": mission_config.get("scenario", {}),
+                    "candidates": feasible,
+                },
             )
-            payload = json.loads(response.choices[0].message.content or "{}")
             candidate_id = payload.get("candidate_id")
             allowed = {candidate["candidate_id"] for candidate in feasible}
             if candidate_id not in allowed:
@@ -299,8 +285,10 @@ class SolarArrayArchitectureEvaluator:
                 "status": "pass",
                 "candidate_id": candidate_id,
                 "rationale": str(payload.get("rationale", "")),
-                "model": settings.chat_model,
+                "model": provider.model,
             }
+        except RuntimeError:
+            return {"status": "unavailable", "reason": "missing_model_api_key"}
         except Exception as exc:
             return {
                 "status": "unavailable",

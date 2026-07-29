@@ -12,8 +12,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "configs" / "release_freeze.yaml"
-OUTPUT_ROOT = ROOT / "doc" / "framework" / "convergence_release_v0.47.0"
-BASELINE_PATH = OUTPUT_ROOT / "schema_freeze_baseline.json"
+
+
+def release_output_root(freeze: dict[str, Any]) -> Path:
+    version = str(freeze["workflow_version"])
+    return ROOT / "doc" / "framework" / f"convergence_release_v{version}"
 
 
 def sha256(path: Path) -> str:
@@ -93,6 +96,10 @@ def mission_audit(matrix: dict[str, Any], required_state_keys: list[str]) -> tup
         state_path = Path(mission["state_path"])
         report_path = Path(mission["report_path"])
         cad_path = Path(mission["cad_path"])
+        task_root = state_path.parents[2]
+        review_json_path = task_root / "outputs/state/llm_self_evaluation.json"
+        review_markdown_path = task_root / "docs/llm_self_evaluation.md"
+        review_pdf_path = task_root / "docs/llm_self_evaluation.pdf"
         state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {}
         missing_keys = [key for key in required_state_keys if key not in state]
         fingerprint = state.get("engineering_simulation", {}).get("backend_registry", {}).get(
@@ -103,6 +110,24 @@ def mission_audit(matrix: dict[str, Any], required_state_keys: list[str]) -> tup
             check("state_exists", state_path.is_file(), str(state_path), "existing file"),
             check("report_exists", report_path.is_file(), str(report_path), "existing file"),
             check("cad_exists", cad_path.is_file(), str(cad_path), "existing file"),
+            check(
+                "llm_self_evaluation_json_exists",
+                review_json_path.is_file(),
+                str(review_json_path),
+                "existing file",
+            ),
+            check(
+                "llm_self_evaluation_markdown_exists",
+                review_markdown_path.is_file(),
+                str(review_markdown_path),
+                "existing file",
+            ),
+            check(
+                "llm_self_evaluation_pdf_exists",
+                review_pdf_path.is_file(),
+                str(review_pdf_path),
+                "existing file",
+            ),
             check("required_state_keys", not missing_keys, missing_keys, []),
             check(
                 "external_tool_fingerprint_recorded",
@@ -124,6 +149,20 @@ def mission_audit(matrix: dict[str, Any], required_state_keys: list[str]) -> tup
                 "report_sha256": sha256(report_path) if report_path.is_file() else None,
                 "cad_path": str(cad_path),
                 "cad_sha256": sha256(cad_path) if cad_path.is_file() else None,
+                "llm_self_evaluation_json_path": str(review_json_path),
+                "llm_self_evaluation_json_sha256": (
+                    sha256(review_json_path) if review_json_path.is_file() else None
+                ),
+                "llm_self_evaluation_markdown_path": str(review_markdown_path),
+                "llm_self_evaluation_markdown_sha256": (
+                    sha256(review_markdown_path)
+                    if review_markdown_path.is_file()
+                    else None
+                ),
+                "llm_self_evaluation_pdf_path": str(review_pdf_path),
+                "llm_self_evaluation_pdf_sha256": (
+                    sha256(review_pdf_path) if review_pdf_path.is_file() else None
+                ),
                 "external_tool_inventory_fingerprint": fingerprint.get("inventory_fingerprint"),
                 "external_tool_result_fingerprint": fingerprint.get("active_result_fingerprint"),
             }
@@ -137,7 +176,7 @@ def markdown(audit: dict[str, Any]) -> str:
         for item in audit["checks"]
     )
     mission_rows = "\n".join(
-        f"| {item['mission_id']} | `{item['state_sha256']}` | `{item['report_sha256']}` | `{item['cad_sha256']}` |"
+        f"| {item['mission_id']} | `{item['state_sha256']}` | `{item['report_sha256']}` | `{item['cad_sha256']}` | `{item['llm_self_evaluation_pdf_sha256']}` |"
         for item in audit["mission_artifacts"]
     )
     return f"""# Convergence Release Reproducibility Audit
@@ -154,8 +193,8 @@ def markdown(audit: dict[str, Any]) -> str:
 {check_rows}
 
 ## Mission Artifact Fingerprints
-| Mission | State SHA-256 | Report SHA-256 | CAD SHA-256 |
-|---|---|---|---|
+| Mission | State SHA-256 | Report SHA-256 | CAD SHA-256 | LLM Self-Evaluation PDF SHA-256 |
+|---|---|---|---|---|
 {mission_rows}
 
 ## Release Meaning
@@ -178,6 +217,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     freeze = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))["release"]
+    output_root = release_output_root(freeze)
+    baseline_path = output_root / "schema_freeze_baseline.json"
     matrix_path = ROOT / freeze["release_matrix"]
     matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
     checks = [
@@ -230,13 +271,13 @@ def main() -> int:
         "checks": checks,
         "failed_checks": failed,
     }
-    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
-    json_path = OUTPUT_ROOT / "reproducibility_audit.json"
-    markdown_path = OUTPUT_ROOT / "README.md"
+    output_root.mkdir(parents=True, exist_ok=True)
+    json_path = output_root / "reproducibility_audit.json"
+    markdown_path = output_root / "README.md"
     json_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     markdown_path.write_text(markdown(audit), encoding="utf-8")
-    if args.rebaseline or not BASELINE_PATH.exists():
-        BASELINE_PATH.write_text(
+    if args.rebaseline:
+        baseline_path.write_text(
             json.dumps(
                 {
                     "freeze_contract_version": freeze["freeze_contract_version"],
@@ -248,19 +289,24 @@ def main() -> int:
             ),
             encoding="utf-8",
         )
+    if not baseline_path.is_file():
+        raise FileNotFoundError(
+            f"Release baseline does not exist: {baseline_path}. "
+            "Run with --rebaseline only after approved validation."
+        )
     checksum_targets = [
         CONFIG_PATH,
         matrix_path,
         json_path,
         markdown_path,
-        BASELINE_PATH,
+        baseline_path,
     ]
     checksum_targets.extend(ROOT / item["path"] for item in frozen_files)
     checksums = "\n".join(
         f"{sha256(path)}  {path.relative_to(ROOT).as_posix()}" for path in checksum_targets
     )
-    (OUTPUT_ROOT / "CHECKSUMS.sha256").write_text(checksums + "\n", encoding="ascii")
-    print(json.dumps({"status": audit["status"], "output_root": str(OUTPUT_ROOT), "check_count": len(checks), "failed_check_count": len(failed)}, indent=2))
+    (output_root / "CHECKSUMS.sha256").write_text(checksums + "\n", encoding="ascii")
+    print(json.dumps({"status": audit["status"], "output_root": str(output_root), "check_count": len(checks), "failed_check_count": len(failed)}, indent=2))
     return 0 if audit["status"] == "pass" else 1
 
 

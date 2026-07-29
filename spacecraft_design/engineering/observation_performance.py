@@ -3,7 +3,7 @@ import math
 from typing import Any
 from spacecraft_design.engineering.communications_capacity import CommunicationsCapacityEvaluator
 from spacecraft_design.engineering.celestial_environment import get_celestial_body
-from spacecraft_design.missions.mission_routing import MissionCapabilityRouter
+from spacecraft_design.workflow.capability_routing import MissionCapabilityRouter
 
 PLANCK_CONSTANT_J_S = 6.62607015e-34
 LIGHT_SPEED_M_S = 299792458.0

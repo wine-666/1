@@ -42,6 +42,9 @@ ASCII_ONLY_CONFIGS = {
 ASCII_ONLY_SOURCE = {
     "spacecraft_design/workflow/architecture_space.py",
     "spacecraft_design/agents/cross_domain_coupling.py",
+    "spacecraft_design/agents/agent_context.py",
+    "spacecraft_design/agents/workflow_agents.py",
+    "spacecraft_design/agents/multi_agent.py",
     "spacecraft_design/workflow/design_loop.py",
     "spacecraft_design/workflow/design_space.py",
     "ephemeris_sources.py",
@@ -96,7 +99,7 @@ def requires_ascii(path: Path, root: Path) -> bool:
         return True
     if relative.parts[:2] == ("configs", "missions"):
         return True
-    return len(relative.parts) == 1 and path.name in ASCII_ONLY_SOURCE
+    return relative.as_posix() in ASCII_ONLY_SOURCE or path.name in ASCII_ONLY_SOURCE
 
 
 def escaped(value: object) -> str:
@@ -117,10 +120,12 @@ def main() -> int:
             issues.append((path, f"mojibake markers: {markers}"))
         if requires_ascii(path, root) and not is_ascii(text):
             issues.append((path, "internal contract must be ASCII-only"))
-        if path.name == "multi_agent.py":
+        if path.name == "release_agents.py":
             boundary = text.find("class DocumentAgent")
             if boundary < 0 or not is_ascii(text[:boundary]):
-                issues.append((path, "Agent internals before DocumentAgent must be ASCII-only"))
+                issues.append(
+                    (path, "Agent internals before DocumentAgent must be ASCII-only")
+                )
 
     if issues:
         print("TEXT ENCODING CHECK FAILED")

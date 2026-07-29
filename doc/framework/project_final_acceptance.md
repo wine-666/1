@@ -2,7 +2,7 @@
 
 - Status: `accepted_for_project_convergence`
 - Accepted scope: `reproducible_multi_mission_autonomous_pdr_support`
-- Workflow version: `0.47.0`
+- Workflow version: `0.49.0`
 - Frozen-interface drift: `0`
 - External/release-level closure actions: `18`
 
@@ -33,6 +33,8 @@
 | `post_freeze_drift` | `pass` |
 | `capability_promotion` | `pass` |
 | `task_closure_plan` | `pass` |
+| `formal_llm_self_evaluation_coverage` | `pass` |
+| `offline_sandbox_delivery` | `pass` |
 | `release_checksums` | `pass` |
 | `mission_core_closure` | `pass` |
 

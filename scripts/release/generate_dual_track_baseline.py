@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -87,7 +89,7 @@ def matrix_markdown(
 """
 
 
-def framework_markdown(audit: dict[str, Any]) -> str:
+def framework_markdown(audit: dict[str, Any], workflow_version: str) -> str:
     capability_rows = "\n".join(
         f"| `{item['capability_id']}` | `{item['status']}` | "
         f"`{item['module']}` | `{item['agent']}` | "
@@ -124,7 +126,7 @@ Policy version: `{audit.get('policy_version')}`. Overall status: `{audit.get('st
 - **LEO communications:** validates communications-led capability composition without forcing optical-observation or lunar mission behavior.
 
 ## Current Baseline
-- Reusable workflow version: `0.47.0`.
+- Reusable workflow version: `{workflow_version}`.
 - Core workflow closure: complete for the formal PDR-support baseline.
 - Formal Earth-observation release: `pass_with_gaps` for PDR support; CDR remains blocked.
 - CAD maturity: interface-aware detailed envelope, not manufacturing release.
@@ -182,6 +184,11 @@ def product_evidence_markdown(
 
 
 def main() -> int:
+    workflow_version = str(
+        yaml.safe_load((ROOT / "configs/workflow.yaml").read_text(encoding="utf-8"))[
+            "workflow"
+        ]["version"]
+    )
     contract = load_json(STATE_ROOT / "mission_design_contract.json")
     traceability = load_json(STATE_ROOT / "requirements_traceability.json")
     product_evidence = load_json(STATE_ROOT / "product_evidence.json")
@@ -207,7 +214,9 @@ def main() -> int:
         matrix_markdown(contract, traceability), encoding="utf-8"
     )
     framework_path = ROOT / "doc" / "framework" / "dual_track_development.md"
-    framework_path.write_text(framework_markdown(audit), encoding="utf-8")
+    framework_path.write_text(
+        framework_markdown(audit, workflow_version), encoding="utf-8"
+    )
     evidence_report_path = TASK_ROOT / "docs" / "product_evidence_maturity_zh.md"
     evidence_report_path.write_text(
         product_evidence_markdown(
