@@ -1465,3 +1465,36 @@
 - Passed 53/53 migration-mode behavioral checks and 55/55 strict quick regressions in `111.7 s`.
 - Passed the workflow `0.47.0` three-family matrix, 46 release checks, eight final acceptance checks, and UTF-8 validation.
 - Confirmed 22 logical frozen interfaces with zero drift after rebaseline.
+
+## 2026-07-30: Large Earth-observation CAD demonstration derivative
+
+### Added
+
+- Added `scripts/visualization/render_large_eo_demo.py` to generate six 1920 x 1080 presentation renders, a contact sheet, two colored STEP assemblies, a usage README, and a SHA-256 manifest from the frozen large Earth-observation CAD.
+- Added explicit semantic mapping for the 97-solid deployed STEP and 99-solid stowed STEP; the stowed model has one folded-hinge solid per stacked panel and therefore contains two more solids than the deployed component list.
+- Added subsystem and material-aware colors plus procedural solar-cell and busbar lines for demonstration readability.
+
+### Boundary
+
+- The source engineering STEP files, design state, physical sizing, materials, analyses, and gates remain unchanged.
+- The generated colors, texture-like line overlays, lighting, shell transparency, and camera framing are non-authoritative presentation metadata.
+- This work is post-tag task-specific visualization; the `v0.49.0` tag remains fixed at commit `42b70d2dd3244a9e5b145ddd8a706cbdd509a0f3`.
+
+## 2026-07-30: Final project handover closure
+
+### Added
+
+- Added `doc/framework/project_development_summary_v0.49.0.md` as the concise architecture, demonstrated-scope, authority-boundary, and inheritance summary.
+- Added `doc/framework/final_handover_checklist_v0.49.0.md` as the operator-facing baseline, package, startup, evidence, and change-control checklist.
+- Added the presentation-only visualization category to the project structure and onboarding reading order.
+
+### Validated
+
+- Passed the complete final acceptance: 66/66 regressions, 10/10 project checks, 55/55 convergence-release checks, 3/3 self-review coverage, 10/10 offline handover checks, UTF-8, and 22 frozen interfaces with zero drift.
+- Rebuilt both v0.49.0 distribution profiles and verified ZIP CRC, exact member sets, per-file SHA-256, archive SHA-256, forbidden-path exclusion, and placeholder-only provider templates.
+- Extracted the final core archive into an isolated directory; offline acceptance passed, initialization created only `.env`, and a provider-cleared cold validation correctly returned `configuration_required` without exposing secrets.
+
+### Versioning
+
+- The immutable engineering baseline remains `v0.49.0` at `42b70d2dd3244a9e5b145ddd8a706cbdd509a0f3`.
+- The additive documentation and presentation handover commit uses the descriptive tag `v0.49.0-project-handover` and does not rebaseline frozen engineering interfaces.

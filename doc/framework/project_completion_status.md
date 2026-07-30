@@ -38,5 +38,7 @@ The project does not claim unattended CDR, manufacturing, qualification, procure
 - Change-control policy: `doc/framework/post_freeze_change_control.md`
 - Long-term implementation memory: `PROJECT_MEMORY.md`
 - Chronological changes: `CHANGELOG.md`
+- Development summary: `doc/framework/project_development_summary_v0.49.0.md`
+- Final handover checklist: `doc/framework/final_handover_checklist_v0.49.0.md`
 
 Future engineering changes should be treated as versioned post-freeze increments. Project cleanup and development-summary work may reorganize documentation and generated outputs, but frozen common interfaces require an approved hash transition and explicit rebaseline.

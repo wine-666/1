@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-29T07:42:59.586637+00:00",
+  "generated_at": "2026-07-30T01:35:45.541674+00:00",
   "status": "pass",
   "freeze_gate": "formal_release_mission_llm_self_evaluation_coverage",
   "mission_count": 3,

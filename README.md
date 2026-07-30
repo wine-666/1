@@ -135,9 +135,12 @@ LLM self-evaluation is advisory. Every accepted finding must cite an existing de
 - `rag/`: document extraction, indexing, evidence policy, and hybrid retrieval.
 - `configs/`: workflow contracts, mission families, constraints, materials, and simulation configuration.
 - `tests/`: focused regression and workflow tests.
+- `scripts/`: categorized operator commands, including presentation-only visualization tools.
 - `tasks/`: active mission states, reports, CAD, simulation results, and historical deliveries.
 
 The detailed source map is in `doc/framework/project_structure.md`.
+
+Presentation-only CAD post-processing is isolated under `scripts/visualization/`; it does not replace the authoritative CAD generation and validation path under `spacecraft_design/engineering/`.
 
 ## Knowledge Base
 
@@ -183,7 +186,9 @@ Read in this order when starting a new development task:
 1. `doc/framework/project_completion_status.md`
 2. `doc/framework/project_final_acceptance.md`
 3. `doc/framework/task_capability_closure_plan.md`
-4. `PROJECT_MEMORY.md`
-5. `CHANGELOG.md`
+4. `doc/framework/project_development_summary_v0.49.0.md`
+5. `doc/framework/final_handover_checklist_v0.49.0.md`
+6. `PROJECT_MEMORY.md`
+7. `CHANGELOG.md`
 
 Significant future changes must update both `PROJECT_MEMORY.md` and `CHANGELOG.md`.

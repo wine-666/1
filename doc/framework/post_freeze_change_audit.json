@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "generated_at": "2026-07-29T08:08:52.847004+00:00",
+  "generated_at": "2026-07-30T01:47:04.810139+00:00",
   "policy_version": "1.1",
   "baseline_path": "doc\\framework\\convergence_release_v0.49.0\\schema_freeze_baseline.json",
   "frozen_file_count": 22,

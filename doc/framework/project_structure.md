@@ -113,6 +113,7 @@ The architecture gate enforces these one-way boundaries:
 - `scripts/validation/`: unified regressions, encoding checks, product comparison, and final acceptance.
 - `scripts/release/`: cross-family matrix, convergence package, drift audit, closure plan, and dual-track baseline.
 - `scripts/maintenance/`: exports, knowledge staging, sanitization, and console helpers.
+- `scripts/visualization/`: presentation-only CAD coloring and rendering; no engineering geometry or gate authority.
 
 Common commands:
 
